@@ -44,7 +44,7 @@ label.f{display:block;font-size:12px;color:#b9aecb;margin:6px 0 2px}
 <h3 data-k="bg"></h3><div class="chips" id="bgs"></div>
 <h3 data-k="orn"></h3><div class="chips" id="orns"></div>
 <h3 data-k="txt"></h3><div id="fields"></div>
-<h3 data-k="photo"></h3><input type="file" accept="image/*" id="photo">
+<h3 data-k="photo"></h3><input type="file" accept="image/*" id="photo"> <button class="chip" id="nophoto" type="button">✕</button>
 
 <script>
 const W=720,H=1280;
@@ -53,13 +53,14 @@ const $=id=>document.getElementById(id);
 
 /* ---------- واجهة بثلاث لغات ---------- */
 const L={
-ar:{title:'فيديوهات المناسبات',tpl:'القالب',bg:'اللون والخلفية',orn:'شكل الخاتم / الزخرفة',txt:'الكتابة (غيّريها كما تريدين)',photo:'صورة (اختيارية، للقوالب التي تحتاجها)',replay:'▶ إعادة',shuf:'🎨 لون آخر',save:'💾 حفظ الفيديو',rec:'جارٍ التسجيل… لا تغلقي الصفحة',done:'تم. الفيديو في التنزيلات',nosup:'هذا المتصفح لا يدعم تسجيل الفيديو'},
-en:{title:'Occasion videos',tpl:'Template',bg:'Colour and background',orn:'Ring / ornament',txt:'Text (edit as you like)',photo:'Photo (optional, for templates that use one)',replay:'▶ Replay',shuf:'🎨 Other colour',save:'💾 Save video',rec:'Recording… keep this page open',done:'Done. Video is in your downloads',nosup:'This browser cannot record video'},
-fr:{title:'Vidéos de fête',tpl:'Modèle',bg:'Couleur et fond',orn:'Bague / ornement',txt:'Texte (modifiable)',photo:'Photo (facultative)',replay:'▶ Rejouer',shuf:'🎨 Autre couleur',save:'💾 Enregistrer',rec:'Enregistrement… gardez la page ouverte',done:'Terminé. Vidéo dans les téléchargements',nosup:'Ce navigateur ne peut pas enregistrer'}};
+ar:{title:'فيديوهات المناسبات',tpl:'القالب',bg:'اللون والخلفية',orn:'شكل الخاتم / الزخرفة',txt:'الكتابة (غيّريها كما تريدين)',photo:'صورة خلفية (اختيارية، مثلاً صورة أعجبتك)',replay:'▶ إعادة',shuf:'🎨 لون آخر',save:'💾 حفظ الفيديو',rec:'جارٍ التسجيل… لا تغلقي الصفحة',done:'تم. الفيديو في التنزيلات',nosup:'هذا المتصفح لا يدعم تسجيل الفيديو'},
+en:{title:'Occasion videos',tpl:'Template',bg:'Colour and background',orn:'Ring / ornament',txt:'Text (edit as you like)',photo:'Background photo (optional)',replay:'▶ Replay',shuf:'🎨 Other colour',save:'💾 Save video',rec:'Recording… keep this page open',done:'Done. Video is in your downloads',nosup:'This browser cannot record video'},
+fr:{title:'Vidéos de fête',tpl:'Modèle',bg:'Couleur et fond',orn:'Bague / ornement',txt:'Texte (modifiable)',photo:'Photo de fond (facultative)',replay:'▶ Rejouer',shuf:'🎨 Autre couleur',save:'💾 Enregistrer',rec:'Enregistrement… gardez la page ouverte',done:'Terminé. Vidéo dans les téléchargements',nosup:'Ce navigateur ne peut pas enregistrer'}};
 let lang='ar';
 
 /* ---------- الألوان ---------- */
 const BG=[
+ {n:'عاجي',c:['#5b1626','#8a2a3d','#c9a35f'],ink:'#5b1626',gold:'#b08a4a',light:1},
  {n:'عنابي',c:['#2a0410','#7a0f2a','#b83a52'],ink:'#fff4ec',gold:'#f0cf8e'},
  {n:'كحلي',c:['#050b1c','#10244a','#2c4a85'],ink:'#f4f1ea',gold:'#e8c98a'},
  {n:'زمردي',c:['#04201a','#0b5040','#2f8a70'],ink:'#f6f2e6',gold:'#efd08f'},
@@ -74,7 +75,10 @@ const BG=[
  {n:'بني داكن',c:['#120c0b','#2a1d1a','#4a3a34'],ink:'#f4ece4',gold:'#e8d9c8'},
  {n:'رمادي مشرق',c:['#eceff0','#cdd4d8','#aab4ba'],ink:'#3a3a42',gold:'#b86a7e',light:1},
  {n:'أحمر داكن',c:['#1c0306','#5a0a14','#9a1e2c'],ink:'#fff1ec',gold:'#f2d3a0'}];
-const ORN=[{n:{ar:'خاتم',en:'Ring',fr:'Bague'}},{n:{ar:'حرفان',en:'Initials',fr:'Initiales'}},{n:{ar:'هلال ونجمة',en:'Crescent',fr:'Croissant'}},{n:{ar:'بدون',en:'None',fr:'Aucun'}}];
+const RINGS=['ring_s4','ring_pave2','ring_bag2','ring_b2','ring_g2','ring_g3','ring_pair','ring_foil','ring_hearts','ring_infinity','wrings'];
+const ORN=[...RINGS.map((f,i)=>({k:'img',f,n:{ar:'خاتم '+(i+1),en:'Ring '+(i+1),fr:'Bague '+(i+1)}})),{k:'init',n:{ar:'حرفان',en:'Initials',fr:'Initiales'}},{k:'none',n:{ar:'بدون',en:'None',fr:'Aucun'}}];
+const IMG={};function img(src){if(!IMG[src]){const i=new Image();i.src=src;IMG[src]=i}return IMG[src]}
+RINGS.forEach(f=>img('assets/'+f+'.webp'));
 
 /* ---------- القوالب: نفس كتابة الفيديوهات التسعة ---------- */
 /* t=نص | m=حرف كبير | r=خاتم | l=خط | i=أيقونة؛ a=وقت الظهور، o=وقت الاختفاء */
@@ -84,55 +88,59 @@ const m=(k,x,y,s,r,a,o)=>({T:'m',k,x,y,s,r,a,o});
 const rg=(x,y,s,a,o)=>({T:'r',x,y,s,a,o});
 const ln=(x,y,w,r,a,o)=>({T:'l',x,y,w,r,a,o});
 const ic=(k,x,y,s,r,a,o)=>({T:'i',k,x,y,s,r,a,o});
+const c=(f,x,y,w,r,a,o)=>({T:'c',f,x,y,w,r,a,o});
+const TC={};function tint(f,col){const key=f+col;if(TC[key])return TC[key];const im=img('assets/'+f+'.webp');if(!im.complete||!im.naturalWidth)return null;const q=document.createElement('canvas');q.width=im.naturalWidth;q.height=im.naturalHeight;const x=q.getContext('2d');x.drawImage(im,0,0);x.globalCompositeOperation='source-in';x.fillStyle=col;x.fillRect(0,0,q.width,q.height);return TC[key]=q}
 const TPL=[
-{n:{ar:'حرير عنابي',en:'Burgundy silk',fr:'Soie bordeaux'},dur:17,fam:'silk',bg:0,orn:0,
+{n:{ar:'حرير عنابي',en:'Burgundy silk',fr:'Soie bordeaux'},dur:17,fam:'silk',bg:1,orn:2,
  f:[['m','ح','الحرف الكبير'],['en1','MOHAMED & KARKAZA','الأسماء بالحروف اللاتينية'],['d','08 . 04 . 2026','التاريخ'],['l1','في العمر أيام يزينها السرور','سطر 1'],['l2','وسرور هذا اليوم مختلف','سطر 2'],['l3','أهل مولاي محمد البشير وعائلة أهل العيمار','سطر 3'],['l4','باعلي لحضوركم حفل زفاف ابنتهم','سطر 4'],['n1','محمد','اسم (يمين)'],['n3','شيكر الحسين الركيبي','تحت الاسم (يمين)'],['n2','كركازة','اسم (يسار)'],['n4','عبدالله مولاي','تحت الاسم (يسار)'],['pl','السمارة دائرة حوزة حي 2','المكان'],['e1','على بساط','ختام 1'],['e2','المودة والفرح نستقبلكم','ختام 2']],
  it:[m('m',360,380,330,'gold',.4,6.2),t('en1',360,694,30,C,'ink',1.8,6.2,{ls:3}),t('d',360,754,24,C,'ink',2.2,6.2,{ls:3}),rg(360,905,.85,2.4,6.2),
-  t('بسم الله الرحمن الرحيم',360,110,32,A,'gold',7),t('l1',360,206,27,X,'ink',7.6),t('l2',360,252,27,X,'ink',7.9),t('يدعوكم',360,362,126,A,'ink',8.6),t('l3',360,482,25,X,'ink',9.6),t('l4',360,530,25,X,'ink',9.9),
+  c('cal_bsm07',360,108,250,'gold',7),t('l1',360,206,27,X,'ink',7.6),t('l2',360,252,27,X,'ink',7.9),t('يدعوكم',360,362,126,A,'ink',8.6),t('l3',360,482,25,X,'ink',9.6),t('l4',360,530,25,X,'ink',9.9),
   t('n1',525,632,62,A,'ink',10.8),t('n2',195,632,62,A,'ink',10.8),t('n3',525,712,24,X,'ink',11.2),t('n4',195,712,24,X,'ink',11.2),t('MR & MRS',360,796,24,C,'ink',11.6,0,{ls:3}),
   ln(360,862,300,'gold',12),t('pl',360,894,25,X,'ink',12.2),t('d',360,1000,24,C,'ink',12.8,0,{ls:3}),t('e1',360,1078,34,A,'ink',13.6),t('e2',360,1128,30,A,'ink',14)]},
 
-{n:{ar:'القوس الأبيض',en:'White arch',fr:'Arche blanche'},dur:15,fam:'arch',bg:6,orn:3,
+{n:{ar:'القوس الأبيض',en:'White arch',fr:'Arche blanche'},dur:15,fam:'arch',bg:7,orn:ORN.length-1,
  f:[['i1','بدعوةٍ يملؤها الفرح، وتشريفكم','سطر 1'],['i2','يزيد جمال يومنا... يسعدنا حضوركم لحفل زفافنا','سطر 2'],['tc','تتشرف','كلمة'],['fam','عائلة محمد لحضور حفل زفاف ابنتها','السطر الكبير'],['n1','لالة','اسم (يمين)'],['n3','محمد','تحت الاسم (يمين)'],['n2','شيخ لمهدي','اسم (يسار)'],['n4','سيدي عبدالله','تحت الاسم (يسار)'],['d','20 . 10 . 2026','التاريخ'],['gift','اهداء: من خت لعروس انزدنه محمد','الإهداء']],
  it:[t('i1',360,270,27,N,'ink',1.2),t('i2',360,322,27,N,'ink',1.8),t('tc',360,432,48,A,'ink',3),t('fam',360,562,38,N,'ink',4),t('n1',580,672,48,A,'ink',5),t('n2',220,672,48,A,'ink',5),t('n3',540,738,42,A,'ink',5.4),t('n4',170,730,40,A,'ink',5.4),t('d',360,830,44,M,'ink',6.6,0,{ls:5}),t('gift',360,956,26,N,'ink',7.6)]},
 
-{n:{ar:'الزوجان',en:'The couple',fr:'Le couple'},dur:18,fam:'bokeh',bg:6,orn:0,photo:1,
- f:[['m','م','الحرف الكبير'],['en1','FADLI','الاسم بالحروف اللاتينية'],['c1','وبحضوركم يتم لنا الفرح والسرور','العبارة العلوية'],['l1','يسعدنا ان تكونوا جزءا من فرحتنا','سطر 1'],['l2','يوم تعانق الفرحة قلوبنا','سطر 2'],['l3','بدعوتكم لحضور حفل زفاف','سطر 3'],['n1','مريم','اسم (يمين)'],['n3','بلاهي','تحت الاسم (يمين)'],['n2','فاضل','اسم (يسار)'],['n4','الشيخ الولي','تحت الاسم (يسار)'],['d','31 . 12 . 2026','التاريخ'],['e1','ذلك بمشيئة الله تعالى','ختام'],['bl','أدام الله علينا وعليكم الأفراح','عبارة الختام']],
+{n:{ar:'الزوجان',en:'The couple',fr:'Le couple'},dur:18,fam:'bokeh',bg:7,orn:1,photo:1,
+ f:[['m','م','الحرف الكبير'],['en1','FADLI','الاسم بالحروف اللاتينية'],['l1','يسعدنا ان تكونوا جزءا من فرحتنا','سطر 1'],['l2','يوم تعانق الفرحة قلوبنا','سطر 2'],['l3','بدعوتكم لحضور حفل زفاف','سطر 3'],['n1','مريم','اسم (يمين)'],['n3','بلاهي','تحت الاسم (يمين)'],['n2','فاضل','اسم (يسار)'],['n4','الشيخ الولي','تحت الاسم (يسار)'],['d','31 . 12 . 2026','التاريخ'],['e1','ذلك بمشيئة الله تعالى','ختام'],['bl','أدام الله علينا وعليكم الأفراح','عبارة الختام']],
  it:[m('m',360,900,300,'gold',.4,4.6),t('en1',360,1090,30,C,'gold',1.4,4.6,{ls:8}),
-  t('c1',360,250,40,A,'ink',5.2,12.4),t('l1',360,360,27,X,'ink',5.8,12.4),t('l2',360,410,27,X,'ink',6,12.4),t('l3',360,520,29,X,'ink',6.6,12.4),t('n1',560,640,60,A,'ink',7.2,12.4),t('n2',180,640,60,A,'ink',7.2,12.4),t('n3',520,740,34,X,'ink',7.6,12.4),t('n4',190,740,34,X,'ink',7.6,12.4),rg(360,795,.55,7.9,12.4),t('d',360,930,34,M,'ink',8.4,12.4,{ls:4}),t('c1',360,1030,30,A,'ink',9,12.4),t('e1',360,1100,32,A,'ink',9.4,12.4),
+  c('cal_g4',360,250,540,'ink',5.2,12.4),t('l1',360,360,27,X,'ink',5.8,12.4),t('l2',360,410,27,X,'ink',6,12.4),t('l3',360,520,29,X,'ink',6.6,12.4),t('n1',560,640,60,A,'ink',7.2,12.4),t('n2',180,640,60,A,'ink',7.2,12.4),t('n3',520,740,34,X,'ink',7.6,12.4),t('n4',190,740,34,X,'ink',7.6,12.4),rg(360,795,.55,7.9,12.4),t('d',360,930,34,M,'ink',8.4,12.4,{ls:4}),c('cal_g4',360,1030,470,'ink',9,12.4),t('e1',360,1100,32,A,'ink',9.4,12.4),
   m('m',170,250,260,'ink',13,0),t('n1',470,480,175,A,'ink',13.6),t('n2',320,640,175,A,'ink',14.4),t('d',560,722,26,M,'ink',15.2,0,{ls:4}),t('bl',360,900,40,A,'ink',15.8)]},
 
-{n:{ar:'المصباح الذهبي',en:'Golden lamp',fr:'Lampe dorée'},dur:18,fam:'silk',bg:9,orn:0,deco:['lamp','waves','blossoms'],
- f:[['d1','15','اليوم'],['d2','01','الشهر'],['d3','2027','السنة'],['en1','AHMED HAME  ||  DEBYE ABDI','الأسماء بالحروف اللاتينية'],['en2','AHMED HAME  &  DEBYE ABDI','الأسماء (النهائية)'],['sc','The wedding Of','عبارة'],['m','أ','الحرف الكبير'],['c1','وبحضوركم يتم لنا الفرح والسرور','العبارة العليا'],['l1','الحمدلله الذي بكرمه تؤلف قلوب','سطر 1'],['l2','العباد وبنعمته تتم الصالحات','سطر 2'],['d','15 . 01 . 2026','التاريخ'],['q','سيتم بفضل الله عقد قران','عبارة'],['n1','احمد','الاسم الأول'],['n2','دبية','الاسم الثاني']],
+{n:{ar:'المصباح الذهبي',en:'Golden lamp',fr:'Lampe dorée'},dur:18,fam:'silk',bg:10,orn:0,deco:['lamp','waves','blossoms'],
+ f:[['d1','15','اليوم'],['d2','01','الشهر'],['d3','2027','السنة'],['en1','AHMED HAME  ||  DEBYE ABDI','الأسماء بالحروف اللاتينية'],['en2','AHMED HAME  &  DEBYE ABDI','الأسماء (النهائية)'],['sc','The wedding Of','عبارة'],['m','أ','الحرف الكبير'],['l1','الحمدلله الذي بكرمه تؤلف قلوب','سطر 1'],['l2','العباد وبنعمته تتم الصالحات','سطر 2'],['d','15 . 01 . 2026','التاريخ'],['q','سيتم بفضل الله عقد قران','عبارة'],['n1','احمد','الاسم الأول'],['n2','دبية','الاسم الثاني']],
  it:[rg(360,360,1,1,6.4),t('d1',360,500,34,M,'ink',2,6.4,{ls:4}),t('d2',360,545,34,M,'ink',2.4,6.4,{ls:4}),t('d3',360,590,34,M,'ink',2.8,6.4,{ls:4}),t('en1',360,670,26,C,'ink',3.4,6.4,{ls:3}),t('sc',360,815,64,G,'gold',4.2,6.4),m('m',360,930,150,'ink',4.6,6.4),
-  t('c1',360,500,42,A,'gold',7),t('l1',360,566,25,X,'ink',7.8),t('l2',360,618,25,X,'ink',8.2),t('en2',360,700,32,C,'ink',9,0,{ls:2}),t('d',360,770,40,M,'ink',9.8,0,{ls:4}),t('q',360,866,40,A,'gold',10.8),t('n1',360,945,62,A,'ink',11.8),t('n2',360,1010,56,A,'ink',12.4)]},
+  c('cal_g4',360,500,520,'gold',7),t('l1',360,566,25,X,'ink',7.8),t('l2',360,618,25,X,'ink',8.2),t('en2',360,700,32,C,'ink',9,0,{ls:2}),t('d',360,770,40,M,'ink',9.8,0,{ls:4}),t('q',360,866,40,A,'gold',10.8),t('n1',360,945,62,A,'ink',11.8),t('n2',360,1010,56,A,'ink',12.4)]},
 
-{n:{ar:'حرير بني',en:'Brown silk',fr:'Soie brune'},dur:17,fam:'silk',bg:10,orn:0,
- f:[['m','س','الحرف الكبير'],['eg','THE WEDDING OF','عبارة'],['gi','اهداء من اخت العروس فاطمة المامي','الإهداء'],['en1',"SID'AHMED SALEM EL JIWALY",'الاسم اللاتيني 1'],['en2','LEMANE MAHFOUDH EL MAMY','الاسم اللاتيني 2'],['d','27 . 12 . 2026','التاريخ'],['tt','دعوة زفاف','العنوان'],['q','سيتم بفضل الله عقد القران','عبارة'],['q2','عقد قراني','عبارة 2'],['n1','سيد احمد','اسم (يمين)'],['n2','لمانه','اسم (يسار)'],['pl','اقاعة الحمد للحفلات','المكان'],['tm','نرجو منكم ان تشرفونا 20:00','الوقت']],
+{n:{ar:'حرير بني',en:'Brown silk',fr:'Soie brune'},dur:17,fam:'silk',bg:11,orn:0,
+ f:[['m','س','الحرف الكبير'],['eg','THE WEDDING OF','عبارة'],['gi','اهداء من اخت العروس فاطمة المامي','الإهداء'],['en1',"SID'AHMED SALEM EL JIWALY",'الاسم اللاتيني 1'],['en2','LEMANE MAHFOUDH EL MAMY','الاسم اللاتيني 2'],['d','27 . 12 . 2026','التاريخ'],['q','سيتم بفضل الله عقد القران','عبارة'],['n1','سيد احمد','اسم (يمين)'],['n2','لمانه','اسم (يسار)'],['pl','اقاعة الحمد للحفلات','المكان'],['tm','نرجو منكم ان تشرفونا 20:00','الوقت']],
  it:[t('eg',360,172,32,C,'ink',1,6.6,{ls:3}),t('gi',360,302,26,X,'ink',1.6,6.6),m('m',360,470,190,'ink',1.2,6.6),rg(360,700,.7,2.2,6.6),t('en1',360,826,30,C,'ink',3,6.6,{ls:2}),t('en2',360,882,30,C,'ink',3.4,6.6,{ls:2}),t('d',360,966,38,M,'ink',3.8,6.6,{ls:4}),
-  m('m',360,230,130,'ink',7.2),t('d',360,330,30,M,'ink',7.8,0,{ls:4}),t('tt',360,402,56,A,'ink',8.4),t('q',360,468,30,A,'ink',9),t('q2',360,544,48,A,'gold',9.6),rg(360,665,.55,10,0),t('n1',530,792,46,A,'ink',10.6),t('n2',190,792,46,A,'ink',10.6),t('en1',530,848,22,C,'ink',11,0,{w:320}),t('en2',190,848,22,C,'ink',11,0,{w:320}),
+  m('m',360,230,130,'ink',7.2),t('d',360,330,30,M,'ink',7.8,0,{ls:4}),c('cal_daawa1',360,402,170,'ink',8.4),t('q',360,468,30,A,'ink',9),c('cal_s01',360,548,230,'gold',9.6),rg(360,665,.55,10,0),t('n1',530,792,46,A,'ink',10.6),t('n2',190,792,46,A,'ink',10.6),t('en1',530,848,22,C,'ink',11,0,{w:320}),t('en2',190,848,22,C,'ink',11,0,{w:320}),
   ic('cal',200,962,22,'ink',11.6),t('d',360,962,30,M,'ink',11.6,0,{ls:4}),ic('pin',200,1042,22,'ink',12.2),t('pl',380,1042,26,X,'ink',12.2),ic('clock',200,1108,22,'ink',12.8),t('tm',380,1108,26,X,'ink',12.8)]},
 
-{n:{ar:'ليل النجوم',en:'Starry night',fr:'Nuit étoilée'},dur:16,fam:'silk',bg:1,orn:3,stars:1,
+{n:{ar:'ليل النجوم',en:'Starry night',fr:'Nuit étoilée'},dur:16,fam:'silk',bg:2,orn:ORN.length-1,stars:1,
  f:[['m','خ','الحرف الكبير'],['d1','06','اليوم'],['d2','12','الشهر'],['d3','2026','السنة'],['en1','AHMED MEHMOUD  |  JEMILE','الأسماء (المقدمة)'],['h1','الحمد لله','سطر 1'],['h2','الذي بنعمته تتم الصالحات','سطر 2'],['h3','تمت بفضل الله','سطر 3'],['tt','خطوبة','العنوان'],['n1','احمد محمود  |  جميلة','الأسماء بالعربية'],['en2','AHMED MEHMOUD AHMED SALEM','الاسم اللاتيني 1'],['en3','JEMILE RAMDAN','الاسم اللاتيني 2'],['d','06 . 12 . 2026','التاريخ'],['e1','في يوم يخلد فيه اجمل الذكريات','ختام']],
  it:[m('m',300,560,170,'ink',.8,6.6),t('d1',440,520,26,M,'ink',1.6,6.6,{ls:4}),t('d2',440,570,26,M,'ink',1.8,6.6,{ls:4}),t('d3',440,620,26,M,'ink',2,6.6,{ls:4}),t('en1',360,900,24,C,'ink',2.6,6.6,{ls:6}),
   t('h1',360,320,32,X,'ink',7.2),t('h2',360,368,32,X,'ink',7.6),t('h3',360,476,30,X,'ink',8.2),t('tt',360,590,130,A,'ink',8.8),t('n1',360,744,44,A,'ink',9.8),t('en2',360,818,24,C,'ink',10.6,0,{ls:4}),t('en3',360,866,24,C,'ink',10.8,0,{ls:4}),t('d',360,944,34,M,'ink',11.4,0,{ls:4}),t('e1',360,1002,34,A,'ink',12)]},
 
-{n:{ar:'حرير أحمر',en:'Red silk',fr:'Soie rouge'},dur:21,fam:'silk',bg:13,orn:0,
- f:[['mo','AM','الحرفان'],['eg','THE WEDDING OF','عبارة'],['h1','الحمدلله الذي بنعمته تتم الصالحات','سطر'],['en1','AICHA MEDOH','الاسم اللاتيني 1'],['en2','MOHAMED SIDI MOKHTAR','الاسم اللاتيني 2'],['d','12 . 12 . 2026','التاريخ'],['sp','دعوة خاصة','العنوان'],['i1','تشرفكم بحضور حفل زفاف','سطر علوي'],['i2','بكل الحب والود تدعوكم كل من عائلة','سطر 2'],['fam','أهل سيد مخطار','العائلة'],['hf','حفل زفاف','عبارة'],['n1','عيشة','اسم (يمين)'],['n2','محمد','اسم (يسار)'],['sc','The wedding of','عبارة'],['p1','اللهم اجعله عقداً تنعقد به سعادتهما','دعاء 1'],['p2','اللهم بارك لهما وبارك عليهما وجمع بينهما بخير','دعاء 2']],
- it:[t('mo',170,150,92,G,'ink',.6,7.4),t('eg',470,230,30,C,'ink',1.2,7.4,{ls:3}),t('h1',360,322,31,X,'ink',2,7.4),rg(360,520,.9,2.6,7.4),t('en1',360,772,38,C,'ink',3.6,7.4,{ls:2}),t('en2',360,826,34,C,'ink',3.8,7.4,{ls:2}),t('d',360,902,38,M,'ink',4.6,7.4,{ls:4}),t('sp',360,1080,64,A,'ink',5.4,7.4),
-  t('i1',360,112,38,A,'ink',8.4),t('i2',360,224,29,X,'ink',9),t('fam',360,318,40,A,'ink',9.6),t('hf',360,398,60,A,'ink',10.2),t('n1',520,520,56,A,'ink',11),t('n2',200,520,56,A,'ink',11),t('en2',360,604,26,C,'ink',11.8,0,{ls:2}),t('en1',360,672,26,C,'ink',12,0,{ls:2}),t('d',360,730,36,M,'ink',12.4,0,{ls:4}),t('sc',360,806,44,G,'gold',12.8),rg(570,1180,.5,13.2),t('p1',360,944,28,N,'ink',13.6),t('p2',360,990,28,N,'ink',14),t('mo',150,1190,80,G,'ink',14.4)]},
+{n:{ar:'حرير أحمر',en:'Red silk',fr:'Soie rouge'},dur:21,fam:'silk',bg:14,orn:2,
+ f:[['mo','AM','الحرفان'],['eg','THE WEDDING OF','عبارة'],['en1','AICHA MEDOH','الاسم اللاتيني 1'],['en2','MOHAMED SIDI MOKHTAR','الاسم اللاتيني 2'],['d','12 . 12 . 2026','التاريخ'],['i1','تشرفكم بحضور حفل زفاف','سطر علوي'],['i2','بكل الحب والود تدعوكم كل من عائلة','سطر 2'],['fam','أهل سيد مخطار','العائلة'],['hf','حفل زفاف','عبارة'],['n1','عيشة','اسم (يمين)'],['n2','محمد','اسم (يسار)'],['sc','The wedding of','عبارة']],
+ it:[t('mo',170,150,92,G,'ink',.6,7.4),t('eg',470,230,30,C,'ink',1.2,7.4,{ls:3}),c('cal_hamd',360,322,540,'ink',2,7.4),rg(360,520,.9,2.6,7.4),t('en1',360,772,38,C,'ink',3.6,7.4,{ls:2}),t('en2',360,826,34,C,'ink',3.8,7.4,{ls:2}),t('d',360,902,38,M,'ink',4.6,7.4,{ls:4}),c('cal_dawa',360,1085,250,'ink',5.4,7.4),
+  t('i1',360,112,38,A,'ink',8.4),t('i2',360,224,29,X,'ink',9),t('fam',360,318,40,A,'ink',9.6),t('hf',360,398,60,A,'ink',10.2),t('n1',520,520,56,A,'ink',11),t('n2',200,520,56,A,'ink',11),t('en2',360,604,26,C,'ink',11.8,0,{ls:2}),t('en1',360,672,26,C,'ink',12,0,{ls:2}),t('d',360,730,36,M,'ink',12.4,0,{ls:4}),t('sc',360,806,44,G,'gold',12.8),rg(570,1180,.5,13.2),c('cal_s04',360,944,560,'ink',13.6),c('cal_g1',360,1000,560,'ink',14),t('mo',150,1190,80,G,'ink',14.4)]},
 
-{n:{ar:'بني داكن',en:'Dark brown',fr:'Brun foncé'},dur:15,fam:'silk',bg:11,orn:0,
+{n:{ar:'بني داكن',en:'Dark brown',fr:'Brun foncé'},dur:15,fam:'silk',bg:12,orn:0,
  f:[['m','م','الحرف الكبير'],['h1','الحمدالله الذي بفضله تؤلف القلوب','سطر 1'],['h2','وبنعمته تتم الصالحات','سطر 2'],['h3','تمت بفضل الله','سطر 3'],['tt','خطوبة','العنوان'],['n1','محمد','اسم (يمين)'],['n2','مامة','اسم (يسار)'],['en1','MOUHAMED JEDOU','لاتيني (يمين)'],['en2','MAMA MOUHAMED','لاتيني (يسار)'],['d','14 . 12 . 2026','التاريخ']],
  it:[t('h1',360,97,31,X,'ink',3.6),t('h2',360,161,31,X,'ink',4),t('h3',360,222,31,X,'ink',4.6),t('tt',360,306,92,A,'ink',5.2),m('m',360,440,210,'ink',.6),rg(360,690,.75,1.4),t('n1',540,868,46,A,'ink',6.4),t('n2',190,868,46,A,'ink',6.4),t('en1',530,934,26,C,'ink',6.8,0,{ls:3,w:330}),t('en2',190,934,26,C,'ink',6.8,0,{ls:3,w:330}),t('d',360,1040,36,C,'ink',7.6,0,{ls:3})]},
 
-{n:{ar:'عيد ميلاد',en:'Birthday',fr:'Anniversaire'},dur:16,fam:'bokeh',bg:12,orn:3,
+{n:{ar:'عيد ميلاد',en:'Birthday',fr:'Anniversaire'},dur:16,fam:'bokeh',bg:13,orn:ORN.length-1,
  f:[['hb','Happy','عبارة 1'],['hb2','Birthday !!!','عبارة 2'],['nm',"Ma'mouna",'الاسم'],['d','27 . 12 . 2026','التاريخ'],['i1','أتممت عاماً جديداً من عمري','سطر 1'],['i2','وأودّ أن أبدأه بوجود الأشخاص الذين أحبهم','سطر 2'],['i3','يسعدني دعوتكم لحضور','سطر 3'],['i4','عيد ميلادي','العنوان'],['i5','وذلك بمشيئة الله تعالى','سطر'],['tm','19:00h','الوقت'],['pl','Pk9 ستاد','المكان'],['dd','27.12.2026','التاريخ (أسفل)'],['e1','وبحضوركم يتم لنا فرح','ختام']],
  it:[t('hb',360,200,130,G,'ink',.8,6),t('hb2',360,350,118,G,'ink',1.8,6),t('nm',360,520,108,G,'gold',3,6),t('d',360,640,40,C,'ink',4,6,{ls:3}),
-  t('i1',360,140,50,A,'ink',6.8),t('i2',360,233,32,X,'ink',7.6),t('i3',360,320,40,A,'ink',8.4),t('i4',360,440,80,A,'gold',9.2),t('i5',360,560,42,A,'ink',10),ic('clock',150,700,34,'gold',10.8),t('tm',150,764,28,X,'ink',10.8),ic('pin',360,700,34,'gold',11.2),t('pl',360,764,28,X,'ink',11.2),ic('cal',570,700,34,'gold',11.6),t('dd',570,764,26,X,'ink',11.6),t('e1',360,900,46,A,'ink',12.4)]}
+  t('i1',360,140,50,A,'ink',6.8),t('i2',360,233,32,X,'ink',7.6),t('i3',360,320,40,A,'ink',8.4),t('i4',360,440,80,A,'gold',9.2),t('i5',360,560,42,A,'ink',10),ic('clock',150,700,34,'gold',10.8),t('tm',150,764,28,X,'ink',10.8),ic('pin',360,700,34,'gold',11.2),t('pl',360,764,28,X,'ink',11.2),ic('cal',570,700,34,'gold',11.6),t('dd',570,764,26,X,'ink',11.6),t('e1',360,900,46,A,'ink',12.4)]},
+{n:{ar:'ظرف بختم الشمع',en:'Sealed envelope',fr:'Enveloppe scellée'},dur:15,env:1,bg:0,orn:4,
+ f:[['n1','أحمد','اسم العريس'],['n2','مريم','اسم العروس'],['en','AHMED & MARIAM','الأسماء بالحروف اللاتينية'],['l1','يدعوكم لحضور حفل زفاف','سطر الدعوة'],['d','12 . 12 . 2026','التاريخ'],['pl','قاعة الأفراح - نواكشوط','المكان']],it:[]},
 ];
-let S={tpl:0,bg:0,orn:0},FV={};
+let S={tpl:0,bg:1,orn:0},FV={};
 function loadTpl(i){S.tpl=i;const T=TPL[i];S.bg=T.bg;S.orn=T.orn;FV={};T.f.forEach(([k,v])=>FV[k]=v)}
 
 /* ---------- أدوات ---------- */
@@ -150,19 +158,21 @@ const BLOS=Array.from({length:40},()=>({x:rnd()*W,y:1120+rnd()*170,r:8+rnd()*20}
 
 /* ---------- الخلفيات ---------- */
 function silk(b,t){
- const g=ctx.createLinearGradient(0,0,W,H);g.addColorStop(0,b.c[0]);g.addColorStop(1,b.c[1]);ctx.fillStyle=g;ctx.fillRect(0,0,W,H);
- const N=48,w=W/N+2;ctx.lineWidth=w;ctx.globalAlpha=.55;
- for(let k=0;k<N;k++){const f=(Math.sin(k*.33+t*.45)+Math.sin(k*.11-t*.3)*.7+1.7)/3.4;ctx.strokeStyle=pal(b.c,f);ctx.beginPath();
-  for(let y=-20;y<=H+20;y+=40){const x=k*(W/N)+Math.sin(y/210+t*.55+k*.22)*46+Math.sin(y/90-t*.4)*12;y===-20?ctx.moveTo(x,y):ctx.lineTo(x,y)}ctx.stroke()}
+ const g=ctx.createLinearGradient(0,0,W,H);g.addColorStop(0,b.c[0]);g.addColorStop(.55,b.c[1]);g.addColorStop(1,b.c[0]);ctx.fillStyle=g;ctx.fillRect(0,0,W,H);
+ for(let pass=0;pass<2;pass++){
+  const N=11,w=W/N*(pass?2.4:1.7);ctx.lineWidth=w;ctx.globalAlpha=pass?.28:.42;ctx.lineCap='round';
+  for(let k=-1;k<=N;k++){const f=(Math.sin(k*.9+t*.4+pass*2)+Math.sin(k*.37-t*.27)*.8+1.8)/3.6;ctx.strokeStyle=pal(b.c,f);ctx.beginPath();
+   for(let y=-40;y<=H+40;y+=32){const x=k*(W/N)+Math.sin(y/260+t*.5+k*.8+pass)*58+Math.sin(y/120-t*.35+k)*16;y===-40?ctx.moveTo(x,y):ctx.lineTo(x,y)}ctx.stroke()}}
  ctx.globalAlpha=1;
- const v=ctx.createRadialGradient(W/2,H/2,H*.25,W/2,H/2,H*.75);v.addColorStop(0,'rgba(0,0,0,0)');v.addColorStop(1,'rgba(0,0,0,.5)');ctx.fillStyle=v;ctx.fillRect(0,0,W,H)}
+ for(let k=0;k<3;k++){const x0=((t*38+k*260)%(W+500))-250;const sh=ctx.createLinearGradient(x0-110,0,x0+110,0);sh.addColorStop(0,'rgba(255,255,255,0)');sh.addColorStop(.5,`rgba(255,255,255,${b.light?.12:.1})`);sh.addColorStop(1,'rgba(255,255,255,0)');ctx.fillStyle=sh;ctx.save();ctx.translate(W/2,H/2);ctx.rotate(.18);ctx.translate(-W/2,-H/2);ctx.fillRect(x0-110,-200,220,H+400);ctx.restore()}
+ const v=ctx.createRadialGradient(W/2,H/2,H*.22,W/2,H/2,H*.78);v.addColorStop(0,'rgba(0,0,0,0)');v.addColorStop(1,'rgba(0,0,0,.55)');ctx.fillStyle=v;ctx.fillRect(0,0,W,H)}
 function bokeh(b,t){
  const g=ctx.createLinearGradient(0,0,0,H);g.addColorStop(0,b.c[0]);g.addColorStop(.6,b.c[1]);g.addColorStop(1,b.c[2]);ctx.fillStyle=g;ctx.fillRect(0,0,W,H);
  for(const o of BK){const y=((o.y-t*o.v)%(H+200)+H+200)%(H+200)-100,x=o.x+Math.sin(t*.4+o.p)*18;const rg2=ctx.createRadialGradient(x,y,0,x,y,o.r);rg2.addColorStop(0,b.light?'rgba(255,255,255,.55)':'rgba(255,255,255,.16)');rg2.addColorStop(1,'rgba(255,255,255,0)');ctx.fillStyle=rg2;ctx.beginPath();ctx.arc(x,y,o.r,0,6.283);ctx.fill()}
  const v=ctx.createRadialGradient(W/2,H/2,H*.3,W/2,H/2,H*.8);v.addColorStop(0,'rgba(0,0,0,0)');v.addColorStop(1,b.light?'rgba(90,50,30,.2)':'rgba(0,0,0,.4)');ctx.fillStyle=v;ctx.fillRect(0,0,W,H)}
 function stars(t){for(const s of STARS){ctx.globalAlpha=.25+.75*Math.abs(Math.sin(t*1.3+s.p));ctx.fillStyle='#fff';ctx.beginPath();ctx.arc(s.x,s.y,s.r,0,6.283);ctx.fill()}ctx.globalAlpha=1}
 let photoImg=null;
-function drawPhoto(){if(!photoImg)return;const iw=photoImg.width,ih=photoImg.height,k=Math.max(W/iw,H/ih);ctx.save();ctx.filter='blur(14px)';ctx.globalAlpha=.9;ctx.drawImage(photoImg,(W-iw*k)/2,(H-ih*k)/2,iw*k,ih*k);ctx.restore();ctx.fillStyle='rgba(255,240,225,.28)';ctx.fillRect(0,0,W,H)}
+function drawPhoto(blur,b){const iw=photoImg.width,ih=photoImg.height,k=Math.max(W/iw,H/ih);ctx.save();if(blur)ctx.filter='blur(14px)';ctx.drawImage(photoImg,(W-iw*k)/2,(H-ih*k)/2,iw*k,ih*k);ctx.restore();ctx.fillStyle=b.light?'rgba(255,245,235,.22)':'rgba(0,0,0,.30)';ctx.fillRect(0,0,W,H)}
 function arch(b){
  const x0=80,x1=640,top=120,r=280;
  const p=()=>{ctx.beginPath();ctx.moveTo(x0,H+10);ctx.lineTo(x0,top+r);ctx.arc(360,top+r,280,Math.PI,0);ctx.lineTo(x1,H+10)};
@@ -183,27 +193,27 @@ function dust(b,t){ctx.fillStyle=b.gold;for(const d of DUST){const y=((d.y-t*d.v
 /* ---------- الخاتم والزخارف ---------- */
 function sparkle(x,y,s,a,col){ctx.save();ctx.translate(x,y);ctx.globalAlpha*=a;ctx.fillStyle=col;ctx.beginPath();for(let i=0;i<8;i++){const r=i%2?s*.18:s;const an=i*Math.PI/4;ctx[i?'lineTo':'moveTo'](Math.cos(an)*r,Math.sin(an)*r)}ctx.closePath();ctx.fill();ctx.restore()}
 function goldGrad(x0,y0,x1,y1,b){const g=ctx.createLinearGradient(x0,y0,x1,y1);g.addColorStop(0,b.gold);g.addColorStop(.5,'#fff6d8');g.addColorStop(1,b.gold);return g}
+const OC=document.createElement('canvas'),RC=document.createElement('canvas');
 function ornament(b,t,cx,cy,sc,alpha){
- const o=S.orn;if(o===3)return;
- ctx.save();ctx.translate(cx,cy);ctx.scale(sc*1.2,sc*1.2);ctx.globalAlpha=alpha;
- if(o===0){
-  ctx.rotate(Math.sin(t*.8)*.03);
-  ctx.lineWidth=14;ctx.strokeStyle=goldGrad(-70,-70,70,70,b);ctx.beginPath();ctx.ellipse(0,30,66,70,0,0,6.283);ctx.stroke();
-  ctx.lineWidth=3;ctx.strokeStyle='rgba(255,255,255,.55)';ctx.beginPath();ctx.ellipse(0,30,60,64,0,3.6,5.2);ctx.stroke();
-  ctx.fillStyle=goldGrad(-30,-60,30,-30,b);ctx.beginPath();ctx.moveTo(-26,-38);ctx.lineTo(26,-38);ctx.lineTo(18,-26);ctx.lineTo(-18,-26);ctx.closePath();ctx.fill();
-  const d=ctx.createLinearGradient(-30,-100,30,-40);d.addColorStop(0,'#ffffff');d.addColorStop(.5,'#cfe8ff');d.addColorStop(1,'#f4fbff');ctx.fillStyle=d;
-  ctx.beginPath();ctx.moveTo(-34,-72);ctx.lineTo(-18,-98);ctx.lineTo(18,-98);ctx.lineTo(34,-72);ctx.lineTo(0,-38);ctx.closePath();ctx.fill();
-  ctx.strokeStyle='rgba(120,160,200,.6)';ctx.lineWidth=1.5;ctx.beginPath();ctx.moveTo(-34,-72);ctx.lineTo(34,-72);ctx.moveTo(-18,-98);ctx.lineTo(-8,-72);ctx.lineTo(0,-38);ctx.moveTo(18,-98);ctx.lineTo(8,-72);ctx.lineTo(0,-38);ctx.moveTo(-8,-72);ctx.lineTo(0,-98);ctx.lineTo(8,-72);ctx.stroke();
-  const s=Math.abs(Math.sin(t*1.6));sparkle(20,-92,26+22*s,.5+.5*s,'#fff');sparkle(-62,-20,12+8*(1-s),.4+.5*(1-s),b.gold);
- }else if(o===1){
+ const o=ORN[S.orn];if(!o||o.k==='none')return;
+ ctx.save();
+ if(o.k==='img'){
+  const im=img('assets/'+o.f+'.webp');if(!im.complete||!im.naturalWidth){ctx.restore();return}
+  const box=300*sc,k=Math.min(box/im.naturalWidth,box/im.naturalHeight),w=Math.max(2,Math.round(im.naturalWidth*k)),h=Math.max(2,Math.round(im.naturalHeight*k));
+  OC.width=w;OC.height=h;const ox=OC.getContext('2d');ox.drawImage(im,0,0,w,h);
+  ox.globalCompositeOperation='source-atop';const ph=((t*.33)%1.7)-.35,gx=ph*(w+h);const g=ox.createLinearGradient(gx-h*.5,0,gx+h*.2,h);g.addColorStop(0,'rgba(255,255,255,0)');g.addColorStop(.5,'rgba(255,255,255,.7)');g.addColorStop(1,'rgba(255,255,255,0)');ox.fillStyle=g;ox.fillRect(0,0,w,h);
+  const dy=Math.sin(t*1.1)*4;
+  const gl=ctx.createRadialGradient(cx,cy,0,cx,cy,w*.9);gl.addColorStop(0,'rgba(255,245,225,.22)');gl.addColorStop(1,'rgba(255,245,225,0)');ctx.globalAlpha=alpha;ctx.fillStyle=gl;ctx.fillRect(cx-w,cy-w,w*2,w*2);
+  RC.width=w;RC.height=Math.round(h*.55);const rx=RC.getContext('2d');rx.save();rx.scale(1,-1);rx.drawImage(OC,0,-h,w,h);rx.restore();rx.globalCompositeOperation='destination-in';const fg=rx.createLinearGradient(0,0,0,RC.height);fg.addColorStop(0,'rgba(0,0,0,.35)');fg.addColorStop(1,'rgba(0,0,0,0)');rx.fillStyle=fg;rx.fillRect(0,0,w,RC.height);
+  ctx.drawImage(RC,cx-w/2,cy+h/2+dy+2);
+  ctx.globalAlpha=alpha;ctx.drawImage(OC,cx-w/2,cy-h/2+dy);
+  for(const[px,py,ph2] of [[.22,-.3,0],[-.25,-.05,1.7],[.05,.28,3.1]]){const q=Math.max(0,Math.sin(t*1.7+ph2));sparkle(cx+w*px,cy+h*py+dy,10+22*q,q,'#ffffff')}
+ }else if(o.k==='init'){
+  ctx.translate(cx,cy);ctx.scale(sc*1.2,sc*1.2);ctx.globalAlpha=alpha;
   ctx.lineWidth=4;ctx.strokeStyle=goldGrad(-90,-90,90,90,b);ctx.beginPath();ctx.arc(0,0,92,0,6.283);ctx.stroke();ctx.lineWidth=1.5;ctx.beginPath();ctx.arc(0,0,102,0,6.283);ctx.stroke();
   const src=(FV.en1||FV.en2||'A & M'),l1=src.trim()[0]||'A',l2=(src.split(/&|\|/)[1]||'M').trim()[0]||'M';
   ctx.fillStyle=goldGrad(-60,-40,60,40,b);ctx.font='96px "Great Vibes"';ctx.textAlign='center';ctx.textBaseline='middle';ctx.direction='ltr';ctx.fillText(l1.toUpperCase()+' '+l2.toUpperCase(),0,6);
   sparkle(78,-78,18+10*Math.abs(Math.sin(t*1.6)),.9,'#fff');
- }else{
-  ctx.fillStyle=goldGrad(-80,-80,80,80,b);ctx.beginPath();ctx.arc(0,0,70,.55,6.283-.55,false);ctx.arc(22,-2,58,6.283-.75,.75,true);ctx.closePath();ctx.fill();
-  ctx.save();ctx.translate(62,-8);ctx.rotate(t*.3);ctx.beginPath();for(let i=0;i<10;i++){const r=i%2?9:22,an=i*Math.PI/5-Math.PI/2;ctx[i?'lineTo':'moveTo'](Math.cos(an)*r,Math.sin(an)*r)}ctx.closePath();ctx.fill();ctx.restore();
-  sparkle(-70,-60,16+8*Math.abs(Math.sin(t*1.4)),.8,'#fff');
  }
  ctx.restore()}
 function icon(k,x,y,s,col){ctx.save();ctx.translate(x,y);ctx.strokeStyle=col;ctx.fillStyle=col;ctx.lineWidth=Math.max(2,s/11);const r=s/2;
@@ -226,11 +236,12 @@ function drawItem(it,t,b){
   let sz=it.s;const maxw=it.w||(W-110);const wd=ctx.measureText(s).width;if(wd>maxw){sz=it.s*maxw/wd;ctx.font=`${sz}px "${it.f}"`}
   ctx.fillStyle=role(b,it.r);ctx.fillText(s,it.x,it.y+off);try{ctx.letterSpacing='0px'}catch(e){}}
  else if(it.T==='m'){const s=String(resolve(it.k)||'');if(!s){ctx.restore();return}
-  const rv=prog(t,it.a,it.a+1.6);ctx.font=`700 ${it.s}px "Aref Ruqaa"`;ctx.direction='rtl';ctx.textAlign='center';ctx.textBaseline='middle';
+  const rv=prog(t,it.a,it.a+1.6);ctx.font=`700 ${it.s}px "Aref Ruqaa Ink"`;ctx.direction='rtl';ctx.textAlign='center';ctx.textBaseline='middle';
   const wd=ctx.measureText(s).width;ctx.beginPath();ctx.rect(it.x+wd/2+10-(wd+20)*rv,it.y-it.s,(wd+20)*rv,it.s*2);ctx.clip();
   const g=ctx.createLinearGradient(it.x-it.s/2,it.y-it.s/2,it.x+it.s/2,it.y+it.s/2);g.addColorStop(0,role(b,it.r));g.addColorStop(.5,'#ffffff');g.addColorStop(1,role(b,it.r));ctx.fillStyle=it.r==='gold'?g:role(b,it.r);ctx.fillText(s,it.x,it.y)}
  else if(it.T==='r'){ctx.restore();ornament(b,t,it.x,it.y,it.s,al);return}
  else if(it.T==='l'){const k=prog(t,it.a,it.a+1.2);ctx.strokeStyle=role(b,it.r);ctx.lineWidth=1.8;ctx.beginPath();ctx.moveTo(it.x-it.w/2*k,it.y);ctx.lineTo(it.x+it.w/2*k,it.y);ctx.stroke()}
+ else if(it.T==='c'){const im=tint(it.f,role(b,it.r));if(im){const w=it.w*(.94+.06*kin),h=w*im.height/im.width;ctx.drawImage(im,it.x-w/2,it.y-h/2+off,w,h)}}
  else if(it.T==='i'){icon(it.k,it.x,it.y+off,it.s,role(b,it.r))}
  ctx.restore()}
 
@@ -238,14 +249,107 @@ function drawItem(it,t,b){
 function frame(t){
  const T=TPL[S.tpl],b=BG[S.bg];
  ctx.clearRect(0,0,W,H);
- if(T.fam==='bokeh'||T.fam==='arch')bokeh(b,t);else silk(b,t);
- if(T.stars)stars(t);
- if(T.photo)drawPhoto();
- if(T.fam==='arch')arch(b);
+ if(T.env){envFrame(t,T,b);return}
+ if(photoImg)drawPhoto(!!T.photo,b);
+ else{
+  if(T.fam==='bokeh'||T.fam==='arch')bokeh(b,t);else silk(b,t);
+  if(T.stars)stars(t);
+  if(T.fam==='arch')arch(b)}
  if(T.deco){if(T.deco.includes('waves'))waves(b,t);if(T.deco.includes('lamp'))lamp(b,t);if(T.deco.includes('blossoms'))blossoms()}
  for(const it of T.it)drawItem(it,t,b);
  dust(b,t);
  const fk=prog(t,0.2,1.4);ctx.globalAlpha=fk*.5;ctx.strokeStyle=b.gold;ctx.lineWidth=1.6;ctx.strokeRect(30,30,W-60,H-60);ctx.globalAlpha=1}
+
+
+/* ---------- ظرف بختم الشمع ---------- */
+const EBG=[66,58,57,34,62,64,6,7,41,1,59,53,1070,1071,1073,1074,1075,1077,1078,1079,1080,1082,1083,1085,1086,1087,1088,1089,1090,1091,1092,1093,1094,1095,1097,1098,1099,1100,1101,1103,1104,1105,1106,1107,1108,1109,1110,1111,1112];let EBI=0;
+const rr=(x,y,w,h,r)=>{ctx.beginPath();ctx.roundRect(x,y,w,h,r)};
+function etxt(s,x,y,size,font,col,al,w){if(al<=0.01||!s)return;ctx.save();ctx.globalAlpha=al;ctx.fillStyle=col;ctx.font=`${size}px "${font}"`;ctx.textAlign='center';ctx.textBaseline='middle';ctx.direction=isAr(s)?'rtl':'ltr';ctx.fillText(s,x,y+(1-al)*14,w);ctx.restore()}
+const EPP=[1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,31,32,33,34,35,36,37,38,39,40,41,42,43,44,45,46,47,48,49,50,51,52,53,54,55,56,57,58,59,60,61,62,63,64,65,66,67,68,69,70,71,72,73,74,75,76,77,78,79,80,81,82,83,84,85,86,87,88,89,90,91,92,93,94,95,96,97];const ESP=[[0.5, 0.485], [0.49, 0.5], [0.5, 0.46], [0.5, 0.44], [0.5, 0.54], [0.5, 0.5], [0.5, 0.48], [0.52, 0.45], [0.5, 0.5], [0.5, 0.6], [0.46, 0.5], [0.5, 0.45], [0.5, 0.5], [0.5, 0.5], [0.5, 0.5], [0.5, 0.5], [0.5, 0.5], [0.5, 0.5], [0.5, 0.5], [0.5, 0.5], [0.5, 0.5], [0.5, 0.5], [0.5, 0.5], [0.5, 0.5], [0.5, 0.5], [0.5, 0.5], [0.5, 0.5], [0.5, 0.5], [0.5, 0.5], [0.5, 0.5], [0.5, 0.5], [0.5, 0.5], [0.5, 0.5], [0.5, 0.5], [0.5, 0.5], [0.5, 0.5], [0.5, 0.48], [0.5, 0.38], [0.5, 0.46], [0.5, 0.53], [0.5, 0.53], [0.5, 0.42], [0.5, 0.5], [0.5, 0.5], [0.5, 0.5], [0.5, 0.5], [0.5, 0.5], [0.5, 0.5], [0.5, 0.5], [0.5, 0.5], [0.5, 0.5], [0.5, 0.5], [0.5, 0.5], [0.5, 0.5], [0.5, 0.5], [0.5, 0.5], [0.5, 0.5], [0.5, 0.5], [0.5, 0.5], [0.5, 0.5], [0.5, 0.5], [0.5, 0.5], [0.5, 0.5], [0.5, 0.5], [0.5, 0.5], [0.5, 0.5], [0.5, 0.5], [0.5, 0.5], [0.5, 0.5], [0.5, 0.5], [0.5, 0.5], [0.5, 0.5], [0.5, 0.5], [0.5, 0.5], [0.5, 0.5], [0.5, 0.5], [0.5, 0.5], [0.5, 0.5], [0.5, 0.5], [0.5, 0.5], [0.5, 0.5], [0.5, 0.5], [0.5, 0.5], [0.5, 0.5], [0.5, 0.5], [0.5, 0.5], [0.5, 0.5], [0.5, 0.5], [0.5, 0.5], [0.5, 0.5], [0.5, 0.5], [0.5, 0.5], [0.5, 0.5], [0.5, 0.5], [0.5, 0.5], [0.5, 0.5], [0.5, 0.5]];let EPI=0,EMODE=0,RIBC=0;const RCOL=[null,'white','#e8cf9c','#8a1f3a','#d9a0a8','#2f5d4a','#1f2f5c','#b8892f'];const RCC={};function ribf(i,col){const src=img(RIBF[i]);if(!col||!src.complete||!src.naturalWidth)return src;const k=i+col;if(RCC[k])return RCC[k];const q=document.createElement('canvas');q.width=src.naturalWidth;q.height=src.naturalHeight;const x=q.getContext('2d');x.drawImage(src,0,0);if(col==='white'){x.globalCompositeOperation='source-atop';x.fillStyle='rgba(255,255,255,.62)';x.fillRect(0,0,q.width,q.height);x.globalCompositeOperation='multiply';x.fillStyle='#fdfdfd';x.fillRect(0,0,q.width,q.height);x.globalCompositeOperation='destination-in';x.drawImage(src,0,0);return RCC[k]=q}x.globalCompositeOperation='multiply';x.fillStyle=col;x.fillRect(0,0,q.width,q.height);x.globalCompositeOperation='destination-in';x.drawImage(src,0,0);return RCC[k]=q}
+
+const RIBF=[...Array(11).keys()].map(i=>'assets/rib/f'+String(i).padStart(2,'0')+'.webp');RIBF.forEach(f=>img(f));
+function gift(t,b){
+ const u2=prog(t,3.9,5.0);if(u2>=1)return;
+ const pos=Math.max(0,Math.min(10,(t-1.1)/2.6*10)),i0=Math.floor(pos),i1=Math.min(10,i0+1),fr=pos-i0;
+ const a=ribf(i0,RCOL[RIBC]),c=ribf(i1,RCOL[RIBC]);if(!a||!(a.naturalWidth||a.width))return;
+ ctx.save();ctx.translate(u2*u2*W*1.15,0);
+ ctx.shadowColor='rgba(40,20,10,.38)';ctx.shadowBlur=22;ctx.shadowOffsetY=10;
+ const sway=t<1.1?Math.sin(t*5)*.004:0;ctx.translate(W/2,640);ctx.rotate(sway);ctx.translate(-W/2,-640);
+ ctx.globalAlpha=1;ctx.drawImage(a,0,0,W,H);
+ if(fr>0.02&&c&&(c.naturalWidth||c.width)){ctx.shadowColor='transparent';ctx.globalAlpha=fr;ctx.drawImage(c,0,0,W,H)}
+ ctx.restore();ctx.globalAlpha=1}
+
+function giftOld(t,b){
+ const u1=prog(t,1.3,2.7),u2=prog(t,2.6,3.8);if(u2>=1)return;
+ const col=b.c[1],hi=mix(col,'#ffffff',.4),lo=mix(col,'#000000',.38),cx=W/2,cy=640,slide=u2*u2*W*1.1;
+ const sat=(x0,y0,x1,y1)=>{const g=ctx.createLinearGradient(x0,y0,x1,y1);g.addColorStop(0,lo);g.addColorStop(.28,hi);g.addColorStop(.55,col);g.addColorStop(1,lo);return g};
+ ctx.save();ctx.translate(slide,0);ctx.shadowColor='rgba(0,0,0,.32)';ctx.shadowBlur=20;ctx.shadowOffsetY=9;
+ const bh=120;ctx.fillStyle=sat(0,cy-bh/2,0,cy+bh/2);ctx.fillRect(-W,cy-bh/2,W*3,bh);ctx.shadowColor='transparent';
+ const sh=((t*.5)%2)*W*1.6-W*.3,sg2=ctx.createLinearGradient(sh-90,0,sh+90,0);sg2.addColorStop(0,'rgba(255,255,255,0)');sg2.addColorStop(.5,'rgba(255,255,255,.28)');sg2.addColorStop(1,'rgba(255,255,255,0)');ctx.fillStyle=sg2;ctx.fillRect(-W,cy-bh/2,W*3,bh);
+ ctx.translate(cx,cy);
+ // الذيلان
+ for(const sd of[-1,1]){ctx.save();ctx.shadowColor='rgba(0,0,0,.28)';ctx.shadowBlur=14;ctx.shadowOffsetY=6;ctx.rotate(sd*(.26+.55*u1*(sd>0?1.3:.7)));const L=300*(1+.5*u1),w=92;ctx.beginPath();ctx.moveTo(-w/2,0);ctx.lineTo(w/2,0);ctx.lineTo(w/2*1.06,L);ctx.lineTo(0,L-40);ctx.lineTo(-w/2*1.06,L);ctx.closePath();ctx.fillStyle=sat(-w/2,0,w/2,0);ctx.fill();ctx.restore()}
+ // العقدتان (الحلقتان)
+ const lp=1-u1;
+ if(lp>.03){for(const[ls,lr] of [[1.3,-.2],[.82,.34]])for(const sd of[-1,1]){ctx.save();ctx.scale(ls,ls);ctx.rotate(sd*lr);ctx.shadowColor='rgba(0,0,0,.3)';ctx.shadowBlur=14;ctx.shadowOffsetY=6;ctx.scale(sd*lp,1-.3*u1);ctx.rotate(-.35*u1);ctx.beginPath();ctx.moveTo(0,0);ctx.bezierCurveTo(70,-120,230,-112,212,-4);ctx.bezierCurveTo(230,104,70,112,0,0);ctx.closePath();const lg=ctx.createLinearGradient(0,-90,200,90);lg.addColorStop(0,lo);lg.addColorStop(.35,hi);lg.addColorStop(.7,col);lg.addColorStop(1,lo);ctx.fillStyle=lg;ctx.fill();ctx.shadowColor='transparent';ctx.strokeStyle='rgba(255,255,255,.22)';ctx.lineWidth=3;ctx.beginPath();ctx.moveTo(26,-4);ctx.bezierCurveTo(90,-70,170,-66,176,-4);ctx.stroke();ctx.restore()}}
+ // العقدة الوسطى
+ const ks=Math.max(.02,1-.9*u1);ctx.save();ctx.scale(ks,ks);ctx.shadowColor='rgba(0,0,0,.3)';ctx.shadowBlur=10;ctx.beginPath();ctx.roundRect(-38,-48,76,96,14);ctx.fillStyle=sat(-38,0,38,0);ctx.fill();ctx.restore();
+ ctx.restore()}
+function envFrame(t,T,b){
+ const dark=b.c[0],mid=b.c[1],gold='#b08a4a',ink=dark;
+ // الخلفية الحقيقية (خلف الظرف)
+ if(photoImg)drawPhoto(false,b);
+ else if(EBI>0){const im=img('assets/bg/bg'+EBG[EBI-1]+'.jpg');if(im.complete&&im.naturalWidth)ctx.drawImage(im,0,0,W,H);else{ctx.fillStyle='#efe6d8';ctx.fillRect(0,0,W,H)}}
+ else{const g=ctx.createLinearGradient(0,0,W,H);g.addColorStop(0,'#f4ecdf');g.addColorStop(1,'#d9c8ae');ctx.fillStyle=g;ctx.fillRect(0,0,W,H)}
+ const off=EMODE===1?1.4:(EMODE===2?-1.2:0),q=(a,c)=>prog(t+off,a,c);
+ // الكتابة فوق الخلفية
+ if(t+off>4.6){const gl=ctx.createRadialGradient(W/2,640,60,W/2,640,560);gl.addColorStop(0,'rgba(255,250,240,'+(.38*q(5,7))+')');gl.addColorStop(1,'rgba(255,250,240,0)');ctx.fillStyle=gl;ctx.fillRect(0,0,W,H);const cx=W/2;
+  const bs=tint('cal_bsm07',gold);if(bs){ctx.save();ctx.globalAlpha=q(5.4,6.4);const w=260,h=w*bs.height/bs.width;ctx.drawImage(bs,cx-w/2,200,w,h);ctx.restore()}
+  const dw=tint('cal_daawa1',ink);if(dw){ctx.save();ctx.globalAlpha=q(6,7);const w=190,h=w*dw.height/dw.width;ctx.drawImage(dw,cx-w/2,290,w,h);ctx.restore()}
+  etxt(FV.l1,cx,462,34,A,ink,q(6.6,7.4),560);
+  etxt(FV.n1,cx,570,104,A,ink,q(7,8),560);
+  etxt('و',cx,660,50,A,gold,q(7.4,8.2));
+  etxt(FV.n2,cx,752,104,A,ink,q(7.6,8.6),560);
+  etxt(FV.en,cx,850,36,C,gold,q(8.2,9.2),600);
+  ctx.save();ctx.globalAlpha=q(8.6,9.4);ctx.strokeStyle=gold;ctx.lineWidth=1.4;ctx.beginPath();ctx.moveTo(cx-130,908);ctx.lineTo(cx+130,908);ctx.stroke();ctx.restore();
+  etxt(FV.d,cx,962,44,M,ink,q(9,9.8),560);
+  etxt(FV.pl,cx,1030,36,A,ink,q(9.6,10.4),560);
+  const bl=tint('cal_g4',gold);if(bl){ctx.save();ctx.globalAlpha=q(10.2,11.2);const w=460,h=w*bl.height/bl.width;ctx.drawImage(bl,cx-w/2,1110,w,h);ctx.restore()}
+  for(const[px,py,ph] of [[.18,.16,0],[.84,.22,1.6],[.5,.9,3.1],[.12,.75,2.2]]){const k2=Math.max(0,Math.sin(t*1.5+ph));ctx.save();ctx.globalAlpha=q(7,8);sparkle(W*px,H*py,8+16*k2,k2,gold);ctx.restore()}}
+ if(EMODE===1){
+  const pap=img('assets/env/e'+(EPI+1)+'.jpg'),ok=pap.complete&&pap.naturalWidth;
+  const pull=prog(t,1.0,2.6),pD=prog(t,2.3,3.5);
+  if(pD<1){const spx=ESP[EPI][0]*W,spy=ESP[EPI][1]*H;
+   ctx.save();ctx.globalAlpha=1-pD;ctx.translate(spx,spy);ctx.rotate(-.012*pull);ctx.scale(1+.05*pull+.03*pD,1+.05*pull+.03*pD);ctx.translate(-spx+34*pull,-spy-10*pull);
+   if(ok)ctx.drawImage(pap,0,0,W,H);else{ctx.fillStyle='#e9dcc6';ctx.fillRect(0,0,W,H)}
+   const ph=((t*.45)%2.4)-.7,gx=ph*W*1.4,lg=ctx.createLinearGradient(gx-160,0,gx+160,H*.6);lg.addColorStop(0,'rgba(255,255,255,0)');lg.addColorStop(.5,'rgba(255,255,255,.2)');lg.addColorStop(1,'rgba(255,255,255,0)');ctx.fillStyle=lg;ctx.fillRect(0,0,W,H);ctx.restore();
+   // ضباب كريمي ناعم أثناء الذوبان
+   ctx.save();ctx.globalAlpha=.85*Math.sin(pD*Math.PI);const hz=ctx.createRadialGradient(spx,spy,20,spx,spy,700);hz.addColorStop(0,'rgba(255,250,238,1)');hz.addColorStop(1,'rgba(250,238,220,.7)');ctx.fillStyle=hz;ctx.fillRect(0,0,W,H);ctx.restore();
+   const pa=1-pD;ctx.save();for(let i=0;i<6;i++){const k2=Math.max(0,Math.sin(t*2.2+i*1.3));ctx.globalAlpha=pa*k2;const an=i*1.05+t*.5,r=40+16*i;sparkle(spx+Math.cos(an)*r,spy+Math.sin(an)*r*.8,9+12*k2,1,'#fff6d8')}ctx.restore()}
+  ctx.globalAlpha=1;return}
+ // الظرف الحقيقي يملأ الشاشة ثم ينفتح كبابين
+ const pOpen=EMODE===2?prog(t,4.6,7.0):prog(t,3.4,5.8);
+ if(pOpen<1){
+  const pap=img('assets/env/e'+(EPI+1)+'.jpg'),ok=pap.complete&&pap.naturalWidth;
+  const zoom=1+.04*Math.min(1,t/3.4),dx=pOpen*pOpen*(W/2+30);
+  const spx=ESP[EPI][0]*W,spy=ESP[EPI][1]*H;
+  const half=(left)=>{ctx.save();ctx.translate(left?-dx:dx,0);ctx.beginPath();if(left)ctx.rect(0,0,W/2,H);else ctx.rect(W/2,0,W/2,H);ctx.clip();ctx.translate(W/2,H/2);ctx.scale(zoom,zoom);ctx.translate(-W/2,-H/2);
+   if(ok)ctx.drawImage(pap,0,0,W,H);else{ctx.fillStyle='#e9dcc6';ctx.fillRect(0,0,W,H)}
+   // لمعة تمرّ على الورق
+   const ph=((t*.45)%2.4)-.7,gx=ph*W*1.4;const lg=ctx.createLinearGradient(gx-160,0,gx+160,H*.6);lg.addColorStop(0,'rgba(255,255,255,0)');lg.addColorStop(.5,'rgba(255,255,255,.22)');lg.addColorStop(1,'rgba(255,255,255,0)');ctx.fillStyle=lg;ctx.fillRect(0,0,W,H);
+   // ظل الحافة عند الانفتاح
+   if(pOpen>0){const eg=ctx.createLinearGradient(left?W/2-90:W/2+90,0,left?W/2:W/2,0);}
+   ctx.restore()};
+  // ظل خلف البابين
+  if(pOpen>0){const sg=ctx.createLinearGradient(W/2-dx-40,0,W/2+dx+40,0);sg.addColorStop(0,'rgba(30,15,5,0)');sg.addColorStop(.5,'rgba(30,15,5,'+(.35*(1-pOpen))+')');sg.addColorStop(1,'rgba(30,15,5,0)');ctx.fillStyle=sg;ctx.fillRect(0,0,W,H)}
+  half(true);half(false);if(EMODE===2)gift(t,b);
+  // ظل على حافتي البابين
+  if(pOpen>0){for(const side of [-1,1]){const ex=W/2+side*dx*1,g2=ctx.createLinearGradient(ex,0,ex+side*-60,0);g2.addColorStop(0,'rgba(30,15,5,.35)');g2.addColorStop(1,'rgba(30,15,5,0)');ctx.fillStyle=g2;ctx.fillRect(Math.min(ex,ex-side*60),0,60,H)}}
+  // شرارات الختم
+  const pa=EMODE===2?0:1-prog(t,3.2,4.2);
+  if(pa>0){ctx.save();for(let i=0;i<5;i++){const k2=Math.max(0,Math.sin(t*2.2+i*1.3));ctx.globalAlpha=pa*k2;const an=i*1.257+t*.4,r=34+14*i;sparkle(spx+Math.cos(an)*r,spy+Math.sin(an)*r*.8,9+12*k2,1,'#fff6d8')}const pu=Math.max(0,1-Math.abs(t-3.1)*2.5);if(pu>0){ctx.globalAlpha=pu*.5;const rg=ctx.createRadialGradient(spx,spy,10,spx,spy,160);rg.addColorStop(0,'rgba(255,240,200,1)');rg.addColorStop(1,'rgba(255,240,200,0)');ctx.fillStyle=rg;ctx.fillRect(0,0,W,H)}ctx.restore()}
+ }
+ ctx.globalAlpha=1}
 
 /* ---------- تشغيل ---------- */
 let t0=performance.now(),recording=false,manualT=null;
@@ -253,6 +357,7 @@ const dur=()=>TPL[S.tpl].dur;
 function loop(now){const t=manualT!=null?manualT:((now-t0)/1000)%(dur()+1.2);frame(Math.min(t,dur()));requestAnimationFrame(loop)}
 requestAnimationFrame(loop);
 $('replay').onclick=()=>{t0=performance.now()};
+$('nophoto').onclick=()=>{photoImg=null;$('photo').value='';t0=performance.now()};
 $('photo').onchange=e=>{const f=e.target.files[0];if(!f)return;const im=new Image();im.onload=()=>{photoImg=im;t0=performance.now()};im.src=URL.createObjectURL(f)};
 
 /* ---------- حفظ فيديو ---------- */
@@ -273,8 +378,9 @@ function build(){
  const T=L[lang];document.documentElement.lang=lang;document.documentElement.dir=lang==='ar'?'rtl':'ltr';
  document.querySelectorAll('[data-k]').forEach(e=>e.textContent=T[e.dataset.k]);$('replay').textContent=T.replay;$('shuf').textContent=T.shuf;$('save').textContent=T.save;document.title=T.title;
  const tp=$('tpls');tp.textContent='';TPL.forEach((x,i)=>{const b=document.createElement('button');b.className='chip'+(S.tpl===i?' on':'');b.textContent=(i+1)+'. '+x.n[lang];b.onclick=()=>{loadTpl(i);t0=performance.now();build();buildFields()};tp.append(b)});
- const op=$('orns');op.textContent='';ORN.forEach((x,i)=>{const b=document.createElement('button');b.className='chip'+(S.orn===i?' on':'');b.textContent=x.n[lang];b.onclick=()=>{S.orn=i;t0=performance.now();build()};op.append(b)});
+ const op=$('orns');op.textContent='';ORN.forEach((x,i)=>{const b=document.createElement('button');b.className='chip'+(S.orn===i?' on':'');b.style.padding='4px 8px';if(x.k==='img'){const im=document.createElement('img');im.src='assets/'+x.f+'.webp';im.style.cssText='height:40px;max-width:70px;object-fit:contain;display:block';b.append(im)}else b.textContent=x.n[lang];b.onclick=()=>{S.orn=i;t0=performance.now();build()};op.append(b)});
  const bx=$('bgs');bx.textContent='';BG.forEach((b,i)=>{const s=document.createElement('button');s.className='sw'+(S.bg===i?' on':'');s.style.background=`linear-gradient(135deg,${b.c[0]},${b.c[1]} 55%,${b.c[2]})`;s.title=b.n;s.onclick=()=>{S.bg=i;t0=performance.now();build()};bx.append(s)});
+ {let bi=$('bgimgs');if(!bi){bi=document.createElement('div');bi.id='bgimgs';bi.className='chips';$('bgs').after(bi)}bi.textContent='';if(TPL[S.tpl].env){const mk=(lab,k,src)=>{const b2=document.createElement('button');b2.className='chip'+(EBI===k?' on':'');b2.style.padding='3px';if(src){const im=document.createElement('img');im.src=src;im.style.cssText='height:62px;width:35px;object-fit:cover;display:block;border-radius:3px';b2.append(im)}else b2.textContent=lab;b2.onclick=()=>{EBI=k;t0=performance.now();build()};bi.append(b2)};const mk2=(k)=>{const b3=document.createElement('button');b3.className='chip'+(EPI===k?' on':'');b3.style.padding='3px';const im=document.createElement('img');im.src='assets/th/e'+EPP[k]+'.jpg';im.style.cssText='height:62px;width:35px;object-fit:cover;display:block;border-radius:3px;outline:2px solid #b08a4a';b3.append(im);b3.onclick=()=>{EPI=k;t0=performance.now();build()};bi.append(b3)};const lm=document.createElement('div');lm.style.cssText='width:100%;font-size:12px;opacity:.7';lm.textContent={ar:'طريقة الفتح',en:'Opening style',fr:'Ouverture'}[lang];bi.append(lm);[[0,{ar:'أبواب',en:'Doors',fr:'Portes'}],[1,{ar:'ذوبان',en:'Dissolve',fr:'Fondu'}],[2,{ar:'🎀 حلّ الشريطة (كالهدية)',en:'Untie ribbon',fr:'Dénouer le ruban'}]].forEach(([m,n])=>{const bb=document.createElement('button');bb.className='chip'+(EMODE===m?' on':'');bb.textContent=n[lang];bb.onclick=()=>{EMODE=m;t0=performance.now();build()};bi.append(bb)});if(EMODE===2){const lr=document.createElement('div');lr.style.cssText='width:100%;font-size:12px;opacity:.7';lr.textContent={ar:'لون الشريطة',en:'Ribbon colour',fr:'Couleur du ruban'}[lang];bi.append(lr);RCOL.forEach((c,k)=>{const sw=document.createElement('button');sw.className='sw'+(RIBC===k?' on':'');sw.style.background=c==='white'?'#fff':(c||'#f3ead6');sw.onclick=()=>{RIBC=k;t0=performance.now();build()};bi.append(sw)})}const lab=document.createElement('div');lab.style.cssText='width:100%;font-size:12px;opacity:.7';lab.textContent={ar:'ورق الظرف',en:'Envelope paper',fr:'Papier enveloppe'}[lang];bi.append(lab);EPP.forEach((x,k)=>mk2(k));const lab2=document.createElement('div');lab2.style.cssText='width:100%;font-size:12px;opacity:.7';lab2.textContent={ar:'الخلفية خلف الظرف',en:'Background behind',fr:'Fond derrière'}[lang];bi.append(lab2);mk('—',0);EBG.forEach((id,k)=>mk('',k+1,'assets/th/bg'+id+'.jpg'))}}
  const lg=$('lang');lg.textContent='';['ar','en','fr'].forEach(c=>{const b=document.createElement('button');b.textContent=c.toUpperCase();b.className=c===lang?'on':'';b.onclick=()=>{lang=c;build()};lg.append(b)})}
 $('shuf').onclick=()=>{S.bg=(S.bg+1+Math.floor(Math.random()*(BG.length-1)))%BG.length;t0=performance.now();build()};
 loadTpl(0);build();buildFields();
