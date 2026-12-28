@@ -123,13 +123,13 @@ const T8=()=>P([
 
 const T9=()=>P([
  bg(B+'lines_dark.jpg',0,0,{zoom:.03}),fx('dust',0,{count:30,color:'#d8c0a0',alpha:.5}),
- rg(R+'diamond_dark.webp',295,575,210,.2,{loop:'once',inDur:1.5}),
- im(C+'v9_glyph.webp',299,378,87,1.2,{anim:'down',inDur:1.4}),
- im(C+'v9_mama.webp',116,690,198,3.2),im(C+'v9_mohamed.webp',395,622,300,3.6),tx('MAMA\nMOUHAMED',111,752,19,4,LAT({lh:1.45,weight:600})),
- tx('MOUHAMED\nJEDOU',430,778,19,4.4,LAT({lh:1.45,weight:600})),
- tx('14  DECEMBER  2026',288,832,19,5.2,{font:'Montserrat',weight:600,ls:3}),
- tx('الحمـــــدلله الذي بفضله تؤلف القلـــــوب',288,79,26,7),tx('وبنعمتـــــــه تتم الصـــــالحات',288,134,26,7.7),tx('تمت بفضل الله',288,181,26,8.4),
- im(C+'v9_khutba.webp',288,247,344,9.2,{inDur:1.6})
+ rg(R+'ring_35.webp',288,420,320,.3,{loop:'loop',inDur:1.5,end:8.8,outDur:.9}),
+ im(C+'v9_glyph.webp',288,120,87,1.2,{anim:'down',inDur:1.4}),
+ tx('MAMA  &  MOUHAMED',288,720,24,3.2,LAT({lh:1.45,weight:600,ls:3,end:8.8})),
+ tx('MOUHAMED JEDOU',288,770,18,4,LAT({weight:600,ls:3,end:8.8})),
+ tx('14  DECEMBER  2026',288,830,19,5.2,{font:'Montserrat',weight:600,ls:3,end:8.8}),
+ tx('الحمـــــدلله الذي بفضله تؤلف القلـــــوب',288,300,26,9.4),tx('وبنعمتـــــــه تتم الصـــــالحات',288,355,26,10.1),tx('تمت بفضل الله',288,402,26,10.8),
+ im(C+'v9_khutba.webp',288,540,344,11.6,{inDur:1.6})
 ],23);
 
 const T10=()=>P([

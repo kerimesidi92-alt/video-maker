@@ -167,19 +167,27 @@ function drawLayerContent(L,t,box){
 }
 
 /* ---------- background layers ---------- */
+const VID={};
+function vid(src){let v=VID[src];if(!v){v=document.createElement('video');v.muted=true;v.playsInline=true;v.preload='auto';v.src=src;VID[src]=v}return v}
 function drawBg(ctx,L,t,tEnd){
   const d1=Math.max(.01,L.fadeIn==null?.5:L.fadeIn),d2=Math.max(.01,L.fadeOut==null?.5:L.fadeOut);
   const end=L.end>0?L.end:tEnd;
   const a=clamp((t-L.t0)/d1)*(1-clamp((t-end)/d2));
   if(a<=0)return;
   ctx.save();ctx.globalAlpha=a;
+  if(L.hue||(L.sat!=null&&L.sat!==1)||(L.bri!=null&&L.bri!==1))ctx.filter='hue-rotate('+(L.hue||0)+'deg) saturate('+(L.sat==null?1:L.sat)+') brightness('+(L.bri==null?1:L.bri)+')';
   if(L.src){
-    const im=img(L.src);
-    if(ok(im)){
+    const isV=/\.mp4$/i.test(L.src);const im=isV?vid(L.src):img(L.src);
+    if(isV&&im.readyState>=2){
+      const d=im.duration||10,want=(Math.max(0,t-L.t0)*(L.vspeed||1))%d;
+      if(Math.abs(im.currentTime-want)>0.02&&!im.seeking)im.currentTime=want;
+    }
+    if(isV?(im.readyState>=2):ok(im)){
       const dur=Math.max(.01,end-L.t0),z=1+(L.zoom||0)*clamp((t-L.t0)/dur);
-      const k=Math.max(W/im.naturalWidth,H/im.naturalHeight)*z;
+      const iw=im.naturalWidth||im.videoWidth,ih=im.naturalHeight||im.videoHeight;
+      const k=Math.max(W/iw,H/ih)*z;
       const px=(L.panX||0)*clamp((t-L.t0)/dur),py=(L.panY||0)*clamp((t-L.t0)/dur);
-      ctx.drawImage(im,W/2-im.naturalWidth*k/2+px,H/2-im.naturalHeight*k/2+py,im.naturalWidth*k,im.naturalHeight*k);
+      ctx.drawImage(im,W/2-iw*k/2+px,H/2-ih*k/2+py,iw*k,ih*k);
     }else{ctx.fillStyle=L.color||'#222';ctx.fillRect(0,0,W,H)}
   }else{
     const g=ctx.createLinearGradient(0,0,0,H);const cs=L.colors||['#222','#444'];
@@ -285,5 +293,5 @@ function projectEnd(P){
   let m=0;for(const L of P.layers){if(L.kind==='bg'){m=Math.max(m,L.end||0);continue}m=Math.max(m,(L.end>0?L.end+(L.outDur||.6):L.t0+(L.inDur||.8)))}
   return m;
 }
-g.Studio={W,H,render,bbox,newLayer,uid,img,ok,atlasMeta,projectEnd,isAr,stretch,clamp,ease};
+g.Studio={VID,W,H,render,bbox,newLayer,uid,img,ok,atlasMeta,projectEnd,isAr,stretch,clamp,ease};
 })(window);
