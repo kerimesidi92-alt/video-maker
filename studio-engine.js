@@ -159,6 +159,13 @@ function drawLayerContent(L,t,box){
     const w=L.w||200,h=L.h||200;
     lc.beginPath();
     if(L.shape==='circle')lc.ellipse(0,0,w/2,h/2,0,0,6.283);
+    else if(L.shape==='heart'){const a=w/2,b=h/2;lc.moveTo(0,b*.9);lc.bezierCurveTo(-a*1.25,b*.15,-a*.95,-b*.95,0,-b*.35);lc.bezierCurveTo(a*.95,-b*.95,a*1.25,b*.15,0,b*.9);lc.closePath()}
+    else if(L.shape==='star'){const R=Math.min(w,h)/2,r=R*.45;for(let i=0;i<10;i++){const a=-Math.PI/2+i*Math.PI/5,q=i%2?r:R;i?lc.lineTo(Math.cos(a)*q,Math.sin(a)*q):lc.moveTo(Math.cos(a)*q,Math.sin(a)*q)}lc.closePath()}
+    else if(L.shape==='sparkle'){const a=w/2,b=h/2,k=.14;lc.moveTo(0,-b);lc.quadraticCurveTo(a*k,-b*k,a,0);lc.quadraticCurveTo(a*k,b*k,0,b);lc.quadraticCurveTo(-a*k,b*k,-a,0);lc.quadraticCurveTo(-a*k,-b*k,0,-b);lc.closePath()}
+    else if(L.shape==='diamond'){lc.moveTo(0,-h/2);lc.lineTo(w/2,0);lc.lineTo(0,h/2);lc.lineTo(-w/2,0);lc.closePath()}
+    else if(L.shape==='triangle'){lc.moveTo(0,-h/2);lc.lineTo(w/2,h/2);lc.lineTo(-w/2,h/2);lc.closePath()}
+    else if(L.shape==='moon'){lc.arc(0,0,w/2,Math.PI*.2,Math.PI*1.8,false);lc.arc(w*.18,-h*.04,w*.4,Math.PI*1.75,Math.PI*.25,true);lc.closePath()}
+    else if(L.shape==='frame'){const r=Math.min(w,h)*.08;if(lc.roundRect){lc.roundRect(-w/2,-h/2,w,h,r);lc.moveTo(w/2-w*.04+0,0)}else lc.rect(-w/2,-h/2,w,h)}
     else if(L.shape==='arch'){lc.moveTo(-w/2,h/2);lc.lineTo(-w/2,-h/2+w/2);lc.arc(0,-h/2+w/2,w/2,Math.PI,0);lc.lineTo(w/2,h/2);lc.closePath()}
     else{const r=L.radius||0;if(lc.roundRect)lc.roundRect(-w/2,-h/2,w,h,r);else lc.rect(-w/2,-h/2,w,h)}
     if(L.fill)lc.fill();if(L.lw!==0)lc.stroke();lc.restore();
@@ -209,6 +216,20 @@ function drawEffect(ctx,L,t){
   const n=Math.min(PARTS.length,L.count||46);
   if(L.effect==='stars'){
     for(let i=0;i<n;i++){const s=PARTS[i];ctx.globalAlpha=a0*(.2+.8*Math.abs(Math.sin(t*1.3+s.p)))*(L.alpha==null?1:L.alpha);ctx.beginPath();ctx.arc(s.x,(s.y*.9),s.r*.7,0,6.283);ctx.fill()}
+  }else if(L.effect==='sparkle'){
+    for(let i=0;i<n;i++){const s=PARTS[i];const tw=Math.pow(Math.abs(Math.sin(t*1.1+s.p*3)),6);const r=(s.r*2.2+3)*tw;if(r<.5)continue;ctx.globalAlpha=a0*tw*(L.alpha==null?1:L.alpha);ctx.beginPath();const x=s.x,y=s.y*.95;ctx.moveTo(x,y-r*2.2);ctx.lineTo(x+r*.35,y-r*.35);ctx.lineTo(x+r*2.2,y);ctx.lineTo(x+r*.35,y+r*.35);ctx.lineTo(x,y+r*2.2);ctx.lineTo(x-r*.35,y+r*.35);ctx.lineTo(x-r*2.2,y);ctx.lineTo(x-r*.35,y-r*.35);ctx.closePath();ctx.fill()}
+  }else if(L.effect==='bokeh'){
+    for(let i=0;i<Math.min(n,22);i++){const s=PARTS[i];const R=24+s.r*11;const y=((s.y-t*s.v*.35)%(H+200)+H+200)%(H+200)-100,x=s.x+Math.sin(t*.35+s.p)*30;
+      const g=ctx.createRadialGradient(x,y,0,x,y,R);g.addColorStop(0,L.color||'#f3d287');g.addColorStop(1,'rgba(255,255,255,0)');ctx.globalAlpha=a0*(.12+.28*Math.abs(Math.sin(t*.6+s.p)))*(L.alpha==null?1:L.alpha);ctx.fillStyle=g;ctx.beginPath();ctx.arc(x,y,R,0,6.283);ctx.fill()}
+  }else if(L.effect==='hearts'){
+    for(let i=0;i<Math.min(n,26);i++){const s=PARTS[i];const y=((s.y-t*s.v*.8)%(H+80)+H+80)%(H+80)-40,x=s.x+Math.sin(t*.9+s.p)*20,z=5+s.r*3.2;
+      ctx.globalAlpha=a0*(.35+.5*Math.abs(Math.sin(t*1.2+s.p)))*(L.alpha==null?.9:L.alpha);ctx.beginPath();ctx.moveTo(x,y+z);ctx.bezierCurveTo(x-z*1.4,y-z*.2,x-z*.9,y-z*1.2,x,y-z*.5);ctx.bezierCurveTo(x+z*.9,y-z*1.2,x+z*1.4,y-z*.2,x,y+z);ctx.fill()}
+  }else if(L.effect==='rays'){
+    ctx.globalCompositeOperation='lighter';
+    for(let i=0;i<7;i++){const ang=-.5+i*.17+Math.sin(t*.25+i)*.04,x0=W*.5+(i-3)*30;const g=ctx.createLinearGradient(x0,0,x0+Math.sin(ang)*900,900);g.addColorStop(0,L.color||'#f3d287');g.addColorStop(1,'rgba(255,255,255,0)');
+      ctx.globalAlpha=a0*(.07+.05*Math.sin(t*.7+i*1.3))*(L.alpha==null?1:L.alpha)*1.6;ctx.fillStyle=g;ctx.beginPath();ctx.moveTo(x0-14,0);ctx.lineTo(x0+14,0);ctx.lineTo(x0+Math.sin(ang)*1100+160,1100);ctx.lineTo(x0+Math.sin(ang)*1100-160,1100);ctx.closePath();ctx.fill()}
+  }else if(L.effect==='glitter'){
+    for(let i=0;i<n*2&&i<PARTS.length;i++){const s=PARTS[i];const tw=Math.abs(Math.sin(t*3.2+s.p*7));ctx.globalAlpha=a0*tw*tw*(L.alpha==null?1:L.alpha);ctx.beginPath();ctx.arc((s.x*1.7+i*37)%W,(s.y*1.3+i*53)%H,.8+s.r*.35,0,6.283);ctx.fill()}
   }else{ // dust rising
     for(let i=0;i<n;i++){const s=PARTS[i];const y=((s.y-t*s.v)%(H+40)+H+40)%(H+40)-20,x=s.x+Math.sin(t*.8+s.p)*14;
       ctx.globalAlpha=a0*(.25+.6*Math.abs(Math.sin(t*1.7+s.p)))*(L.alpha==null?.9:L.alpha);ctx.beginPath();ctx.arc(x,y,s.r,0,6.283);ctx.fill()}
