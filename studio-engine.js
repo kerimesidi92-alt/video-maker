@@ -81,6 +81,7 @@ function drawText(L,box){
   const size=L.size||40,lh=(L.lh||1.35)*size;
   lc.textBaseline='middle';
   lc.fillStyle=L.color||'#fff';
+  if(L.grad&&L.grad.length>1){const hh=lines.length*lh,gy0=L.y-hh/2,g=lc.createLinearGradient(0,gy0,0,gy0+hh);L.grad.forEach((c,i)=>g.addColorStop(i/(L.grad.length-1),c));lc.fillStyle=g}
   const ls=L.ls||0;
   if('letterSpacing' in lc)lc.letterSpacing=ls+'px';
   if(L.shadow){lc.shadowColor=L.shadowColor||'rgba(0,0,0,.45)';lc.shadowBlur=L.shadow}
@@ -178,11 +179,11 @@ function drawBg(ctx,L,t,tEnd){
   if(L.hue||(L.sat!=null&&L.sat!==1)||(L.bri!=null&&L.bri!==1))ctx.filter='hue-rotate('+(L.hue||0)+'deg) saturate('+(L.sat==null?1:L.sat)+') brightness('+(L.bri==null?1:L.bri)+')';
   if(L.src){
     const isV=/\.mp4$/i.test(L.src);const im=isV?vid(L.src):img(L.src);
-    if(isV&&im.readyState>=2){
+    if(isV&&im.readyState>=1&&im.duration){
       const d=im.duration||10,want=(Math.max(0,t-L.t0)*(L.vspeed||1))%d;
-      if(Math.abs(im.currentTime-want)>0.02&&!im.seeking)im.currentTime=want;
+      if(Math.abs(im.currentTime-want)>0.06&&!im.seeking)im.currentTime=want;
     }
-    if(isV?(im.readyState>=2):ok(im)){
+    if(isV?(im.videoWidth>0&&im.readyState>=1):ok(im)){
       const dur=Math.max(.01,end-L.t0),z=1+(L.zoom||0)*clamp((t-L.t0)/dur);
       const iw=im.naturalWidth||im.videoWidth,ih=im.naturalHeight||im.videoHeight;
       const k=Math.max(W/iw,H/ih)*z;
@@ -233,16 +234,31 @@ function render(ctx,P,t){
     const box=[0,0,W,H];
     // anims that transform
     const ai=L.anim||'fade',ao=L.animOut||'fade';
-    let tx=0,ty=0,sc=1,alpha=(L.opacity==null?1:L.opacity),blur=0;
+    let tx=0,ty=0,sc=1,alpha=(L.opacity==null?1:L.opacity),blur=0,rot=0,sx=1;
     const eI=easeOut(pin),eO=ease(pout);
     if(L.kind==='line'){L._u=ai==='fade'?1:ease(pin)}
     if(ai==='rise'){ty+=(1-eI)*26}
     if(ai==='drop'){ty-=(1-eI)*26}
     if(ai==='zoom'){sc*=.82+.18*eI}
     if(ai==='blur'){blur+=(1-eI)*14}
+    if(ai==='slideR')tx+=(1-eI)*110;
+    if(ai==='slideL')tx-=(1-eI)*110;
+    if(ai==='slideU')ty+=(1-eI)*110;
+    if(ai==='slideD')ty-=(1-eI)*110;
+    if(ai==='zoomout')sc*=1.45-.45*eI;
+    if(ai==='spin'){rot-=(1-eI)*200;sc*=.5+.5*eI}
+    if(ai==='flip')sx=Math.max(.02,eI);
+    if(ai==='bounce'){const b=pin<1?(1-Math.pow(1-pin,3)*Math.cos(pin*9)):1;ty-=(1-b)*170}
     if(ao==='rise')ty-=eO*26;
     if(ao==='zoom')sc*=1+.12*eO;
     if(ao==='blur')blur+=eO*14;
+    if(ao==='slideR')tx+=eO*110;
+    if(ao==='slideL')tx-=eO*110;
+    if(ao==='slideU')ty-=eO*110;
+    if(ao==='slideD')ty+=eO*110;
+    if(ao==='zoomout')sc*=1-.45*eO;
+    if(ao==='spin'){rot+=eO*200;sc*=1-.5*eO}
+    if(ao==='flip')sx=Math.max(.02,1-eO);
     const okc=drawLayerContent(L,t,box);
     lc.restore();
     if(!okc)continue;
@@ -252,14 +268,14 @@ function render(ctx,P,t){
     if(wipes.includes(ao)&&pout>0){maskReveal(ao==='rtl'?'ltr':ao==='ltr'?'rtl':ao==='up'?'down':ao==='down'?'up':'center',1-pout,box)}
     // fades
     let a=alpha;
-    if(ai==='fade'||ai==='rise'||ai==='drop'||ai==='zoom'||ai==='blur')a*=eI;
-    if(ao==='fade'||ao==='rise'||ao==='zoom'||ao==='blur')a*=1-eO;
+    if(['fade','rise','drop','zoom','blur','slideR','slideL','slideU','slideD','zoomout','spin','flip','bounce'].includes(ai))a*=ai==='bounce'?Math.min(1,pin*4):eI;
+    if(['fade','rise','zoom','blur','slideR','slideL','slideU','slideD','zoomout','spin','flip'].includes(ao))a*=1-eO;
     if(L.kind==='line'&&ai==='fade')a=alpha*eI;
     ctx.save();ctx.globalAlpha=Math.max(0,Math.min(1,a));
     const bl=L.blend||L._mblend;
     if(bl==='lighter'||bl==='screen')ctx.globalCompositeOperation=bl;
     if(blur>.2)ctx.filter=`blur(${blur}px)`;
-    if(tx||ty||sc!==1){const cx=L.x||W/2,cy=L.y||H/2;ctx.translate(cx+tx,cy+ty);ctx.scale(sc,sc);ctx.translate(-cx,-cy)}
+    if(tx||ty||sc!==1||rot||sx!==1){const cx=L.x||W/2,cy=L.y||H/2;ctx.translate(cx+tx,cy+ty);if(rot)ctx.rotate(rot*Math.PI/180);ctx.scale(sc*sx,sc);ctx.translate(-cx,-cy)}
     if(L.glow){ctx.shadowColor=L.glowColor||L.color||'#fff';ctx.shadowBlur=L.glow}
     ctx.drawImage(LC,0,0);
     ctx.restore();

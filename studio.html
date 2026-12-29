@@ -42,7 +42,13 @@ canvas{background:#000;box-shadow:0 4px 24px rgba(0,0,0,.25);max-height:100%;max
 .ctl{display:flex;gap:8px;align-items:center;width:100%;max-width:560px}
 .ctl input[type=range]{flex:1}
 .prop{grid-area:prop;background:var(--pn);border-inline-start:1px solid var(--ln);overflow:auto;padding:10px}
-.row{display:flex;gap:6px;align-items:center;margin:4px 0}
+.row{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:4px 0}
+.ib{flex:0 0 24px!important;width:24px!important;height:24px!important;min-width:0!important;padding:0!important;margin:0!important;display:inline-block;border-radius:50%;border:1px solid #b9a98c;background:#fff;color:#8a6d3b;font:italic 700 14px Georgia,serif;line-height:22px;text-align:center;cursor:pointer}
+.ib.on{background:#8a6d3b;color:#fff}
+.row>.hint2{flex:0 0 100%;font-size:13px;color:#5b5246;background:#f6f0e4;border-radius:8px;padding:8px 10px;line-height:1.7;margin:-2px 0 4px}
+body.noprop #app{grid-template-columns:300px minmax(260px,1fr) 0}
+body.noprop .prop{display:none}
+.sw.gr i{width:46px;border-radius:6px}
 .row>*{flex:1}
 .row>label{flex:0 0 74px;color:var(--mu);font-size:12px}
 .row .num{flex:0 0 66px}
@@ -51,7 +57,14 @@ canvas{background:#000;box-shadow:0 4px 24px rgba(0,0,0,.25);max-height:100%;max
 .tlbody{display:none;height:200px;flex-direction:column;min-height:0}
 .tl.open .tlbody{display:flex}
 @keyframes z{}
-.pgbar{display:flex;gap:6px;flex-wrap:wrap;align-items:center;justify-content:center;width:100%;max-width:560px}
+.pgbar{display:flex;gap:8px;flex-wrap:nowrap;align-items:flex-start;justify-content:flex-start;width:100%;overflow-x:auto;padding:4px 2px 6px}
+.pgc{flex:0 0 auto;display:flex;flex-direction:column;align-items:center;gap:4px;padding:5px;border:2px solid var(--ln);border-radius:10px;background:#fff}
+.pgc.on{border-color:var(--ac)}
+.pgc canvas{width:63px;height:112px;border-radius:5px;background:#222;cursor:pointer;display:block}
+.pgc .nm{font-size:12px;font-weight:700}
+.pgc button{padding:3px 8px;font-size:12px;width:100%}
+.pgx{flex:0 0 auto;display:flex;flex-direction:column;gap:6px;align-items:stretch;min-width:92px}
+.pgx input{width:100%}
 .pgbar button.on{background:var(--ac);color:#fff;border-color:var(--ac)}
 .pgbar input{width:62px}
 .sw{display:flex;flex-wrap:wrap;gap:4px;margin:2px 0 6px}
@@ -90,6 +103,7 @@ details.adv summary{cursor:pointer;color:var(--ac);font-weight:700;padding:4px 0
   <h1 data-i="title"></h1>
   <select id="tplSel" style="width:auto"></select>
   <select id="pgSel" style="width:auto"></select>
+  <button id="bProp" class="sm"></button>
   <button id="bNew" data-i="new"></button>
   <button id="bSave" data-i="saveproj"></button>
   <button id="bLoad" data-i="loadproj"></button>
@@ -141,12 +155,12 @@ const S=window.Studio,D=window.STUDIO_DATA;
 /* ---------- i18n ---------- */
 const T={
 ar:{title:'استوديو كريمة',new:'مشروع جديد',saveproj:'حفظ المشروع',loadproj:'فتح مشروع',export:'حفظ الفيديو',speed:'السرعة',dur:'المدة (ثانية)',zoom:'تكبير الخط الزمني',up:'للأعلى',down:'للأسفل',dup:'نسخ',del:'حذف',hide:'إخفاء/إظهار',
-anyc:'اضغطي لاختيار أي لون',hue:'لون الخلفية (تدوير)',satl:'تشبّع الألوان',bril:'الإضاءة',silkv:'حرير متحرك (غيّري لونه من الخصائص)',pgn:'صفحة',pgadd:'إضافة صفحة',pgdel:'حذف الصفحة',pgdur:'مدة الصفحة (ثانية)',ttxt:'نصوص القالب',advl:'خيارات متقدمة',tlt:'الخط الزمني (متقدم)',ttxh:'اضغطي على أي نص في الفيديو أو على خاتم لتعديله.',tlhint:'اسحب الشريط لتحريكه، واسحب طرفيه لتغيير البداية والنهاية',play:'تشغيل',pause:'إيقاف',
+anyc:'اضغطي لاختيار أي لون',hue:'غيّري لون الخلفية',satl:'قوة اللون',bril:'الإضاءة',proph:'إخفاء / إظهار الخصائص',shiny:'ألوان لامعة',silkv:'حرير متحرك (غيّري لونه من الخصائص)',pgn:'صفحة',pgadd:'إضافة صفحة',pgdel:'حذف الصفحة',pgdur:'مدة الصفحة (ثانية)',ttxt:'نصوص القالب',advl:'خيارات متقدمة',tlt:'الخط الزمني (متقدم)',ttxh:'اضغطي على أي نص في الفيديو أو على خاتم لتعديله.',tlhint:'اسحب الشريط لتحريكه، واسحب طرفيه لتغيير البداية والنهاية',play:'تشغيل',pause:'إيقاف',
 tabs:{tpl:'قوالب',bg:'خلفيات',cal:'خط وزخارف',ring:'خواتم',add:'إضافة'},
 add:{text:'نص',image:'صورة من جهازك',line:'خط فاصل',shape:'شكل',effect:'غبار / نجوم',ring:'خاتم متحرك',bg:'خلفية لون'},
 pasteHint:'يمكنك لصق صورة الخط من التطبيق مباشرة (Ctrl+V) أو سحبها إلى الشاشة.',
 empty:'اختاري عنصراً من الخط الزمني لتعديله',
-p:{text:'النص',font:'الخط',size:'الحجم',weight:'السماكة',color:'اللون',ls:'تباعد الحروف',stretch:'مدّ الحروف',lh:'تباعد الأسطر',shadow:'ظل',glow:'توهج',x:'الأفقي',y:'العمودي',w:'العرض',rot:'دوران',t0:'البداية',end:'النهاية',inAnim:'دخول',inDur:'مدة الدخول',outAnim:'خروج',outDur:'مدة الخروج',opacity:'الشفافية',tint:'تلوين',notint:'بدون',speed:'سرعة الدوران',loop:'التكرار',offset:'إزاحة الإطار',style:'الشكل',lw:'السماكة',origin:'من',fill:'تعبئة',zoom:'تقريب بطيء',panX:'حركة أفقية',panY:'حركة عمودية',fadeIn:'ظهور الخلفية',fadeOut:'اختفاء الخلفية',overlay:'طبقة لون',overlayA:'قوة الطبقة',effect:'النوع',count:'العدد',alpha:'الشفافية',name:'الاسم',endNone:'حتى النهاية',blend:'الدمج',align:'المحاذاة'},
+p:{text:'النص',font:'الخط',size:'الحجم',weight:'السماكة',color:'اللون',ls:'تباعد الحروف',stretch:'مدّ الحروف',lh:'تباعد الأسطر',shadow:'ظل',glow:'توهج',x:'الأفقي',y:'العمودي',w:'العرض',rot:'دوران',t0:'البداية',end:'النهاية',inAnim:'دخول',inDur:'مدة الدخول',outAnim:'خروج',outDur:'مدة الخروج',opacity:'الشفافية',tint:'تلوين',notint:'بدون',speed:'سرعة الدوران',loop:'التكرار',offset:'إزاحة الإطار',style:'الشكل',lw:'السماكة',origin:'من',fill:'تعبئة',zoom:'تقريب الخلفية ببطء',panX:'حركة أفقية',panY:'حركة عمودية',fadeIn:'ظهور الخلفية',fadeOut:'اختفاء الخلفية',overlay:'طبقة لون',overlayA:'قوة الطبقة',effect:'النوع',count:'العدد',alpha:'الشفافية',name:'الاسم',endNone:'حتى النهاية',blend:'الدمج',align:'المحاذاة'},
 an:{fade:'ظهور تدريجي',rtl:'كتابة من اليمين',ltr:'كتابة من اليسار',up:'من الأسفل للأعلى',down:'من الأعلى للأسفل',center:'من الوسط',rise:'صعود ناعم',drop:'نزول ناعم',zoom:'تكبير ناعم',blur:'من ضبابي',none:'بدون'},
 anOut:{fade:'اختفاء تدريجي',rtl:'يُمسح لليسار',ltr:'يُمسح لليمين',up:'يُمسح للأعلى',down:'يُمسح للأسفل',center:'ينغلق للوسط',rise:'يصعد ويختفي',zoom:'يكبر ويختفي',blur:'يتضبب',none:'بدون'},
 kind:{text:'نص',image:'صورة',ring:'خاتم',line:'خط',shape:'شكل',effect:'تأثير',bg:'خلفية'},
@@ -159,7 +173,7 @@ bgOld:'خلفيات أخرى',bgNew:'خلفيات من الفيديوهات',ovl
 done:'تم حفظ الفيديو',rec:'جاري التسجيل... لا تغلقي الصفحة',nosup:'المتصفح لا يدعم التسجيل',sure:'تبدأ مشروعاً جديداً؟ سيُحذف الحالي',txtDef:'نص جديد',
 lyr:{bgl:'خلفية',txt:'نص'}},
 en:{title:'Kerima Studio',new:'New project',saveproj:'Save project',loadproj:'Open project',export:'Save video',speed:'Speed',dur:'Length (s)',zoom:'Timeline zoom',up:'Up',down:'Down',dup:'Copy',del:'Delete',hide:'Hide/Show',
-anyc:'Pick any colour',hue:'Background colour shift',satl:'Colour strength',bril:'Brightness',silkv:'Moving silk (change its colour in properties)',pgn:'Page',pgadd:'Add page',pgdel:'Delete page',pgdur:'Page length (s)',ttxt:'Template texts',advl:'Advanced options',tlt:'Timeline (advanced)',ttxh:'Tap any text or ring in the video to edit it.',tlhint:'Drag a bar to move it, drag its ends to set start and end',play:'Play',pause:'Pause',
+anyc:'Pick any colour',hue:'Background colour shift',satl:'Colour strength',bril:'Brightness',proph:'Hide / show properties',shiny:'Shiny colours',silkv:'Moving silk (change its colour in properties)',pgn:'Page',pgadd:'Add page',pgdel:'Delete page',pgdur:'Page length (s)',ttxt:'Template texts',advl:'Advanced options',tlt:'Timeline (advanced)',ttxh:'Tap any text or ring in the video to edit it.',tlhint:'Drag a bar to move it, drag its ends to set start and end',play:'Play',pause:'Pause',
 tabs:{tpl:'Templates',bg:'Backgrounds',cal:'Writing',ring:'Rings',add:'Add'},
 add:{text:'Text',image:'Image from device',line:'Divider line',shape:'Shape',effect:'Dust / stars',ring:'Rotating ring',bg:'Colour background'},
 pasteHint:'You can paste the writing image straight from the app (Ctrl+V) or drag it onto the screen.',
@@ -177,7 +191,7 @@ bgOld:'More backgrounds',bgNew:'From the videos',ovl:'Overlays and ribbons',calN
 done:'Video saved',rec:'Recording... keep this page open',nosup:'This browser cannot record',sure:'Start a new project? The current one will be removed',txtDef:'New text',
 lyr:{bgl:'Background',txt:'Text'}},
 fr:{title:'Studio Kerima',new:'Nouveau projet',saveproj:'Enregistrer le projet',loadproj:'Ouvrir un projet',export:'Enregistrer la vidéo',speed:'Vitesse',dur:'Durée (s)',zoom:'Zoom chronologie',up:'Monter',down:'Descendre',dup:'Copier',del:'Supprimer',hide:'Masquer/Afficher',
-anyc:'Choisir toute couleur',hue:'Teinte du fond',satl:'Saturation',bril:'Luminosité',silkv:'Soie animée (changez sa couleur dans les propriétés)',pgn:'Page',pgadd:'Ajouter une page',pgdel:'Supprimer la page',pgdur:'Durée de la page (s)',ttxt:'Textes du modèle',advl:'Options avancées',tlt:'Chronologie (avancé)',ttxh:'Touchez un texte ou une bague dans la vidéo pour la modifier.',tlhint:'Glissez une barre pour la déplacer, ses extrémités pour le début et la fin',play:'Lecture',pause:'Pause',
+anyc:'Choisir toute couleur',hue:'Teinte du fond',satl:'Saturation',bril:'Luminosité',proph:'Masquer / afficher les propriétés',shiny:'Couleurs brillantes',silkv:'Soie animée (changez sa couleur dans les propriétés)',pgn:'Page',pgadd:'Ajouter une page',pgdel:'Supprimer la page',pgdur:'Durée de la page (s)',ttxt:'Textes du modèle',advl:'Options avancées',tlt:'Chronologie (avancé)',ttxh:'Touchez un texte ou une bague dans la vidéo pour la modifier.',tlhint:'Glissez une barre pour la déplacer, ses extrémités pour le début et la fin',play:'Lecture',pause:'Pause',
 tabs:{tpl:'Modèles',bg:'Fonds',cal:'Écriture',ring:'Bagues',add:'Ajouter'},
 add:{text:'Texte',image:'Image de l\'appareil',line:'Ligne de séparation',shape:'Forme',effect:'Poussière / étoiles',ring:'Bague qui tourne',bg:'Fond uni'},
 pasteHint:'Vous pouvez coller l\'image de l\'écriture depuis l\'application (Ctrl+V) ou la glisser sur l\'écran.',
@@ -197,6 +211,15 @@ lyr:{bgl:'Fond',txt:'Texte'}}
 };
 let lang='ar';try{lang=localStorage.getItem('studio.lang')||'ar'}catch(e){}
 const L=()=>T[lang];
+const ANX={ar:{i:{slideR:'ينزلق من اليمين',slideL:'ينزلق من اليسار',slideU:'ينزلق من الأسفل',slideD:'ينزلق من الأعلى',zoomout:'يصغر إلى مكانه',spin:'يدور ويظهر',flip:'ينقلب',bounce:'يرتد'},o:{slideR:'ينزلق لليمين',slideL:'ينزلق لليسار',slideU:'ينزلق للأعلى',slideD:'ينزلق للأسفل',zoomout:'يصغر ويختفي',spin:'يدور ويختفي',flip:'ينقلب ويختفي'}},
+en:{i:{slideR:'Slide in from right',slideL:'Slide in from left',slideU:'Slide in from below',slideD:'Slide in from above',zoomout:'Shrink into place',spin:'Spin in',flip:'Flip in',bounce:'Bounce'},o:{slideR:'Slide out right',slideL:'Slide out left',slideU:'Slide out up',slideD:'Slide out down',zoomout:'Shrink away',spin:'Spin out',flip:'Flip out'}},
+fr:{i:{slideR:'Glisse depuis la droite',slideL:'Glisse depuis la gauche',slideU:'Glisse depuis le bas',slideD:'Glisse depuis le haut',zoomout:'Rétrécit en place',spin:'Tourne et apparaît',flip:'Se retourne',bounce:'Rebondit'},o:{slideR:'Glisse vers la droite',slideL:'Glisse vers la gauche',slideU:'Glisse vers le haut',slideD:'Glisse vers le bas',zoomout:'Rétrécit et disparaît',spin:'Tourne et disparaît',flip:'Se retourne'}}};
+['ar','en','fr'].forEach(k=>{Object.assign(T[k].an,ANX[k].i);Object.assign(T[k].anOut,ANX[k].o)});
+const HINTS={"ar": {"t0": "هنا تحددين متى يظهر هذا العنصر. 0 = يظهر من أول الفيديو. 3 = يظهر بعد 3 ثوانٍ.", "end": "هنا تحددين متى يبدأ هذا العنصر بالاختفاء. 0 = لا يختفي، ويبقى حتى تنتهي صفحته.", "inDur": "كم ثانية تأخذ حركة الظهور. رقم صغير = سريعة، رقم كبير = بطيئة وناعمة.", "outDur": "كم ثانية تأخذ حركة الاختفاء. رقم صغير = سريعة، رقم كبير = بطيئة.", "anim": "الطريقة التي يظهر بها العنصر على الشاشة. اختاري واحدة وستشاهدينها تعمل فورًا.", "animOut": "الطريقة التي يختفي بها العنصر. اختاري واحدة وستشاهدينها تعمل فورًا.", "zoom": "الخلفية تكبر شيئًا فشيئًا أثناء الفيديو، فتبدو كأنها تقترب منكِ. 0 = تبقى ثابتة.", "hue": "يغيّر لون الخلفية كلها. حرّكي الشريط حتى تجدي اللون الذي يعجبكِ.", "sat": "قوة اللون. قليلة = لون باهت وهادئ. كثيرة = لون قوي وواضح.", "bri": "نور الخلفية. قليل = أغمق. كثير = أفتح.", "speed": "سرعة دوران الخاتم. رقم أكبر = أسرع.", "weight": "سمك الحروف. رقم أكبر = حروف أسمك.", "ls": "المسافة بين الحروف. كبّريها ليصبح الكلام أوسع.", "stretch": "يطيل الحروف العربية (مثل ـــ في وسط الكلمة).", "lh": "المسافة بين سطر وسطر.", "shadow": "ظل خفيف خلف الكلام ليظهر أوضح فوق الخلفية.", "glow": "نور يلمع حول الكلام.", "rot": "يدير العنصر. 0 = مستقيم.", "offset": "من أي لحظة تبدأ حركة الخاتم. غالبًا لا تحتاجين تغييره.", "size": "حجم الكتابة.", "w": "عرض العنصر. كبّريه ليصبح أكبر.", "opacity": "شفافية العنصر. 1 = واضح تمامًا. أقل = أخفّ وأشفّ.", "x": "مكان العنصر يمينًا أو يسارًا. الأسهل أن تسحبيه بإصبعكِ أو بالفأرة.", "y": "مكان العنصر للأعلى أو للأسفل. الأسهل أن تسحبيه بالفأرة.", "loop": "هل تتكرر حركة الخاتم أو تتوقف.", "count": "كم نجمة لامعة تظهر."}, "en": {"t0": "When this item appears. 0 = from the very start. 3 = after 3 seconds.", "end": "When this item starts to disappear. 0 = never, it stays until its page ends.", "inDur": "How many seconds the appear motion takes. Small = fast, big = slow and soft.", "outDur": "How many seconds the disappear motion takes. Small = fast, big = slow.", "anim": "The way the item shows up. Pick one and you will see it play right away.", "animOut": "The way the item goes away. Pick one and you will see it play right away.", "zoom": "The background slowly grows during the video, like it is coming closer. 0 = stays still.", "hue": "Changes the colour of the whole background. Move the bar until you like it.", "sat": "How strong the colour is. Low = pale and calm. High = strong and bright.", "bri": "Light of the background. Low = darker. High = brighter.", "speed": "How fast the ring turns. Bigger = faster.", "weight": "How thick the letters are.", "ls": "Space between letters. Make it bigger to spread the words.", "stretch": "Makes Arabic letters longer.", "lh": "Space between one line and the next.", "shadow": "A soft shadow behind the words so they are easier to read.", "glow": "A light shining around the words.", "rot": "Turns the item. 0 = straight.", "offset": "The moment the ring motion starts from. Usually no need to change.", "size": "Size of the writing.", "w": "Width of the item. Bigger = larger.", "opacity": "1 = fully visible. Lower = more see-through.", "x": "Left or right place. Easiest is to drag it.", "y": "Up or down place. Easiest is to drag it.", "loop": "Whether the ring motion repeats or stops.", "count": "How many sparkles appear."}, "fr": {"t0": "Quand l'élément apparaît. 0 = dès le début. 3 = après 3 secondes.", "end": "Quand l'élément commence à disparaître. 0 = jamais, il reste jusqu'à la fin de sa page.", "inDur": "Durée du mouvement d'apparition. Petit = rapide, grand = lent et doux.", "outDur": "Durée du mouvement de disparition. Petit = rapide, grand = lent.", "anim": "La façon dont l'élément apparaît. Choisissez-en une, vous la voyez tout de suite.", "animOut": "La façon dont l'élément disparaît. Choisissez-en une, vous la voyez tout de suite.", "zoom": "Le fond grossit doucement pendant la vidéo, comme s'il s'approchait. 0 = immobile.", "hue": "Change la couleur de tout le fond. Bougez la barre jusqu\\'à trouver la couleur.", "sat": "Force de la couleur. Faible = pâle. Fort = vive.", "bri": "Lumière du fond. Faible = plus sombre.", "speed": "Vitesse de rotation de la bague.", "weight": "Épaisseur des lettres.", "ls": "Espace entre les lettres.", "stretch": "Allonge les lettres arabes.", "lh": "Espace entre deux lignes.", "shadow": "Une ombre douce derrière le texte pour mieux le lire.", "glow": "Une lumière autour du texte.", "rot": "Tourne l'élément. 0 = droit.", "offset": "Début du mouvement de la bague. Souvent inutile à changer.", "size": "Taille de l'écriture.", "w": "Largeur de l'élément.", "opacity": "1 = bien visible. Moins = plus transparent.", "x": "Place gauche ou droite. Le plus simple est de le glisser.", "y": "Place haut ou bas. Le plus simple est de le glisser.", "loop": "Le mouvement de la bague se répète ou s\\'arrête.", "count": "Nombre d'étincelles."}};
+function addHint(wrap,key){const h=(HINTS[lang]||HINTS.ar)[key];if(!h)return;const bt=document.createElement('button');bt.className='ib';bt.type='button';bt.textContent='i';const d=document.createElement('div');d.className='hint2';d.textContent=h;d.style.display='none';bt.onclick=e=>{e.stopPropagation();d.style.display=d.style.display==='none'?'block':'none';bt.classList.toggle('on')};wrap.append(bt,d)}
+const EXS={ar:{playpg:'تشغيل هذه الصفحة',play:'تشغيل الكل'},en:{playpg:'Play this page',play:'Play all'},fr:{playpg:'Lire cette page',play:'Tout lire'}};
+['ar','en','fr'].forEach(k=>Object.assign(T[k],EXS[k]));
+const STRUCT=['text','image','ring','line','shape'];
 
 /* ---------- project state ---------- */
 let P={name:'',dur:20,speed:1,bgColor:'#000',layers:[]};
@@ -207,48 +230,102 @@ function ensureFont(f,w){if(!f||!document.fonts)return;try{document.fonts.load((
 function fixAll(){P.layers.forEach(l=>{if(l.kind==='text')ensureFont(l.font,l.weight)})}
 function projEnd(){return Math.max(P.dur,1)}
 function sd(){return projEnd()/P.speed}
-function persist(){clearTimeout(persist.t);persist.t=setTimeout(()=>{try{localStorage.setItem('studio.proj',JSON.stringify(P))}catch(e){}},400)}
-function setProject(p){P=JSON.parse(JSON.stringify(p));if(p.pages==null)delete P.pages;P.layers.forEach(l=>{if(!l.id)l.id=S.uid()});if(!P.speed)P.speed=1;sel=null;clock=0;playing=true;fixAll();$('spd').value=P.speed;$('dur').value=P.dur;refreshAll();persist()}
+function persist(){try{refreshThumbs()}catch(e){}clearTimeout(persist.t);persist.t=setTimeout(()=>{try{localStorage.setItem('studio.proj',JSON.stringify(P))}catch(e){}},400)}
+function setProject(p){P=JSON.parse(JSON.stringify(p));pgIdx=0;prevWin=null;if(p.pages==null)delete P.pages;P.layers.forEach(l=>{if(!l.id)l.id=S.uid()});if(!P.speed)P.speed=1;sel=null;clock=0;playing=false;fixAll();$('spd').value=P.speed;$('dur').value=P.dur;refreshAll();persist()}
 
 /* ---------- pages ---------- */
-function pgs(){
-  if(!P.pages||!P.pages.length)P.pages=[{s:0,e:P.dur}];
-  P.pages[P.pages.length-1].e=P.dur;return P.pages;
+let pgIdx=0,prevWin=null,prevT=null;
+function autoPages(){
+  let rem=P.layers.filter(l=>STRUCT.includes(l.kind)),bounds=[];
+  for(;;){
+    const ends=[...new Set(rem.filter(l=>l.end>0).map(l=>+(+l.end).toFixed(2)))].sort((x,y)=>x-y);let f=null;
+    for(const b of ends){
+      const A=rem.filter(l=>l.end>0&&l.end<=b+.05),B=rem.filter(l=>!(l.end>0&&l.end<=b+.05));
+      if(A.length&&B.length&&A.every(l=>l.t0<b)&&B.every(l=>l.t0>=b-1.0)){f={b,A,B};break}
+    }
+    if(!f)break;f.A.forEach(l=>l.pg=bounds.length);bounds.push(f.b);rem=f.B;
+  }
+  rem.forEach(l=>l.pg=bounds.length);
+  const pages=[];let st=0;bounds.forEach(b=>{pages.push({s:st,e:b});st=b});pages.push({s:st,e:P.dur});return pages;
 }
-function curPg(){const a=pgs();const t=tShow;let i=a.findIndex(x=>t>=x.s&&t<x.e);return i<0?a.length-1:i}
-function seekTo(t){clock=t/(P.speed||1);tShow=t;playing=false;try{$('bPlay').textContent=L().play}catch(e){}}
+function pgs(){
+  if(!P.pages||!P.pages.length)P.pages=autoPages();
+  P.pages[P.pages.length-1].e=P.dur;
+  P.layers.forEach(l=>{if(STRUCT.includes(l.kind)&&(l.pg==null||l.pg>=P.pages.length)){let i=0;P.pages.forEach((x,j)=>{if(l.t0>=x.s-.9)i=j});l.pg=i}});
+  return P.pages;
+}
+function curPg(){return Math.max(0,Math.min(pgIdx,pgs().length-1))}
+function pgOfTime(t){const a=pgs();let i=a.findIndex(x=>t>=x.s&&t<x.e);return i<0?a.length-1:i}
+function editTime(i){
+  const a=pgs(),pg=a[i];const ls=P.layers.filter(l=>STRUCT.includes(l.kind)&&l.pg===i&&!l.hidden);
+  if(!ls.length)return Math.min(pg.s+1,P.dur-.05);
+  let t=Math.max(...ls.map(l=>l.t0+(l.inDur==null?.8:l.inDur)))+.1;
+  const mt=Math.max(...ls.map(l=>l.t0)),ends=ls.filter(l=>l.end>0).map(l=>l.end);
+  if(ends.length){const me=Math.min(...ends)-.05;if(t>me)t=Math.max(mt+.05,me)}
+  return Math.min(t,P.dur-.02);
+}
+function setPage(i){pgIdx=i;playing=false;prevWin=null;sel=null;try{$('bPlay').textContent=L().play}catch(e){}renderPages();renderTL();renderProps()}
+function previewLayer(l,out){
+  clearTimeout(prevT);prevT=setTimeout(()=>{
+    let from,to;
+    if(out){if(!(l.end>0))return;from=Math.max(0,l.end-.7);to=l.end+(l.outDur==null?.6:l.outDur)+.4}
+    else{from=Math.max(0,l.t0-.4);to=l.t0+(l.inDur==null?.8:l.inDur)+.7}
+    prevWin={to};clock=from/(P.speed||1);playing=true;try{$('bPlay').textContent=L().pause}catch(e){}
+  },350);
+}
+const thc=document.createElement('canvas');thc.width=720;thc.height=1280;const thx=thc.getContext('2d');
+function drawThumb(cv,i){
+  const ls=P.layers.filter(l=>!STRUCT.includes(l.kind)||l.pg===i);
+  try{S.render(thx,{layers:ls,dur:P.dur,bgColor:P.bgColor},editTime(i));const c=cv.getContext('2d');c.clearRect(0,0,cv.width,cv.height);c.drawImage(thc,0,0,cv.width,cv.height)}catch(e){}
+}
+function refreshThumbs(){clearTimeout(refreshThumbs.t);refreshThumbs.t=setTimeout(()=>{document.querySelectorAll('#pgbar canvas[data-pg]').forEach(cv=>drawThumb(cv,+cv.dataset.pg))},350)}
+function playPage(i){
+  const a=pgs(),x=a[i];pgIdx=i;sel=null;prevWin={to:x.e*0.9999};clock=x.s/(P.speed||1);playing=true;
+  try{$('bPlay').textContent=L().pause}catch(e){}renderPages();renderTL();renderProps();
+}
 function renderPages(){
   const b=$('pgbar');b.textContent='';const a=pgs(),ci=curPg();
-  a.forEach((x,i)=>{const bt=document.createElement('button');bt.className='sm'+(i===ci?' on':'');bt.textContent=L().pgn+' '+(i+1);bt.onclick=()=>{seekTo(Math.min(x.s+1.2,x.e-.1));renderPages()};b.append(bt)});
-  const ad=document.createElement('button');ad.className='sm pri';ad.textContent='+ '+L().pgadd;ad.onclick=addPage;b.append(ad);
-  if(a.length>1){const d=document.createElement('button');d.className='sm';d.textContent=L().pgdel;d.onclick=delPage;b.append(d)}
-  const lb=document.createElement('span');lb.className='badge';lb.textContent=L().pgdur;const n=document.createElement('input');n.type='number';n.min=1;n.max=60;n.step=.5;n.value=+(a[ci].e-a[ci].s).toFixed(1);
-  n.onchange=()=>setPgLen(ci,Math.max(1,+n.value||1));b.append(lb,n);
+  a.forEach((x,i)=>{
+    const c=document.createElement('div');c.className='pgc'+(i===ci?' on':'');
+    const nm=document.createElement('div');nm.className='nm';nm.textContent=L().pgn+' '+(i+1);
+    const cv=document.createElement('canvas');cv.width=126;cv.height=224;cv.dataset.pg=i;cv.onclick=()=>setPage(i);
+    const pb=document.createElement('button');pb.className='sm';pb.textContent=L().playpg;pb.onclick=()=>playPage(i);
+    c.append(nm,cv,pb);b.append(c);
+  });
+  const x=document.createElement('div');x.className='pgx';
+  const ad=document.createElement('button');ad.className='sm pri';ad.textContent='+ '+L().pgadd;ad.onclick=addPage;x.append(ad);
+  if(a.length>1){const d=document.createElement('button');d.className='sm';d.textContent=L().pgdel;d.onclick=delPage;x.append(d)}
+  const lb=document.createElement('span');lb.className='badge';lb.textContent=L().pgdur+' ('+L().pgn+' '+(ci+1)+')';
+  const n=document.createElement('input');n.type='number';n.min=1;n.max=60;n.step=.5;n.value=+(a[ci].e-a[ci].s).toFixed(1);
+  n.onchange=()=>setPgLen(ci,Math.max(1,+n.value||1));x.append(lb,n);b.append(x);
+  b.querySelectorAll('canvas[data-pg]').forEach(cv=>drawThumb(cv,+cv.dataset.pg));
+  setTimeout(()=>b.querySelectorAll('canvas[data-pg]').forEach(cv=>drawThumb(cv,+cv.dataset.pg)),900);
 }
 function addPage(){
   const a=pgs(),last=a[a.length-1],st=last.e;
-  P.layers.forEach(l=>{if(l.end===0&&['text','image','ring','line','shape'].includes(l.kind)&&l.t0<st){l.end=Math.max(l.t0+.5,st-.6);if(!l.outDur)l.outDur=.6}});
+  P.layers.forEach(l=>{if(l.end===0&&STRUCT.includes(l.kind)&&l.t0<st){l.end=Math.max(l.t0+.5,st-.6);if(!l.outDur)l.outDur=.6}});
   const bgs=P.layers.filter(l=>l.kind==='bg');
   P.dur=st+6;last.e=st;a.push({s:st,e:P.dur});
   if(bgs.length){const b=JSON.parse(JSON.stringify(bgs[bgs.length-1]));b.id=S.uid();b.t0=st-.4;b.end=0;b.fadeIn=.8;P.layers.unshift(b);const pb=bgs[bgs.length-1];if(!pb.end||pb.end>st+.4)pb.end=st+.4}
-  $('dur').value=P.dur;sel=null;seekTo(st+1.2);refreshAll();persist();
+  $('dur').value=P.dur;pgIdx=a.length-1;sel=null;playing=false;refreshAll();persist();
 }
 function delPage(){
   const a=pgs(),i=curPg();if(a.length<2)return;const x=a[i],len=x.e-x.s;
-  P.layers=P.layers.filter(l=>!(l.t0>=x.s-.5&&l.t0<x.e-.01));
-  P.layers.forEach(l=>{if(l.t0>=x.e-.5)l.t0=Math.max(0,l.t0-len);if(l.end>0&&l.end>=x.e)l.end=Math.max(0,l.end-len)});
-  a.splice(i,1);let t=0;a.forEach(y=>{const d=y.e-y.s;y.s=t;y.e=t+d;t+=d});P.dur=t;if(P.dur<2)P.dur=2;
-  $('dur').value=P.dur;sel=null;seekTo(Math.min(a[Math.max(0,i-1)].s+1.2,P.dur-.1));refreshAll();persist();
+  P.layers=P.layers.filter(l=>!(STRUCT.includes(l.kind)&&l.pg===i)&&!(l.kind==='bg'&&l.t0>=x.s-.5&&l.t0<x.e-.01));
+  P.layers.forEach(l=>{if(STRUCT.includes(l.kind)&&l.pg>i)l.pg--;if(l.t0>=x.e-.5)l.t0=Math.max(0,l.t0-len);if(l.end>0&&l.end>=x.e)l.end=Math.max(0,l.end-len)});
+  a.splice(i,1);let t=0;a.forEach(y=>{const d=y.e-y.s;y.s=t;y.e=t+d;t+=d});P.dur=Math.max(2,t);
+  $('dur').value=P.dur;pgIdx=Math.max(0,i-1);sel=null;playing=false;refreshAll();persist();
 }
 function setPgLen(i,len){
   const a=pgs(),x=a[i],d=len-(x.e-x.s);if(!d)return;
-  P.layers.forEach(l=>{if(l.t0>=x.e-.01)l.t0+=d;if(l.end>0&&l.end>x.e+.01)l.end+=d;else if(l.end>0&&Math.abs(l.end-x.e)<=.5)l.end=x.e+d});
+  P.layers.forEach(l=>{if(l.t0>=x.e-.01)l.t0+=d;if(l.end>0&&l.end>x.e+.01)l.end+=d;else if(l.end>0&&Math.abs(l.end-x.e)<=.7&&STRUCT.includes(l.kind)&&l.pg===i)l.end+=d});
   x.e+=d;for(let j=i+1;j<a.length;j++){a[j].s+=d;a[j].e+=d}
   P.dur=a[a.length-1].e;$('dur').value=P.dur;refreshAll();persist();
 }
 function newId(){return S.uid()}
 function addLayer(kind,extra,atTime){
   const l=S.newLayer(kind,extra);const pg=pgs()[curPg()];l.t0=atTime!=null?atTime:Math.min(pg.s+.3,Math.max(0,P.dur-2));if(atTime==null&&kind!=='bg'&&kind!=='effect'&&pg.e<P.dur-.01){l.end=Math.max(l.t0+.5,pg.e-.6);l.outDur=.6}
+  if(STRUCT.includes(kind))l.pg=curPg();
   if(kind==='bg'){P.layers.unshift(l)}else P.layers.push(l);
   if(l.kind==='text')ensureFont(l.font,l.weight);
   sel=l.id;if(l.t0+(l.inDur||1)>P.dur){P.dur=Math.ceil(l.t0+(l.inDur||1)+1);$('dur').value=P.dur}
@@ -264,14 +341,21 @@ function name(l){
 
 /* ---------- canvas draw ---------- */
 let lastDraw=0;
-function draw(){S.render(ctx,{layers:P.layers,dur:P.dur,bgColor:P.bgColor},tShow)}
+function draw(){
+  const filt=!exporting&&(!playing||prevWin);const ci=curPg();
+  const ls=filt?P.layers.filter(l=>!STRUCT.includes(l.kind)||l.pg===ci):P.layers;
+  S.render(ctx,{layers:ls,dur:P.dur,bgColor:P.bgColor},tShow)}
 function loop(now){
   if(!loop.p)loop.p=now;const dt=(now-loop.p)/1000;loop.p=now;
   const D=sd();
+  if(prevWin&&tShow>=prevWin.to){prevWin=null;playing=false;try{$('bPlay').textContent=L().play}catch(e){}}
   if(playing&&!exporting){clock+=dt;if(clock>D+1.2)clock=0}
-  if(!exporting)tShow=Math.min(clock,D)*P.speed;
+  if(!exporting){
+    if(playing||scrubbing){tShow=Math.min(clock,D)*P.speed;if(!prevWin){const pi=pgOfTime(tShow);if(pi!==pgIdx){pgIdx=pi}}}
+    else tShow=editTime(curPg());
+  }
   draw();
-  {const ci=curPg();if(ci!==loop.pi){loop.pi=ci;renderPages()}}
+  {const ci=curPg();if(ci!==loop.pi){loop.pi=ci;renderPages();renderTL()}}
   const u=Math.min(1,tShow/P.dur);
   if(!scrubbing)$('scrub').value=Math.round(u*1000);
   $('tcl').textContent=tShow.toFixed(1)+' / '+P.dur.toFixed(1);
@@ -280,14 +364,14 @@ function loop(now){
 }
 let scrubbing=false;
 $('scrub').oninput=e=>{scrubbing=true;playing=false;clock=(e.target.value/1000)*P.dur/P.speed;$('bPlay').textContent=L().play};
-$('scrub').onchange=()=>{scrubbing=false};
-$('bPlay').onclick=()=>{playing=!playing;if(playing&&clock>=sd())clock=0;$('bPlay').textContent=playing?L().pause:L().play};
+$('scrub').onchange=()=>{scrubbing=false;pgIdx=pgOfTime(tShow);renderPages();renderTL()};
+$('bPlay').onclick=()=>{playing=!playing;prevWin=null;if(playing)clock=0;$('bPlay').textContent=playing?L().pause:L().play};
 
 /* ---------- canvas drag ---------- */
 function cpos(e){const r=cv.getBoundingClientRect();return[(e.clientX-r.left)/r.width*W,(e.clientY-r.top)/r.height*H]}
 cv.addEventListener('pointerdown',e=>{
   const[x,y]=cpos(e);let hit=null;
-  for(let i=P.layers.length-1;i>=0;i--){const l=P.layers[i];if(l.hidden||l.kind==='bg'||l.kind==='effect')continue;if(tShow<l.t0)continue;const b=S.bbox(l);if(x>=b[0]&&x<=b[2]&&y>=b[1]&&y<=b[3]){hit=l;break}}
+  for(let i=P.layers.length-1;i>=0;i--){const l=P.layers[i];if(l.hidden||l.kind==='bg'||l.kind==='effect')continue;if(!playing&&l.pg!==curPg())continue;if(tShow<l.t0)continue;const b=S.bbox(l);if(x>=b[0]&&x<=b[2]&&y>=b[1]&&y<=b[3]){hit=l;break}}
   if(hit){sel=hit.id;drag={id:hit.id,dx:x-hit.x,dy:y-hit.y};cv.setPointerCapture(e.pointerId);renderTL();renderProps()}
 });
 cv.addEventListener('pointermove',e=>{if(!drag)return;const l=byId(drag.id);if(!l)return;const[x,y]=cpos(e);l.x=Math.round(x-drag.dx);l.y=Math.round(y-drag.dy);syncProps(['x','y'])});
@@ -300,7 +384,7 @@ function renderTL(){
   const rl=document.createElement('div');rl.className='ruler';
   for(let s=0;s<=total;s+=(pps<25?5:pps<60?2:1)){const sp=document.createElement('span');sp.style.left=(120+s*pps)+'px';sp.textContent=s;rl.append(sp)}
   rl.onpointerdown=e=>{seekFrom(e,rl)};tin.append(rl);
-  [...P.layers].reverse().forEach(l=>{
+  [...P.layers].reverse().filter(l=>!STRUCT.includes(l.kind)||l.pg===curPg()).forEach(l=>{
     const r=document.createElement('div');r.className='trk'+(l.id===sel?' sel':'');
     const nm=document.createElement('span');nm.className='nm';nm.textContent=(l.hidden?'(-) ':'')+name(l);nm.onclick=()=>{sel=l.id;renderTL();renderProps()};r.append(nm);
     const e=l.kind==='bg'?(l.end>0?l.end:P.dur):(l.end>0?l.end:P.dur);
@@ -340,7 +424,7 @@ function numRange(key,label,min,max,step,opts){
   const nb=document.createElement('input');nb.type='number';nb.className='num';nb.step=step;nb.min=min;
   const set=v=>{const l=cur();if(!l)return;v=+v;l[key]=v;rg.value=v;nb.value=v;if(opts.after)opts.after(l);if(opts.grow&&l.end>0&&key==='end'){}persist()};
   rg.oninput=()=>set(rg.value);nb.oninput=()=>set(nb.value);
-  wrap.append(lb,rg,nb);propInputs[key]={sync:l=>{const v=l[key]==null?(opts.def==null?0:opts.def):l[key];rg.value=v;nb.value=+(+v).toFixed(2)}};
+  wrap.append(lb,rg,nb);addHint(wrap,key);propInputs[key]={sync:l=>{const v=l[key]==null?(opts.def==null?0:opts.def):l[key];rg.value=v;nb.value=+(+v).toFixed(2)}};
   return wrap;
 }
 function selectEl(key,label,opts,after){
@@ -348,8 +432,9 @@ function selectEl(key,label,opts,after){
   Object.keys(opts).forEach(k=>{const o=document.createElement('option');o.value=k;o.textContent=opts[k];s.append(o)});
   s.onchange=()=>{const l=cur();if(!l)return;l[key]=s.value;if(after)after(l);persist();renderTL()};
   propInputs[key]={sync:l=>{s.value=l[key]==null?Object.keys(opts)[0]:l[key]}};
-  return rowEl(label,s);
+  const rw=rowEl(label,s);addHint(rw,key);return rw;
 }
+const GRADS=[['#fff3c4','#e6c25a','#9a6f12','#f6dd8c','#b8860b'],['#ffe8e0','#e8b4a8','#b76e79','#f5d0c5','#c98b8b'],['#ffffff','#d6dae0','#8a9099','#eef0f3','#aab0b8'],['#fff8e7','#e9d8a6','#b59a5b','#f3e9cc'],['#ffd9b0','#d08a4e','#8a4b1f','#f0b27a'],['#ffffff','#f4e6ee','#d8c6e8','#ffffff','#e6f0f8'],['#ffb3c1','#e0245e','#8c0f3a','#f06292']];
 const SWATCH=['#ffffff','#fff6e0','#f3d287','#d4af37','#b8860b','#e8b4a8','#e9a0a8','#c9a96e','#d0d4da','#9aa0a8','#000000','#6a4a52','#8c1d3a','#c0392b','#1f3a5f','#5b8fb9','#3f7d5a','#7b5ea7'];
 function colorEl(key,label,allowNone){
   const c=document.createElement('input');c.type='color';
@@ -360,7 +445,9 @@ function colorEl(key,label,allowNone){
   propInputs[key]={sync:l=>{const v=l[key];c.value=/^#[0-9a-f]{6}$/i.test(v||'')?v:'#ffffff'}};
   c.style.cssText='width:100%;height:34px;padding:0;border:1px solid var(--ln);border-radius:8px;cursor:pointer';c.title=L().anyc;wrap.style.display='block';
   const w2=document.createElement('div');w2.append(wrap);const sw=document.createElement('div');sw.className='sw';
-  SWATCH.forEach(col=>{const i=document.createElement('i');i.style.background=col;i.onclick=()=>{const l=cur();if(l){l[key]=col;c.value=col;persist()}};sw.append(i)});w2.append(sw);
+  SWATCH.forEach(col=>{const i=document.createElement('i');i.style.background=col;i.onclick=()=>{const l=cur();if(l){l[key]=col;if(key==='color')delete l.grad;c.value=col;persist()}};sw.append(i)});w2.append(sw);
+  if(key==='color'){const lb2=document.createElement('div');lb2.className='hint2';lb2.textContent=L().shiny;w2.append(lb2);const sg=document.createElement('div');sg.className='sw gr';
+    GRADS.forEach(g=>{const i=document.createElement('i');i.style.background='linear-gradient(180deg,'+g.join(',')+')';i.onclick=()=>{const l=cur();if(l){l.color=g[1];if(l.kind==='text')l.grad=g;persist()}};sg.append(i)});w2.append(sg)}
   return rowEl(label,w2);
 }
 function syncProps(keys){const l=cur();if(!l)return;(keys||Object.keys(propInputs)).forEach(k=>propInputs[k]&&propInputs[k].sync(l))}
@@ -380,7 +467,7 @@ function renderProps(){
   if(!l){
     const h=document.createElement('div');h.style.fontWeight='700';h.style.marginBottom='4px';h.textContent=L().ttxt;box.append(h);
     const hh=document.createElement('div');hh.className='hint';hh.textContent=L().ttxh;box.append(hh);
-    P.layers.filter(x=>x.kind==='text'&&x.text&&x.text.trim()).forEach(x=>{
+    P.layers.filter(x=>x.kind==='text'&&x.text&&x.text.trim()&&x.pg===curPg()).forEach(x=>{
       const d=document.createElement('div');d.className='ttx';
       const ta=document.createElement('textarea');ta.value=x.text;ta.dir='auto';ta.style.minHeight='46px';
       ta.oninput=()=>{x.text=ta.value;persist();renderTLnames()};
@@ -410,9 +497,9 @@ function renderProps(){
   if(k!=='bg'&&k!=='effect'){
     box.append(numRange('x',p.x,0,720,1),numRange('y',p.y,0,1280,1),numRange('opacity',p.opacity,0,1,.05,{def:1}));
   }
-  box.append(numRange('t0',p.t0,0,120,.05,{after:()=>renderTL()}));
-  if(k!=='bg'){A.append(selectEl('anim',p.inAnim,L().an),numRange('inDur',p.inDur,.05,6,.05,{def:.8}),selectEl('animOut',p.outAnim,L().anOut),numRange('outDur',p.outDur,.05,6,.05,{def:.6}))}
-  A.append(numRange('end',p.end+' ('+p.endNone+' = 0)',0,120,.05,{after:()=>renderTL()}));
+  box.append(numRange('t0',p.t0,0,120,.05,{after:l=>{renderTL();previewLayer(l,false)}}));
+  if(k!=='bg'){box.append(selectEl('anim',p.inAnim,L().an,l=>previewLayer(l,false)),numRange('inDur',p.inDur,.05,6,.05,{def:.8,after:l=>previewLayer(l,false)}),selectEl('animOut',p.outAnim,L().anOut,l=>previewLayer(l,true)),numRange('outDur',p.outDur,.05,6,.05,{def:.6,after:l=>previewLayer(l,true)}))}
+  box.append(numRange('end',p.end+' ('+p.endNone+' = 0)',0,120,.05,{after:l=>{renderTL();previewLayer(l,true)}}));
   if(k==='bg'){A.append(numRange('panX',p.panX,-200,200,1),numRange('panY',p.panY,-200,200,1),numRange('fadeIn',p.fadeIn,0,4,.1,{def:.5}),numRange('fadeOut',p.fadeOut,0,4,.1,{def:.5}))}
   if((k==='image'||k==='ring')){A.append(numRange('glow',p.glow,0,40,1))}
   box.append(A);
@@ -498,12 +585,12 @@ function renderLib(){
   }
 }
 function useBg(src){
-  const cur0=P.layers.filter(l=>l.kind==='bg');
-  // replace first bg layer source; if none add
-  if(cur0.length){const sb=cur()&&cur().kind==='bg'?cur():cur0[0];sb.src=src;sb.colors=null;sel=sb.id;refreshAll()}
+  const et=editTime(curPg());const bgs=P.layers.filter(l=>l.kind==='bg');
+  let tgt=cur()&&cur().kind==='bg'?cur():bgs.filter(l=>l.t0<=et+.01&&(!(l.end>0)||l.end>et)).pop()||bgs[0];
+  if(tgt){tgt.src=src;tgt.colors=null;delete tgt.hue;delete tgt.sat;delete tgt.bri;sel=tgt.id;refreshAll();persist()}
   else addLayer('bg',{src,t0:0});
-  persist();
 }
+
 function addImg(src,w,tint,x,y){const l=addLayer('image',{src,w:w||300,tint:tint||'',x:x||360,y:y||640,anim:'rtl',inDur:1.4});return l}
 function addRing(b){const c=cur();if(c&&c.kind==='ring'){c.src=b.src;if(b.w)c.w=b.w;persist();return}addLayer('ring',{src:b.src,w:b.w||240,y:640,anim:'fade',inDur:1.2,loop:b.loop||'loop',speed:1})}
 /* upload / paste / drop */
@@ -549,7 +636,7 @@ $('bExport').onclick=async()=>{
 /* ---------- language & init ---------- */
 function applyLang(){
   document.documentElement.lang=lang;document.documentElement.dir=lang==='ar'?'rtl':'ltr';
-  document.querySelectorAll('[data-i]').forEach(e=>{e.textContent=L()[e.dataset.i]});$('bTl').textContent=L().tlt;
+  document.querySelectorAll('[data-i]').forEach(e=>{e.textContent=L()[e.dataset.i]});$('bTl').textContent=L().tlt;$('bProp').textContent=L().proph;
   document.querySelectorAll('[data-lang]').forEach(b=>b.classList.toggle('on',b.dataset.lang===lang));
   $('bPlay').textContent=playing?L().pause:L().play;
   const ts=$('tplSel');ts.textContent='';const o0=document.createElement('option');o0.value='';o0.textContent=L().tabs.tpl;ts.append(o0);
@@ -560,6 +647,7 @@ function applyLang(){
 window.STUDIO_PAGES=2;$('pgSel').onchange=e=>{window.STUDIO_PAGES=+e.target.value};
 document.querySelectorAll('[data-lang]').forEach(b=>b.onclick=()=>{lang=b.dataset.lang;try{localStorage.setItem('studio.lang',lang)}catch(e){}applyLang()});
 $('tplSel').onchange=e=>{if(e.target.value!==''){setProject(D.templates[+e.target.value].make());e.target.value=''}};
+$('bProp').onclick=()=>document.body.classList.toggle('noprop');
 $('bTl').onclick=()=>{$('tlbox').classList.toggle('open');renderTL()};
 function refreshAll(){renderPages();renderTL();renderProps();$('dur').value=P.dur}
 let init=null;try{init=JSON.parse(localStorage.getItem('studio.proj')||'null')}catch(e){}
