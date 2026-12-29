@@ -83,6 +83,7 @@ details.adv summary{cursor:pointer;color:var(--ac);font-weight:700;padding:4px 0
 .trk.sel{background:#fbf5ea}
 .trk .nm{position:sticky;left:0;z-index:2;display:inline-block;width:120px;height:100%;background:inherit;background-color:var(--pn);border-right:1px solid var(--ln);padding:5px 6px;font-size:11px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;cursor:pointer}
 .trk.sel .nm{background:#fbf5ea}
+.bar .io{position:absolute;top:0;bottom:0;background:rgba(255,255,255,.45);pointer-events:none;border-radius:5px}
 .bar{position:absolute;top:4px;height:18px;border-radius:5px;background:#c9a96e;opacity:.9;cursor:grab;min-width:6px}
 .bar.k-text{background:#b98a5a}.bar.k-image{background:#6f9bb5}.bar.k-ring{background:#9d7bb5}.bar.k-line{background:#7fa987}.bar.k-bg{background:#999}.bar.k-effect{background:#d8a8a8}.bar.k-shape{background:#c0a060}
 .bar .h{position:absolute;top:0;bottom:0;width:7px;cursor:ew-resize}
@@ -137,7 +138,7 @@ body{-webkit-user-select:none;user-select:none}input,textarea,select{-webkit-use
   <div class="tlbar">
    <span data-i="speed"></span><input type="number" id="spd" min="0.25" max="4" step="0.05" value="1">
    <span data-i="dur"></span><input type="number" id="dur" min="2" max="120" step="0.5" value="20">
-   <span data-i="zoom"></span><input type="range" id="zoom" min="10" max="120" value="40" style="width:110px">
+   <span data-i="zoom"></span><input type="range" id="zoom" min="1" max="6" step="0.1" value="1" style="width:110px">
    <button class="sm" id="bUp" data-i="up"></button><button class="sm" id="bDown" data-i="down"></button>
    <button class="sm" id="bDup" data-i="dup"></button><button class="sm" id="bDel" data-i="del"></button><button class="sm" id="bHide" data-i="hide"></button>
    <span class="hint" data-i="tlhint"></span>
@@ -230,11 +231,12 @@ shapes:{heart:'Heart',star:'Star',sparkle:'Sparkle',diamond:'Diamond',triangle:'
 fr:{undo:'Annuler',redo:'Rétablir',others:'Autres éléments de cette page (touchez pour modifier)',shp:'Formes',eff:'Effets animés',hueh:'Touchez la couleur voulue pour le fond',
 shapes:{heart:'Coeur',star:'Étoile',sparkle:'Éclat',diamond:'Losange',triangle:'Triangle',moon:'Croissant'},effv:{sparkle:'Éclats',bokeh:'Lumières douces',hearts:'Coeurs qui montent',rays:'Rayons de lumière',glitter:'Paillettes'}}};
 ['ar','en','fr'].forEach(k=>{const e=EXS2[k];T[k].undo=e.undo;T[k].redo=e.redo;T[k].others=e.others;T[k].shp=e.shp;T[k].eff=e.eff;T[k].hueh=e.hueh;Object.assign(T[k].shapes,e.shapes);Object.assign(T[k].effv,e.effv)});
+['ar','en','fr'].forEach((k,i)=>{T[k].tlhint=['اسحبي الشريط لتغيير وقت الظهور. اسحبي طرفيه لتغيير البداية والنهاية. الجزء الفاتح = مدة الدخول والخروج.','Drag the bar to move it. Drag its ends to change start and end. Light part = enter and exit time.','Glissez la barre pour la déplacer. Glissez ses bouts pour changer début et fin. Partie claire = entrée et sortie.'][i]});
 const STRUCT=['text','image','ring','line','shape'];
 
 /* ---------- project state ---------- */
 let P={name:'',dur:20,speed:1,bgColor:'#000',layers:[]};
-let sel=null,playing=true,clock=0,tShow=0,pps=40,drag=null;
+let sel=null,playing=true,clock=0,tShow=0,pps=40,drag=null,zmul=1,vS=0,vE=10;
 const byId=id=>P.layers.find(l=>l.id===id);
 const cur=()=>byId(sel);
 function ensureFont(f,w){if(!f||!document.fonts)return;try{document.fonts.load((w||400)+' 40px "'+f+'"','ابتثabc').then(()=>{});document.fonts.load('700 40px "'+f+'"','ابتثabc')}catch(e){}}
@@ -375,7 +377,7 @@ function loop(now){
   const u=Math.min(1,tShow/P.dur);
   if(!scrubbing)$('scrub').value=Math.round(u*1000);
   $('tcl').textContent=tShow.toFixed(1)+' / '+P.dur.toFixed(1);
-  const ph=$('ph');if(ph)ph.style.left=(120+tShow*pps)+'px';
+  const ph=$('ph');if(ph)ph.style.left=(120+(tShow-vS)*pps)+'px';
   requestAnimationFrame(loop);
 }
 let scrubbing=false;
@@ -396,29 +398,37 @@ cv.addEventListener('pointerup',()=>{if(drag){drag=null;persist()}});
 /* ---------- timeline ---------- */
 function renderTL(){
   const tin=$('tlin');tin.textContent='';
-  const total=Math.max(P.dur+2,10),wpx=120+total*pps+40;tin.style.width=wpx+'px';
+  const pg=pgs()[curPg()];vS=pg.s;vE=pg.e;const len=Math.max(1,vE-vS);
+  const avail=Math.max(260,(tin.parentElement.clientWidth||700)-120-24);
+  pps=avail/len*zmul;tin.style.width=(120+len*pps+24)+'px';
+  const X=t=>120+(t-vS)*pps;
   const rl=document.createElement('div');rl.className='ruler';
-  for(let s=0;s<=total;s+=(pps<25?5:pps<60?2:1)){const sp=document.createElement('span');sp.style.left=(120+s*pps)+'px';sp.textContent=s;rl.append(sp)}
+  const step=pps>=90?.5:pps>=40?1:pps>=18?2:5;
+  for(let t=0;t<=len+.001;t+=step){const sp=document.createElement('span');sp.style.left=(120+t*pps)+'px';sp.textContent=+(t.toFixed(1))+'s';rl.append(sp)}
   rl.onpointerdown=e=>{seekFrom(e,rl)};tin.append(rl);
-  [...P.layers].reverse().filter(l=>!STRUCT.includes(l.kind)||l.pg===curPg()).forEach(l=>{
+  [...P.layers].reverse().filter(l=>(!STRUCT.includes(l.kind)&&l.kind!=='bg')||(STRUCT.includes(l.kind)&&l.pg===curPg())||(l.kind==='bg'&&l.t0<vE-.01&&(!(l.end>0)||l.end>vS+.01))).forEach(l=>{
     const r=document.createElement('div');r.className='trk'+(l.id===sel?' sel':'');
-    const nm=document.createElement('span');nm.className='nm';nm.textContent=(l.hidden?'(-) ':'')+name(l);nm.onclick=()=>{sel=l.id;renderTL();renderProps()};r.append(nm);
-    const e=l.kind==='bg'?(l.end>0?l.end:P.dur):(l.end>0?l.end:P.dur);
+    const nm=document.createElement('span');nm.className='nm';nm.textContent=(l.hidden?'(-) ':'')+L().kind[l.kind]+(l.kind==='ring'||l.kind==='image'||l.kind==='bg'?'':' '+name(l));nm.onclick=()=>{sel=l.id;renderTL();renderProps()};r.append(nm);
+    const e=l.end>0?l.end:P.dur;
     const b=document.createElement('div');b.className='bar k-'+l.kind;
-    b.style.left=(120+l.t0*pps)+'px';b.style.width=Math.max(8,(e-l.t0)*pps)+'px';
+    const x1=Math.max(120,X(l.t0)),x2=Math.min(X(vE),X(e));
+    b.style.left=x1+'px';b.style.width=Math.max(10,x2-x1)+'px';
     if(l.hidden)b.style.opacity=.3;
-    const hl=document.createElement('div');hl.className='h l';const hr=document.createElement('div');hr.className='h r';b.append(hl,hr);
-    b.onpointerdown=ev=>{ev.stopPropagation();sel=l.id;const mode=ev.target===hl?'l':ev.target===hr?'r':'m';drag2={id:l.id,mode,x0:ev.clientX,t0:l.t0,end:l.end>0?l.end:P.dur,had:l.end>0};b.setPointerCapture(ev.pointerId);renderProps();[...document.querySelectorAll('.trk')].forEach(t=>t.classList.remove('sel'));r.classList.add('sel')};
+    const hl=document.createElement('div');hl.className='h l';const hr=document.createElement('div');hr.className='h r';
+    const io1=document.createElement('div');io1.className='io';io1.style.cssText='left:0;width:'+Math.min(100,Math.max(0,(l.inDur==null?.8:l.inDur)*pps/Math.max(10,x2-x1)*100))+'%';
+    const io2=document.createElement('div');io2.className='io';if(l.end>0)io2.style.cssText='right:0;width:'+Math.min(100,Math.max(0,(l.outDur==null?.6:l.outDur)*pps/Math.max(10,x2-x1)*100))+'%';else io2.style.display='none';
+    b.append(io1,io2,hl,hr);b.title=L().tlhint;
+    b.onpointerdown=ev=>{ev.stopPropagation();sel=l.id;const mode=ev.target===hl?'l':ev.target===hr?'r':'m';drag2={id:l.id,mode,x0:ev.clientX,t0:l.t0,end:l.end>0?l.end:P.dur,had:l.end>0};b.setPointerCapture(ev.pointerId);renderProps();[...document.querySelectorAll('.trk')].forEach(x=>x.classList.remove('sel'));r.classList.add('sel')};
     r.append(b);r.onclick=ev=>{if(ev.target===r){sel=l.id;renderTL();renderProps()}};
     tin.append(r);
   });
   const ph=document.createElement('div');ph.className='ph';ph.id='ph';tin.append(ph);
 }
 let drag2=null;
-function seekFrom(e,el){const mv=ev=>{const r=el.getBoundingClientRect();const t=Math.max(0,Math.min(P.dur,(ev.clientX-r.left-120)/pps));playing=false;$('bPlay').textContent=L().play;clock=t/P.speed};mv(e);const up=()=>{removeEventListener('pointermove',mv);removeEventListener('pointerup',up)};addEventListener('pointermove',mv);addEventListener('pointerup',up)}
+function seekFrom(e,el){const mv=ev=>{const r=el.getBoundingClientRect();const t=Math.max(vS,Math.min(vE-.02,vS+(ev.clientX-r.left-120)/pps));scrubbing=true;playing=false;prevWin=null;$('bPlay').textContent=L().play;clock=t/P.speed};mv(e);const up=()=>{scrubbing=false;removeEventListener('pointermove',mv);removeEventListener('pointerup',up)};addEventListener('pointermove',mv);addEventListener('pointerup',up)}
 addEventListener('pointermove',e=>{
   if(!drag2)return;const l=byId(drag2.id);if(!l)return;
-  const dt=Math.round((e.clientX-drag2.x0)/pps*20)/20;
+  const dt=Math.round((e.clientX-drag2.x0)/pps*10)/10;
   if(drag2.mode==='m'){const len=drag2.end-drag2.t0;l.t0=Math.max(0,+(drag2.t0+dt).toFixed(2));if(drag2.had)l.end=+(l.t0+len).toFixed(2)}
   else if(drag2.mode==='l'){l.t0=Math.max(0,Math.min(drag2.end-.2,+(drag2.t0+dt).toFixed(2)))}
   else{l.end=Math.max(l.t0+.2,+(drag2.end+dt).toFixed(2));if(l.end>=P.dur-.01&&!drag2.had&&dt>=0){}}
@@ -426,7 +436,7 @@ addEventListener('pointermove',e=>{
   renderTL();syncProps(['t0','end']);
 });
 addEventListener('pointerup',()=>{if(drag2){drag2=null;persist()}});
-$('zoom').oninput=e=>{pps=+e.target.value;renderTL()};
+$('zoom').oninput=e=>{zmul=+e.target.value;renderTL()};
 
 /* ---------- properties ---------- */
 const FONTS_AR=['Tajawal','Alexandria','Amiri','Aref Ruqaa','Gulzar','Katibeh','Mirza','Rakkas','Lalezar','Reem Kufi','Harmattan','Almarai','Cairo','El Messiri','Scheherazade New','Markazi Text','Lateef','Noto Naskh Arabic','Kufam'];
