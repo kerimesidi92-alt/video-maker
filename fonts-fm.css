@@ -1,0 +1,595 @@
+@font-face{font-family:'Abril Fatface';font-weight:400;font-display:swap;src:url(fonts-fm/abril-fatface-latin-400-normal.woff2);unicode-range:U+0000-00FF,U+0152-0153,U+2000-206F}
+@font-face{font-family:'Aguafina Script';font-weight:400;font-display:swap;src:url(fonts-fm/aguafina-script-latin-400-normal.woff2);unicode-range:U+0000-00FF,U+0152-0153,U+2000-206F}
+@font-face{font-family:'Alex Brush';font-weight:400;font-display:swap;src:url(fonts-fm/alex-brush-latin-400-normal.woff2);unicode-range:U+0000-00FF,U+0152-0153,U+2000-206F}
+@font-face{font-family:'Alexandria';font-weight:400;font-display:swap;src:url(fonts-fm/alexandria-arabic-400-normal.woff2);unicode-range:U+0600-06FF,U+0750-077F,U+08A0-08FF,U+FB50-FDFF,U+FE70-FEFF}
+@font-face{font-family:'Alexandria';font-weight:500;font-display:swap;src:url(fonts-fm/alexandria-arabic-500-normal.woff2);unicode-range:U+0600-06FF,U+0750-077F,U+08A0-08FF,U+FB50-FDFF,U+FE70-FEFF}
+@font-face{font-family:'Alexandria';font-weight:600;font-display:swap;src:url(fonts-fm/alexandria-arabic-600-normal.woff2);unicode-range:U+0600-06FF,U+0750-077F,U+08A0-08FF,U+FB50-FDFF,U+FE70-FEFF}
+@font-face{font-family:'Alexandria';font-weight:700;font-display:swap;src:url(fonts-fm/alexandria-arabic-700-normal.woff2);unicode-range:U+0600-06FF,U+0750-077F,U+08A0-08FF,U+FB50-FDFF,U+FE70-FEFF}
+@font-face{font-family:'Alexandria';font-weight:400;font-display:swap;src:url(fonts-fm/alexandria-latin-400-normal.woff2);unicode-range:U+0000-00FF,U+0152-0153,U+2000-206F}
+@font-face{font-family:'Alexandria';font-weight:500;font-display:swap;src:url(fonts-fm/alexandria-latin-500-normal.woff2);unicode-range:U+0000-00FF,U+0152-0153,U+2000-206F}
+@font-face{font-family:'Alexandria';font-weight:600;font-display:swap;src:url(fonts-fm/alexandria-latin-600-normal.woff2);unicode-range:U+0000-00FF,U+0152-0153,U+2000-206F}
+@font-face{font-family:'Alexandria';font-weight:700;font-display:swap;src:url(fonts-fm/alexandria-latin-700-normal.woff2);unicode-range:U+0000-00FF,U+0152-0153,U+2000-206F}
+@font-face{font-family:'Alkalami';font-weight:400;font-display:swap;src:url(fonts-fm/alkalami-arabic-400-normal.woff2);unicode-range:U+0600-06FF,U+0750-077F,U+08A0-08FF,U+FB50-FDFF,U+FE70-FEFF}
+@font-face{font-family:'Alkalami';font-weight:400;font-display:swap;src:url(fonts-fm/alkalami-latin-400-normal.woff2);unicode-range:U+0000-00FF,U+0152-0153,U+2000-206F}
+@font-face{font-family:'Allison';font-weight:400;font-display:swap;src:url(fonts-fm/allison-latin-400-normal.woff2);unicode-range:U+0000-00FF,U+0152-0153,U+2000-206F}
+@font-face{font-family:'Allura';font-weight:400;font-display:swap;src:url(fonts-fm/allura-latin-400-normal.woff2);unicode-range:U+0000-00FF,U+0152-0153,U+2000-206F}
+@font-face{font-family:'Almarai';font-weight:400;font-display:swap;src:url(fonts-fm/almarai-arabic-400-normal.woff2);unicode-range:U+0600-06FF,U+0750-077F,U+08A0-08FF,U+FB50-FDFF,U+FE70-FEFF}
+@font-face{font-family:'Almarai';font-weight:700;font-display:swap;src:url(fonts-fm/almarai-arabic-700-normal.woff2);unicode-range:U+0600-06FF,U+0750-077F,U+08A0-08FF,U+FB50-FDFF,U+FE70-FEFF}
+@font-face{font-family:'Almarai';font-weight:400;font-display:swap;src:url(fonts-fm/almarai-latin-400-normal.woff2);unicode-range:U+0000-00FF,U+0152-0153,U+2000-206F}
+@font-face{font-family:'Almarai';font-weight:700;font-display:swap;src:url(fonts-fm/almarai-latin-700-normal.woff2);unicode-range:U+0000-00FF,U+0152-0153,U+2000-206F}
+@font-face{font-family:'Amatic Sc';font-weight:400;font-display:swap;src:url(fonts-fm/amatic-sc-latin-400-normal.woff2);unicode-range:U+0000-00FF,U+0152-0153,U+2000-206F}
+@font-face{font-family:'Amatic Sc';font-weight:700;font-display:swap;src:url(fonts-fm/amatic-sc-latin-700-normal.woff2);unicode-range:U+0000-00FF,U+0152-0153,U+2000-206F}
+@font-face{font-family:'Amiri';font-weight:400;font-display:swap;src:url(fonts-fm/amiri-arabic-400-normal.woff2);unicode-range:U+0600-06FF,U+0750-077F,U+08A0-08FF,U+FB50-FDFF,U+FE70-FEFF}
+@font-face{font-family:'Amiri';font-weight:700;font-display:swap;src:url(fonts-fm/amiri-arabic-700-normal.woff2);unicode-range:U+0600-06FF,U+0750-077F,U+08A0-08FF,U+FB50-FDFF,U+FE70-FEFF}
+@font-face{font-family:'Amiri';font-weight:400;font-display:swap;src:url(fonts-fm/amiri-latin-400-normal.woff2);unicode-range:U+0000-00FF,U+0152-0153,U+2000-206F}
+@font-face{font-family:'Amiri';font-weight:700;font-display:swap;src:url(fonts-fm/amiri-latin-700-normal.woff2);unicode-range:U+0000-00FF,U+0152-0153,U+2000-206F}
+@font-face{font-family:'Amiri Quran';font-weight:400;font-display:swap;src:url(fonts-fm/amiri-quran-arabic-400-normal.woff2);unicode-range:U+0600-06FF,U+0750-077F,U+08A0-08FF,U+FB50-FDFF,U+FE70-FEFF}
+@font-face{font-family:'Amiri Quran';font-weight:400;font-display:swap;src:url(fonts-fm/amiri-quran-latin-400-normal.woff2);unicode-range:U+0000-00FF,U+0152-0153,U+2000-206F}
+@font-face{font-family:'Amita';font-weight:400;font-display:swap;src:url(fonts-fm/amita-latin-400-normal.woff2);unicode-range:U+0000-00FF,U+0152-0153,U+2000-206F}
+@font-face{font-family:'Amita';font-weight:700;font-display:swap;src:url(fonts-fm/amita-latin-700-normal.woff2);unicode-range:U+0000-00FF,U+0152-0153,U+2000-206F}
+@font-face{font-family:'Arapey';font-weight:400;font-display:swap;src:url(fonts-fm/arapey-latin-400-normal.woff2);unicode-range:U+0000-00FF,U+0152-0153,U+2000-206F}
+@font-face{font-family:'Aref Ruqaa';font-weight:400;font-display:swap;src:url(fonts-fm/aref-ruqaa-arabic-400-normal.woff2);unicode-range:U+0600-06FF,U+0750-077F,U+08A0-08FF,U+FB50-FDFF,U+FE70-FEFF}
+@font-face{font-family:'Aref Ruqaa';font-weight:700;font-display:swap;src:url(fonts-fm/aref-ruqaa-arabic-700-normal.woff2);unicode-range:U+0600-06FF,U+0750-077F,U+08A0-08FF,U+FB50-FDFF,U+FE70-FEFF}
+@font-face{font-family:'Aref Ruqaa Ink';font-weight:400;font-display:swap;src:url(fonts-fm/aref-ruqaa-ink-arabic-400-normal.woff2);unicode-range:U+0600-06FF,U+0750-077F,U+08A0-08FF,U+FB50-FDFF,U+FE70-FEFF}
+@font-face{font-family:'Aref Ruqaa Ink';font-weight:700;font-display:swap;src:url(fonts-fm/aref-ruqaa-ink-arabic-700-normal.woff2);unicode-range:U+0600-06FF,U+0750-077F,U+08A0-08FF,U+FB50-FDFF,U+FE70-FEFF}
+@font-face{font-family:'Aref Ruqaa Ink';font-weight:400;font-display:swap;src:url(fonts-fm/aref-ruqaa-ink-latin-400-normal.woff2);unicode-range:U+0000-00FF,U+0152-0153,U+2000-206F}
+@font-face{font-family:'Aref Ruqaa Ink';font-weight:700;font-display:swap;src:url(fonts-fm/aref-ruqaa-ink-latin-700-normal.woff2);unicode-range:U+0000-00FF,U+0152-0153,U+2000-206F}
+@font-face{font-family:'Aref Ruqaa';font-weight:400;font-display:swap;src:url(fonts-fm/aref-ruqaa-latin-400-normal.woff2);unicode-range:U+0000-00FF,U+0152-0153,U+2000-206F}
+@font-face{font-family:'Aref Ruqaa';font-weight:700;font-display:swap;src:url(fonts-fm/aref-ruqaa-latin-700-normal.woff2);unicode-range:U+0000-00FF,U+0152-0153,U+2000-206F}
+@font-face{font-family:'Arizonia';font-weight:400;font-display:swap;src:url(fonts-fm/arizonia-latin-400-normal.woff2);unicode-range:U+0000-00FF,U+0152-0153,U+2000-206F}
+@font-face{font-family:'Athiti';font-weight:400;font-display:swap;src:url(fonts-fm/athiti-latin-400-normal.woff2);unicode-range:U+0000-00FF,U+0152-0153,U+2000-206F}
+@font-face{font-family:'Athiti';font-weight:500;font-display:swap;src:url(fonts-fm/athiti-latin-500-normal.woff2);unicode-range:U+0000-00FF,U+0152-0153,U+2000-206F}
+@font-face{font-family:'Athiti';font-weight:600;font-display:swap;src:url(fonts-fm/athiti-latin-600-normal.woff2);unicode-range:U+0000-00FF,U+0152-0153,U+2000-206F}
+@font-face{font-family:'Athiti';font-weight:700;font-display:swap;src:url(fonts-fm/athiti-latin-700-normal.woff2);unicode-range:U+0000-00FF,U+0152-0153,U+2000-206F}
+@font-face{font-family:'Babylonica';font-weight:400;font-display:swap;src:url(fonts-fm/babylonica-latin-400-normal.woff2);unicode-range:U+0000-00FF,U+0152-0153,U+2000-206F}
+@font-face{font-family:'Bad Script';font-weight:400;font-display:swap;src:url(fonts-fm/bad-script-latin-400-normal.woff2);unicode-range:U+0000-00FF,U+0152-0153,U+2000-206F}
+@font-face{font-family:'Badeen Display';font-weight:400;font-display:swap;src:url(fonts-fm/badeen-display-arabic-400-normal.woff2);unicode-range:U+0600-06FF,U+0750-077F,U+08A0-08FF,U+FB50-FDFF,U+FE70-FEFF}
+@font-face{font-family:'Badeen Display';font-weight:400;font-display:swap;src:url(fonts-fm/badeen-display-latin-400-normal.woff2);unicode-range:U+0000-00FF,U+0152-0153,U+2000-206F}
+@font-face{font-family:'Ballet';font-weight:400;font-display:swap;src:url(fonts-fm/ballet-latin-400-normal.woff2);unicode-range:U+0000-00FF,U+0152-0153,U+2000-206F}
+@font-face{font-family:'Baloo Bhaijaan 2';font-weight:400;font-display:swap;src:url(fonts-fm/baloo-bhaijaan-2-arabic-400-normal.woff2);unicode-range:U+0600-06FF,U+0750-077F,U+08A0-08FF,U+FB50-FDFF,U+FE70-FEFF}
+@font-face{font-family:'Baloo Bhaijaan 2';font-weight:500;font-display:swap;src:url(fonts-fm/baloo-bhaijaan-2-arabic-500-normal.woff2);unicode-range:U+0600-06FF,U+0750-077F,U+08A0-08FF,U+FB50-FDFF,U+FE70-FEFF}
+@font-face{font-family:'Baloo Bhaijaan 2';font-weight:600;font-display:swap;src:url(fonts-fm/baloo-bhaijaan-2-arabic-600-normal.woff2);unicode-range:U+0600-06FF,U+0750-077F,U+08A0-08FF,U+FB50-FDFF,U+FE70-FEFF}
+@font-face{font-family:'Baloo Bhaijaan 2';font-weight:700;font-display:swap;src:url(fonts-fm/baloo-bhaijaan-2-arabic-700-normal.woff2);unicode-range:U+0600-06FF,U+0750-077F,U+08A0-08FF,U+FB50-FDFF,U+FE70-FEFF}
+@font-face{font-family:'Baloo Bhaijaan 2';font-weight:400;font-display:swap;src:url(fonts-fm/baloo-bhaijaan-2-latin-400-normal.woff2);unicode-range:U+0000-00FF,U+0152-0153,U+2000-206F}
+@font-face{font-family:'Baloo Bhaijaan 2';font-weight:500;font-display:swap;src:url(fonts-fm/baloo-bhaijaan-2-latin-500-normal.woff2);unicode-range:U+0000-00FF,U+0152-0153,U+2000-206F}
+@font-face{font-family:'Baloo Bhaijaan 2';font-weight:600;font-display:swap;src:url(fonts-fm/baloo-bhaijaan-2-latin-600-normal.woff2);unicode-range:U+0000-00FF,U+0152-0153,U+2000-206F}
+@font-face{font-family:'Baloo Bhaijaan 2';font-weight:700;font-display:swap;src:url(fonts-fm/baloo-bhaijaan-2-latin-700-normal.woff2);unicode-range:U+0000-00FF,U+0152-0153,U+2000-206F}
+@font-face{font-family:'Beiruti';font-weight:400;font-display:swap;src:url(fonts-fm/beiruti-arabic-400-normal.woff2);unicode-range:U+0600-06FF,U+0750-077F,U+08A0-08FF,U+FB50-FDFF,U+FE70-FEFF}
+@font-face{font-family:'Beiruti';font-weight:500;font-display:swap;src:url(fonts-fm/beiruti-arabic-500-normal.woff2);unicode-range:U+0600-06FF,U+0750-077F,U+08A0-08FF,U+FB50-FDFF,U+FE70-FEFF}
+@font-face{font-family:'Beiruti';font-weight:600;font-display:swap;src:url(fonts-fm/beiruti-arabic-600-normal.woff2);unicode-range:U+0600-06FF,U+0750-077F,U+08A0-08FF,U+FB50-FDFF,U+FE70-FEFF}
+@font-face{font-family:'Beiruti';font-weight:700;font-display:swap;src:url(fonts-fm/beiruti-arabic-700-normal.woff2);unicode-range:U+0600-06FF,U+0750-077F,U+08A0-08FF,U+FB50-FDFF,U+FE70-FEFF}
+@font-face{font-family:'Beiruti';font-weight:400;font-display:swap;src:url(fonts-fm/beiruti-latin-400-normal.woff2);unicode-range:U+0000-00FF,U+0152-0153,U+2000-206F}
+@font-face{font-family:'Beiruti';font-weight:500;font-display:swap;src:url(fonts-fm/beiruti-latin-500-normal.woff2);unicode-range:U+0000-00FF,U+0152-0153,U+2000-206F}
+@font-face{font-family:'Beiruti';font-weight:600;font-display:swap;src:url(fonts-fm/beiruti-latin-600-normal.woff2);unicode-range:U+0000-00FF,U+0152-0153,U+2000-206F}
+@font-face{font-family:'Beiruti';font-weight:700;font-display:swap;src:url(fonts-fm/beiruti-latin-700-normal.woff2);unicode-range:U+0000-00FF,U+0152-0153,U+2000-206F}
+@font-face{font-family:'Bellefair';font-weight:400;font-display:swap;src:url(fonts-fm/bellefair-latin-400-normal.woff2);unicode-range:U+0000-00FF,U+0152-0153,U+2000-206F}
+@font-face{font-family:'Berkshire Swash';font-weight:400;font-display:swap;src:url(fonts-fm/berkshire-swash-latin-400-normal.woff2);unicode-range:U+0000-00FF,U+0152-0153,U+2000-206F}
+@font-face{font-family:'Bilbo Swash Caps';font-weight:400;font-display:swap;src:url(fonts-fm/bilbo-swash-caps-latin-400-normal.woff2);unicode-range:U+0000-00FF,U+0152-0153,U+2000-206F}
+@font-face{font-family:'Birthstone Bounce';font-weight:400;font-display:swap;src:url(fonts-fm/birthstone-bounce-latin-400-normal.woff2);unicode-range:U+0000-00FF,U+0152-0153,U+2000-206F}
+@font-face{font-family:'Birthstone Bounce';font-weight:500;font-display:swap;src:url(fonts-fm/birthstone-bounce-latin-500-normal.woff2);unicode-range:U+0000-00FF,U+0152-0153,U+2000-206F}
+@font-face{font-family:'Birthstone';font-weight:400;font-display:swap;src:url(fonts-fm/birthstone-latin-400-normal.woff2);unicode-range:U+0000-00FF,U+0152-0153,U+2000-206F}
+@font-face{font-family:'Blaka';font-weight:400;font-display:swap;src:url(fonts-fm/blaka-arabic-400-normal.woff2);unicode-range:U+0600-06FF,U+0750-077F,U+08A0-08FF,U+FB50-FDFF,U+FE70-FEFF}
+@font-face{font-family:'Blaka Hollow';font-weight:400;font-display:swap;src:url(fonts-fm/blaka-hollow-arabic-400-normal.woff2);unicode-range:U+0600-06FF,U+0750-077F,U+08A0-08FF,U+FB50-FDFF,U+FE70-FEFF}
+@font-face{font-family:'Blaka Hollow';font-weight:400;font-display:swap;src:url(fonts-fm/blaka-hollow-latin-400-normal.woff2);unicode-range:U+0000-00FF,U+0152-0153,U+2000-206F}
+@font-face{font-family:'Blaka Ink';font-weight:400;font-display:swap;src:url(fonts-fm/blaka-ink-arabic-400-normal.woff2);unicode-range:U+0600-06FF,U+0750-077F,U+08A0-08FF,U+FB50-FDFF,U+FE70-FEFF}
+@font-face{font-family:'Blaka Ink';font-weight:400;font-display:swap;src:url(fonts-fm/blaka-ink-latin-400-normal.woff2);unicode-range:U+0000-00FF,U+0152-0153,U+2000-206F}
+@font-face{font-family:'Blaka';font-weight:400;font-display:swap;src:url(fonts-fm/blaka-latin-400-normal.woff2);unicode-range:U+0000-00FF,U+0152-0153,U+2000-206F}
+@font-face{font-family:'Bodoni Moda';font-weight:400;font-display:swap;src:url(fonts-fm/bodoni-moda-latin-400-normal.woff2);unicode-range:U+0000-00FF,U+0152-0153,U+2000-206F}
+@font-face{font-family:'Bodoni Moda';font-weight:500;font-display:swap;src:url(fonts-fm/bodoni-moda-latin-500-normal.woff2);unicode-range:U+0000-00FF,U+0152-0153,U+2000-206F}
+@font-face{font-family:'Bodoni Moda';font-weight:600;font-display:swap;src:url(fonts-fm/bodoni-moda-latin-600-normal.woff2);unicode-range:U+0000-00FF,U+0152-0153,U+2000-206F}
+@font-face{font-family:'Bodoni Moda';font-weight:700;font-display:swap;src:url(fonts-fm/bodoni-moda-latin-700-normal.woff2);unicode-range:U+0000-00FF,U+0152-0153,U+2000-206F}
+@font-face{font-family:'Bonheur Royale';font-weight:400;font-display:swap;src:url(fonts-fm/bonheur-royale-latin-400-normal.woff2);unicode-range:U+0000-00FF,U+0152-0153,U+2000-206F}
+@font-face{font-family:'Cairo';font-weight:400;font-display:swap;src:url(fonts-fm/cairo-arabic-400-normal.woff2);unicode-range:U+0600-06FF,U+0750-077F,U+08A0-08FF,U+FB50-FDFF,U+FE70-FEFF}
+@font-face{font-family:'Cairo';font-weight:500;font-display:swap;src:url(fonts-fm/cairo-arabic-500-normal.woff2);unicode-range:U+0600-06FF,U+0750-077F,U+08A0-08FF,U+FB50-FDFF,U+FE70-FEFF}
+@font-face{font-family:'Cairo';font-weight:600;font-display:swap;src:url(fonts-fm/cairo-arabic-600-normal.woff2);unicode-range:U+0600-06FF,U+0750-077F,U+08A0-08FF,U+FB50-FDFF,U+FE70-FEFF}
+@font-face{font-family:'Cairo';font-weight:700;font-display:swap;src:url(fonts-fm/cairo-arabic-700-normal.woff2);unicode-range:U+0600-06FF,U+0750-077F,U+08A0-08FF,U+FB50-FDFF,U+FE70-FEFF}
+@font-face{font-family:'Cairo';font-weight:400;font-display:swap;src:url(fonts-fm/cairo-latin-400-normal.woff2);unicode-range:U+0000-00FF,U+0152-0153,U+2000-206F}
+@font-face{font-family:'Cairo';font-weight:500;font-display:swap;src:url(fonts-fm/cairo-latin-500-normal.woff2);unicode-range:U+0000-00FF,U+0152-0153,U+2000-206F}
+@font-face{font-family:'Cairo';font-weight:600;font-display:swap;src:url(fonts-fm/cairo-latin-600-normal.woff2);unicode-range:U+0000-00FF,U+0152-0153,U+2000-206F}
+@font-face{font-family:'Cairo';font-weight:700;font-display:swap;src:url(fonts-fm/cairo-latin-700-normal.woff2);unicode-range:U+0000-00FF,U+0152-0153,U+2000-206F}
+@font-face{font-family:'Cairo Play';font-weight:400;font-display:swap;src:url(fonts-fm/cairo-play-arabic-400-normal.woff2);unicode-range:U+0600-06FF,U+0750-077F,U+08A0-08FF,U+FB50-FDFF,U+FE70-FEFF}
+@font-face{font-family:'Cairo Play';font-weight:500;font-display:swap;src:url(fonts-fm/cairo-play-arabic-500-normal.woff2);unicode-range:U+0600-06FF,U+0750-077F,U+08A0-08FF,U+FB50-FDFF,U+FE70-FEFF}
+@font-face{font-family:'Cairo Play';font-weight:600;font-display:swap;src:url(fonts-fm/cairo-play-arabic-600-normal.woff2);unicode-range:U+0600-06FF,U+0750-077F,U+08A0-08FF,U+FB50-FDFF,U+FE70-FEFF}
+@font-face{font-family:'Cairo Play';font-weight:700;font-display:swap;src:url(fonts-fm/cairo-play-arabic-700-normal.woff2);unicode-range:U+0600-06FF,U+0750-077F,U+08A0-08FF,U+FB50-FDFF,U+FE70-FEFF}
+@font-face{font-family:'Cairo Play';font-weight:400;font-display:swap;src:url(fonts-fm/cairo-play-latin-400-normal.woff2);unicode-range:U+0000-00FF,U+0152-0153,U+2000-206F}
+@font-face{font-family:'Cairo Play';font-weight:500;font-display:swap;src:url(fonts-fm/cairo-play-latin-500-normal.woff2);unicode-range:U+0000-00FF,U+0152-0153,U+2000-206F}
+@font-face{font-family:'Cairo Play';font-weight:600;font-display:swap;src:url(fonts-fm/cairo-play-latin-600-normal.woff2);unicode-range:U+0000-00FF,U+0152-0153,U+2000-206F}
+@font-face{font-family:'Cairo Play';font-weight:700;font-display:swap;src:url(fonts-fm/cairo-play-latin-700-normal.woff2);unicode-range:U+0000-00FF,U+0152-0153,U+2000-206F}
+@font-face{font-family:'Carattere';font-weight:400;font-display:swap;src:url(fonts-fm/carattere-latin-400-normal.woff2);unicode-range:U+0000-00FF,U+0152-0153,U+2000-206F}
+@font-face{font-family:'Caveat';font-weight:400;font-display:swap;src:url(fonts-fm/caveat-latin-400-normal.woff2);unicode-range:U+0000-00FF,U+0152-0153,U+2000-206F}
+@font-face{font-family:'Caveat';font-weight:500;font-display:swap;src:url(fonts-fm/caveat-latin-500-normal.woff2);unicode-range:U+0000-00FF,U+0152-0153,U+2000-206F}
+@font-face{font-family:'Caveat';font-weight:600;font-display:swap;src:url(fonts-fm/caveat-latin-600-normal.woff2);unicode-range:U+0000-00FF,U+0152-0153,U+2000-206F}
+@font-face{font-family:'Caveat';font-weight:700;font-display:swap;src:url(fonts-fm/caveat-latin-700-normal.woff2);unicode-range:U+0000-00FF,U+0152-0153,U+2000-206F}
+@font-face{font-family:'Changa';font-weight:400;font-display:swap;src:url(fonts-fm/changa-arabic-400-normal.woff2);unicode-range:U+0600-06FF,U+0750-077F,U+08A0-08FF,U+FB50-FDFF,U+FE70-FEFF}
+@font-face{font-family:'Changa';font-weight:500;font-display:swap;src:url(fonts-fm/changa-arabic-500-normal.woff2);unicode-range:U+0600-06FF,U+0750-077F,U+08A0-08FF,U+FB50-FDFF,U+FE70-FEFF}
+@font-face{font-family:'Changa';font-weight:600;font-display:swap;src:url(fonts-fm/changa-arabic-600-normal.woff2);unicode-range:U+0600-06FF,U+0750-077F,U+08A0-08FF,U+FB50-FDFF,U+FE70-FEFF}
+@font-face{font-family:'Changa';font-weight:700;font-display:swap;src:url(fonts-fm/changa-arabic-700-normal.woff2);unicode-range:U+0600-06FF,U+0750-077F,U+08A0-08FF,U+FB50-FDFF,U+FE70-FEFF}
+@font-face{font-family:'Changa';font-weight:400;font-display:swap;src:url(fonts-fm/changa-latin-400-normal.woff2);unicode-range:U+0000-00FF,U+0152-0153,U+2000-206F}
+@font-face{font-family:'Changa';font-weight:500;font-display:swap;src:url(fonts-fm/changa-latin-500-normal.woff2);unicode-range:U+0000-00FF,U+0152-0153,U+2000-206F}
+@font-face{font-family:'Changa';font-weight:600;font-display:swap;src:url(fonts-fm/changa-latin-600-normal.woff2);unicode-range:U+0000-00FF,U+0152-0153,U+2000-206F}
+@font-face{font-family:'Changa';font-weight:700;font-display:swap;src:url(fonts-fm/changa-latin-700-normal.woff2);unicode-range:U+0000-00FF,U+0152-0153,U+2000-206F}
+@font-face{font-family:'Charm';font-weight:400;font-display:swap;src:url(fonts-fm/charm-latin-400-normal.woff2);unicode-range:U+0000-00FF,U+0152-0153,U+2000-206F}
+@font-face{font-family:'Charm';font-weight:700;font-display:swap;src:url(fonts-fm/charm-latin-700-normal.woff2);unicode-range:U+0000-00FF,U+0152-0153,U+2000-206F}
+@font-face{font-family:'Charmonman';font-weight:400;font-display:swap;src:url(fonts-fm/charmonman-latin-400-normal.woff2);unicode-range:U+0000-00FF,U+0152-0153,U+2000-206F}
+@font-face{font-family:'Charmonman';font-weight:700;font-display:swap;src:url(fonts-fm/charmonman-latin-700-normal.woff2);unicode-range:U+0000-00FF,U+0152-0153,U+2000-206F}
+@font-face{font-family:'Cinzel Decorative';font-weight:400;font-display:swap;src:url(fonts-fm/cinzel-decorative-latin-400-normal.woff2);unicode-range:U+0000-00FF,U+0152-0153,U+2000-206F}
+@font-face{font-family:'Cinzel Decorative';font-weight:700;font-display:swap;src:url(fonts-fm/cinzel-decorative-latin-700-normal.woff2);unicode-range:U+0000-00FF,U+0152-0153,U+2000-206F}
+@font-face{font-family:'Cinzel';font-weight:400;font-display:swap;src:url(fonts-fm/cinzel-latin-400-normal.woff2);unicode-range:U+0000-00FF,U+0152-0153,U+2000-206F}
+@font-face{font-family:'Cinzel';font-weight:500;font-display:swap;src:url(fonts-fm/cinzel-latin-500-normal.woff2);unicode-range:U+0000-00FF,U+0152-0153,U+2000-206F}
+@font-face{font-family:'Cinzel';font-weight:600;font-display:swap;src:url(fonts-fm/cinzel-latin-600-normal.woff2);unicode-range:U+0000-00FF,U+0152-0153,U+2000-206F}
+@font-face{font-family:'Cinzel';font-weight:700;font-display:swap;src:url(fonts-fm/cinzel-latin-700-normal.woff2);unicode-range:U+0000-00FF,U+0152-0153,U+2000-206F}
+@font-face{font-family:'Clicker Script';font-weight:400;font-display:swap;src:url(fonts-fm/clicker-script-latin-400-normal.woff2);unicode-range:U+0000-00FF,U+0152-0153,U+2000-206F}
+@font-face{font-family:'Comfortaa';font-weight:400;font-display:swap;src:url(fonts-fm/comfortaa-latin-400-normal.woff2);unicode-range:U+0000-00FF,U+0152-0153,U+2000-206F}
+@font-face{font-family:'Comfortaa';font-weight:500;font-display:swap;src:url(fonts-fm/comfortaa-latin-500-normal.woff2);unicode-range:U+0000-00FF,U+0152-0153,U+2000-206F}
+@font-face{font-family:'Comfortaa';font-weight:600;font-display:swap;src:url(fonts-fm/comfortaa-latin-600-normal.woff2);unicode-range:U+0000-00FF,U+0152-0153,U+2000-206F}
+@font-face{font-family:'Comfortaa';font-weight:700;font-display:swap;src:url(fonts-fm/comfortaa-latin-700-normal.woff2);unicode-range:U+0000-00FF,U+0152-0153,U+2000-206F}
+@font-face{font-family:'Comforter Brush';font-weight:400;font-display:swap;src:url(fonts-fm/comforter-brush-latin-400-normal.woff2);unicode-range:U+0000-00FF,U+0152-0153,U+2000-206F}
+@font-face{font-family:'Comforter';font-weight:400;font-display:swap;src:url(fonts-fm/comforter-latin-400-normal.woff2);unicode-range:U+0000-00FF,U+0152-0153,U+2000-206F}
+@font-face{font-family:'Condiment';font-weight:400;font-display:swap;src:url(fonts-fm/condiment-latin-400-normal.woff2);unicode-range:U+0000-00FF,U+0152-0153,U+2000-206F}
+@font-face{font-family:'Cookie';font-weight:400;font-display:swap;src:url(fonts-fm/cookie-latin-400-normal.woff2);unicode-range:U+0000-00FF,U+0152-0153,U+2000-206F}
+@font-face{font-family:'Corinthia';font-weight:400;font-display:swap;src:url(fonts-fm/corinthia-latin-400-normal.woff2);unicode-range:U+0000-00FF,U+0152-0153,U+2000-206F}
+@font-face{font-family:'Corinthia';font-weight:700;font-display:swap;src:url(fonts-fm/corinthia-latin-700-normal.woff2);unicode-range:U+0000-00FF,U+0152-0153,U+2000-206F}
+@font-face{font-family:'Cormorant Garamond';font-weight:400;font-display:swap;src:url(fonts-fm/cormorant-garamond-latin-400-normal.woff2);unicode-range:U+0000-00FF,U+0152-0153,U+2000-206F}
+@font-face{font-family:'Cormorant Garamond';font-weight:500;font-display:swap;src:url(fonts-fm/cormorant-garamond-latin-500-normal.woff2);unicode-range:U+0000-00FF,U+0152-0153,U+2000-206F}
+@font-face{font-family:'Cormorant Garamond';font-weight:600;font-display:swap;src:url(fonts-fm/cormorant-garamond-latin-600-normal.woff2);unicode-range:U+0000-00FF,U+0152-0153,U+2000-206F}
+@font-face{font-family:'Cormorant Garamond';font-weight:700;font-display:swap;src:url(fonts-fm/cormorant-garamond-latin-700-normal.woff2);unicode-range:U+0000-00FF,U+0152-0153,U+2000-206F}
+@font-face{font-family:'Cormorant Infant';font-weight:400;font-display:swap;src:url(fonts-fm/cormorant-infant-latin-400-normal.woff2);unicode-range:U+0000-00FF,U+0152-0153,U+2000-206F}
+@font-face{font-family:'Cormorant Infant';font-weight:500;font-display:swap;src:url(fonts-fm/cormorant-infant-latin-500-normal.woff2);unicode-range:U+0000-00FF,U+0152-0153,U+2000-206F}
+@font-face{font-family:'Cormorant Infant';font-weight:600;font-display:swap;src:url(fonts-fm/cormorant-infant-latin-600-normal.woff2);unicode-range:U+0000-00FF,U+0152-0153,U+2000-206F}
+@font-face{font-family:'Cormorant Infant';font-weight:700;font-display:swap;src:url(fonts-fm/cormorant-infant-latin-700-normal.woff2);unicode-range:U+0000-00FF,U+0152-0153,U+2000-206F}
+@font-face{font-family:'Cormorant';font-weight:400;font-display:swap;src:url(fonts-fm/cormorant-latin-400-normal.woff2);unicode-range:U+0000-00FF,U+0152-0153,U+2000-206F}
+@font-face{font-family:'Cormorant';font-weight:500;font-display:swap;src:url(fonts-fm/cormorant-latin-500-normal.woff2);unicode-range:U+0000-00FF,U+0152-0153,U+2000-206F}
+@font-face{font-family:'Cormorant';font-weight:600;font-display:swap;src:url(fonts-fm/cormorant-latin-600-normal.woff2);unicode-range:U+0000-00FF,U+0152-0153,U+2000-206F}
+@font-face{font-family:'Cormorant';font-weight:700;font-display:swap;src:url(fonts-fm/cormorant-latin-700-normal.woff2);unicode-range:U+0000-00FF,U+0152-0153,U+2000-206F}
+@font-face{font-family:'Courgette';font-weight:400;font-display:swap;src:url(fonts-fm/courgette-latin-400-normal.woff2);unicode-range:U+0000-00FF,U+0152-0153,U+2000-206F}
+@font-face{font-family:'Dancing Script';font-weight:400;font-display:swap;src:url(fonts-fm/dancing-script-latin-400-normal.woff2);unicode-range:U+0000-00FF,U+0152-0153,U+2000-206F}
+@font-face{font-family:'Dancing Script';font-weight:500;font-display:swap;src:url(fonts-fm/dancing-script-latin-500-normal.woff2);unicode-range:U+0000-00FF,U+0152-0153,U+2000-206F}
+@font-face{font-family:'Dancing Script';font-weight:600;font-display:swap;src:url(fonts-fm/dancing-script-latin-600-normal.woff2);unicode-range:U+0000-00FF,U+0152-0153,U+2000-206F}
+@font-face{font-family:'Dancing Script';font-weight:700;font-display:swap;src:url(fonts-fm/dancing-script-latin-700-normal.woff2);unicode-range:U+0000-00FF,U+0152-0153,U+2000-206F}
+@font-face{font-family:'Delius Swash Caps';font-weight:400;font-display:swap;src:url(fonts-fm/delius-swash-caps-latin-400-normal.woff2);unicode-range:U+0000-00FF,U+0152-0153,U+2000-206F}
+@font-face{font-family:'Dm Serif Display';font-weight:400;font-display:swap;src:url(fonts-fm/dm-serif-display-latin-400-normal.woff2);unicode-range:U+0000-00FF,U+0152-0153,U+2000-206F}
+@font-face{font-family:'Dr Sugiyama';font-weight:400;font-display:swap;src:url(fonts-fm/dr-sugiyama-latin-400-normal.woff2);unicode-range:U+0000-00FF,U+0152-0153,U+2000-206F}
+@font-face{font-family:'Eb Garamond';font-weight:400;font-display:swap;src:url(fonts-fm/eb-garamond-latin-400-normal.woff2);unicode-range:U+0000-00FF,U+0152-0153,U+2000-206F}
+@font-face{font-family:'Eb Garamond';font-weight:500;font-display:swap;src:url(fonts-fm/eb-garamond-latin-500-normal.woff2);unicode-range:U+0000-00FF,U+0152-0153,U+2000-206F}
+@font-face{font-family:'Eb Garamond';font-weight:600;font-display:swap;src:url(fonts-fm/eb-garamond-latin-600-normal.woff2);unicode-range:U+0000-00FF,U+0152-0153,U+2000-206F}
+@font-face{font-family:'Eb Garamond';font-weight:700;font-display:swap;src:url(fonts-fm/eb-garamond-latin-700-normal.woff2);unicode-range:U+0000-00FF,U+0152-0153,U+2000-206F}
+@font-face{font-family:'El Messiri';font-weight:400;font-display:swap;src:url(fonts-fm/el-messiri-arabic-400-normal.woff2);unicode-range:U+0600-06FF,U+0750-077F,U+08A0-08FF,U+FB50-FDFF,U+FE70-FEFF}
+@font-face{font-family:'El Messiri';font-weight:500;font-display:swap;src:url(fonts-fm/el-messiri-arabic-500-normal.woff2);unicode-range:U+0600-06FF,U+0750-077F,U+08A0-08FF,U+FB50-FDFF,U+FE70-FEFF}
+@font-face{font-family:'El Messiri';font-weight:600;font-display:swap;src:url(fonts-fm/el-messiri-arabic-600-normal.woff2);unicode-range:U+0600-06FF,U+0750-077F,U+08A0-08FF,U+FB50-FDFF,U+FE70-FEFF}
+@font-face{font-family:'El Messiri';font-weight:700;font-display:swap;src:url(fonts-fm/el-messiri-arabic-700-normal.woff2);unicode-range:U+0600-06FF,U+0750-077F,U+08A0-08FF,U+FB50-FDFF,U+FE70-FEFF}
+@font-face{font-family:'El Messiri';font-weight:400;font-display:swap;src:url(fonts-fm/el-messiri-latin-400-normal.woff2);unicode-range:U+0000-00FF,U+0152-0153,U+2000-206F}
+@font-face{font-family:'El Messiri';font-weight:500;font-display:swap;src:url(fonts-fm/el-messiri-latin-500-normal.woff2);unicode-range:U+0000-00FF,U+0152-0153,U+2000-206F}
+@font-face{font-family:'El Messiri';font-weight:600;font-display:swap;src:url(fonts-fm/el-messiri-latin-600-normal.woff2);unicode-range:U+0000-00FF,U+0152-0153,U+2000-206F}
+@font-face{font-family:'El Messiri';font-weight:700;font-display:swap;src:url(fonts-fm/el-messiri-latin-700-normal.woff2);unicode-range:U+0000-00FF,U+0152-0153,U+2000-206F}
+@font-face{font-family:'Engagement';font-weight:400;font-display:swap;src:url(fonts-fm/engagement-latin-400-normal.woff2);unicode-range:U+0000-00FF,U+0152-0153,U+2000-206F}
+@font-face{font-family:'Ephesis';font-weight:400;font-display:swap;src:url(fonts-fm/ephesis-latin-400-normal.woff2);unicode-range:U+0000-00FF,U+0152-0153,U+2000-206F}
+@font-face{font-family:'Estonia';font-weight:400;font-display:swap;src:url(fonts-fm/estonia-latin-400-normal.woff2);unicode-range:U+0000-00FF,U+0152-0153,U+2000-206F}
+@font-face{font-family:'Euphoria Script';font-weight:400;font-display:swap;src:url(fonts-fm/euphoria-script-latin-400-normal.woff2);unicode-range:U+0000-00FF,U+0152-0153,U+2000-206F}
+@font-face{font-family:'Explora';font-weight:400;font-display:swap;src:url(fonts-fm/explora-latin-400-normal.woff2);unicode-range:U+0000-00FF,U+0152-0153,U+2000-206F}
+@font-face{font-family:'Federo';font-weight:400;font-display:swap;src:url(fonts-fm/federo-latin-400-normal.woff2);unicode-range:U+0000-00FF,U+0152-0153,U+2000-206F}
+@font-face{font-family:'Felipa';font-weight:400;font-display:swap;src:url(fonts-fm/felipa-latin-400-normal.woff2);unicode-range:U+0000-00FF,U+0152-0153,U+2000-206F}
+@font-face{font-family:'Fleur De Leah';font-weight:400;font-display:swap;src:url(fonts-fm/fleur-de-leah-latin-400-normal.woff2);unicode-range:U+0000-00FF,U+0152-0153,U+2000-206F}
+@font-face{font-family:'Fondamento';font-weight:400;font-display:swap;src:url(fonts-fm/fondamento-latin-400-normal.woff2);unicode-range:U+0000-00FF,U+0152-0153,U+2000-206F}
+@font-face{font-family:'Forum';font-weight:400;font-display:swap;src:url(fonts-fm/forum-latin-400-normal.woff2);unicode-range:U+0000-00FF,U+0152-0153,U+2000-206F}
+@font-face{font-family:'Fuggles';font-weight:400;font-display:swap;src:url(fonts-fm/fuggles-latin-400-normal.woff2);unicode-range:U+0000-00FF,U+0152-0153,U+2000-206F}
+@font-face{font-family:'Fustat';font-weight:400;font-display:swap;src:url(fonts-fm/fustat-arabic-400-normal.woff2);unicode-range:U+0600-06FF,U+0750-077F,U+08A0-08FF,U+FB50-FDFF,U+FE70-FEFF}
+@font-face{font-family:'Fustat';font-weight:500;font-display:swap;src:url(fonts-fm/fustat-arabic-500-normal.woff2);unicode-range:U+0600-06FF,U+0750-077F,U+08A0-08FF,U+FB50-FDFF,U+FE70-FEFF}
+@font-face{font-family:'Fustat';font-weight:600;font-display:swap;src:url(fonts-fm/fustat-arabic-600-normal.woff2);unicode-range:U+0600-06FF,U+0750-077F,U+08A0-08FF,U+FB50-FDFF,U+FE70-FEFF}
+@font-face{font-family:'Fustat';font-weight:700;font-display:swap;src:url(fonts-fm/fustat-arabic-700-normal.woff2);unicode-range:U+0600-06FF,U+0750-077F,U+08A0-08FF,U+FB50-FDFF,U+FE70-FEFF}
+@font-face{font-family:'Fustat';font-weight:400;font-display:swap;src:url(fonts-fm/fustat-latin-400-normal.woff2);unicode-range:U+0000-00FF,U+0152-0153,U+2000-206F}
+@font-face{font-family:'Fustat';font-weight:500;font-display:swap;src:url(fonts-fm/fustat-latin-500-normal.woff2);unicode-range:U+0000-00FF,U+0152-0153,U+2000-206F}
+@font-face{font-family:'Fustat';font-weight:600;font-display:swap;src:url(fonts-fm/fustat-latin-600-normal.woff2);unicode-range:U+0000-00FF,U+0152-0153,U+2000-206F}
+@font-face{font-family:'Fustat';font-weight:700;font-display:swap;src:url(fonts-fm/fustat-latin-700-normal.woff2);unicode-range:U+0000-00FF,U+0152-0153,U+2000-206F}
+@font-face{font-family:'Gilda Display';font-weight:400;font-display:swap;src:url(fonts-fm/gilda-display-latin-400-normal.woff2);unicode-range:U+0000-00FF,U+0152-0153,U+2000-206F}
+@font-face{font-family:'Gloria Hallelujah';font-weight:400;font-display:swap;src:url(fonts-fm/gloria-hallelujah-latin-400-normal.woff2);unicode-range:U+0000-00FF,U+0152-0153,U+2000-206F}
+@font-face{font-family:'Great Vibes';font-weight:400;font-display:swap;src:url(fonts-fm/great-vibes-latin-400-normal.woff2);unicode-range:U+0000-00FF,U+0152-0153,U+2000-206F}
+@font-face{font-family:'Grey Qo';font-weight:400;font-display:swap;src:url(fonts-fm/grey-qo-latin-400-normal.woff2);unicode-range:U+0000-00FF,U+0152-0153,U+2000-206F}
+@font-face{font-family:'Gulzar';font-weight:400;font-display:swap;src:url(fonts-fm/gulzar-arabic-400-normal.woff2);unicode-range:U+0600-06FF,U+0750-077F,U+08A0-08FF,U+FB50-FDFF,U+FE70-FEFF}
+@font-face{font-family:'Gulzar';font-weight:400;font-display:swap;src:url(fonts-fm/gulzar-latin-400-normal.woff2);unicode-range:U+0000-00FF,U+0152-0153,U+2000-206F}
+@font-face{font-family:'Gwendolyn';font-weight:400;font-display:swap;src:url(fonts-fm/gwendolyn-latin-400-normal.woff2);unicode-range:U+0000-00FF,U+0152-0153,U+2000-206F}
+@font-face{font-family:'Gwendolyn';font-weight:700;font-display:swap;src:url(fonts-fm/gwendolyn-latin-700-normal.woff2);unicode-range:U+0000-00FF,U+0152-0153,U+2000-206F}
+@font-face{font-family:'Habibi';font-weight:400;font-display:swap;src:url(fonts-fm/habibi-latin-400-normal.woff2);unicode-range:U+0000-00FF,U+0152-0153,U+2000-206F}
+@font-face{font-family:'Handjet';font-weight:400;font-display:swap;src:url(fonts-fm/handjet-arabic-400-normal.woff2);unicode-range:U+0600-06FF,U+0750-077F,U+08A0-08FF,U+FB50-FDFF,U+FE70-FEFF}
+@font-face{font-family:'Handjet';font-weight:500;font-display:swap;src:url(fonts-fm/handjet-arabic-500-normal.woff2);unicode-range:U+0600-06FF,U+0750-077F,U+08A0-08FF,U+FB50-FDFF,U+FE70-FEFF}
+@font-face{font-family:'Handjet';font-weight:600;font-display:swap;src:url(fonts-fm/handjet-arabic-600-normal.woff2);unicode-range:U+0600-06FF,U+0750-077F,U+08A0-08FF,U+FB50-FDFF,U+FE70-FEFF}
+@font-face{font-family:'Handjet';font-weight:700;font-display:swap;src:url(fonts-fm/handjet-arabic-700-normal.woff2);unicode-range:U+0600-06FF,U+0750-077F,U+08A0-08FF,U+FB50-FDFF,U+FE70-FEFF}
+@font-face{font-family:'Handjet';font-weight:400;font-display:swap;src:url(fonts-fm/handjet-latin-400-normal.woff2);unicode-range:U+0000-00FF,U+0152-0153,U+2000-206F}
+@font-face{font-family:'Handjet';font-weight:500;font-display:swap;src:url(fonts-fm/handjet-latin-500-normal.woff2);unicode-range:U+0000-00FF,U+0152-0153,U+2000-206F}
+@font-face{font-family:'Handjet';font-weight:600;font-display:swap;src:url(fonts-fm/handjet-latin-600-normal.woff2);unicode-range:U+0000-00FF,U+0152-0153,U+2000-206F}
+@font-face{font-family:'Handjet';font-weight:700;font-display:swap;src:url(fonts-fm/handjet-latin-700-normal.woff2);unicode-range:U+0000-00FF,U+0152-0153,U+2000-206F}
+@font-face{font-family:'Harmattan';font-weight:400;font-display:swap;src:url(fonts-fm/harmattan-arabic-400-normal.woff2);unicode-range:U+0600-06FF,U+0750-077F,U+08A0-08FF,U+FB50-FDFF,U+FE70-FEFF}
+@font-face{font-family:'Harmattan';font-weight:500;font-display:swap;src:url(fonts-fm/harmattan-arabic-500-normal.woff2);unicode-range:U+0600-06FF,U+0750-077F,U+08A0-08FF,U+FB50-FDFF,U+FE70-FEFF}
+@font-face{font-family:'Harmattan';font-weight:600;font-display:swap;src:url(fonts-fm/harmattan-arabic-600-normal.woff2);unicode-range:U+0600-06FF,U+0750-077F,U+08A0-08FF,U+FB50-FDFF,U+FE70-FEFF}
+@font-face{font-family:'Harmattan';font-weight:700;font-display:swap;src:url(fonts-fm/harmattan-arabic-700-normal.woff2);unicode-range:U+0600-06FF,U+0750-077F,U+08A0-08FF,U+FB50-FDFF,U+FE70-FEFF}
+@font-face{font-family:'Harmattan';font-weight:400;font-display:swap;src:url(fonts-fm/harmattan-latin-400-normal.woff2);unicode-range:U+0000-00FF,U+0152-0153,U+2000-206F}
+@font-face{font-family:'Harmattan';font-weight:500;font-display:swap;src:url(fonts-fm/harmattan-latin-500-normal.woff2);unicode-range:U+0000-00FF,U+0152-0153,U+2000-206F}
+@font-face{font-family:'Harmattan';font-weight:600;font-display:swap;src:url(fonts-fm/harmattan-latin-600-normal.woff2);unicode-range:U+0000-00FF,U+0152-0153,U+2000-206F}
+@font-face{font-family:'Harmattan';font-weight:700;font-display:swap;src:url(fonts-fm/harmattan-latin-700-normal.woff2);unicode-range:U+0000-00FF,U+0152-0153,U+2000-206F}
+@font-face{font-family:'Herr Von Muellerhoff';font-weight:400;font-display:swap;src:url(fonts-fm/herr-von-muellerhoff-latin-400-normal.woff2);unicode-range:U+0000-00FF,U+0152-0153,U+2000-206F}
+@font-face{font-family:'Ibm Plex Sans Arabic';font-weight:400;font-display:swap;src:url(fonts-fm/ibm-plex-sans-arabic-arabic-400-normal.woff2);unicode-range:U+0600-06FF,U+0750-077F,U+08A0-08FF,U+FB50-FDFF,U+FE70-FEFF}
+@font-face{font-family:'Ibm Plex Sans Arabic';font-weight:500;font-display:swap;src:url(fonts-fm/ibm-plex-sans-arabic-arabic-500-normal.woff2);unicode-range:U+0600-06FF,U+0750-077F,U+08A0-08FF,U+FB50-FDFF,U+FE70-FEFF}
+@font-face{font-family:'Ibm Plex Sans Arabic';font-weight:600;font-display:swap;src:url(fonts-fm/ibm-plex-sans-arabic-arabic-600-normal.woff2);unicode-range:U+0600-06FF,U+0750-077F,U+08A0-08FF,U+FB50-FDFF,U+FE70-FEFF}
+@font-face{font-family:'Ibm Plex Sans Arabic';font-weight:700;font-display:swap;src:url(fonts-fm/ibm-plex-sans-arabic-arabic-700-normal.woff2);unicode-range:U+0600-06FF,U+0750-077F,U+08A0-08FF,U+FB50-FDFF,U+FE70-FEFF}
+@font-face{font-family:'Ibm Plex Sans Arabic';font-weight:400;font-display:swap;src:url(fonts-fm/ibm-plex-sans-arabic-latin-400-normal.woff2);unicode-range:U+0000-00FF,U+0152-0153,U+2000-206F}
+@font-face{font-family:'Ibm Plex Sans Arabic';font-weight:500;font-display:swap;src:url(fonts-fm/ibm-plex-sans-arabic-latin-500-normal.woff2);unicode-range:U+0000-00FF,U+0152-0153,U+2000-206F}
+@font-face{font-family:'Ibm Plex Sans Arabic';font-weight:600;font-display:swap;src:url(fonts-fm/ibm-plex-sans-arabic-latin-600-normal.woff2);unicode-range:U+0000-00FF,U+0152-0153,U+2000-206F}
+@font-face{font-family:'Ibm Plex Sans Arabic';font-weight:700;font-display:swap;src:url(fonts-fm/ibm-plex-sans-arabic-latin-700-normal.woff2);unicode-range:U+0000-00FF,U+0152-0153,U+2000-206F}
+@font-face{font-family:'Imperial Script';font-weight:400;font-display:swap;src:url(fonts-fm/imperial-script-latin-400-normal.woff2);unicode-range:U+0000-00FF,U+0152-0153,U+2000-206F}
+@font-face{font-family:'Ingrid Darling';font-weight:400;font-display:swap;src:url(fonts-fm/ingrid-darling-latin-400-normal.woff2);unicode-range:U+0000-00FF,U+0152-0153,U+2000-206F}
+@font-face{font-family:'Inspiration';font-weight:400;font-display:swap;src:url(fonts-fm/inspiration-latin-400-normal.woff2);unicode-range:U+0000-00FF,U+0152-0153,U+2000-206F}
+@font-face{font-family:'Island Moments';font-weight:400;font-display:swap;src:url(fonts-fm/island-moments-latin-400-normal.woff2);unicode-range:U+0000-00FF,U+0152-0153,U+2000-206F}
+@font-face{font-family:'Italiana';font-weight:400;font-display:swap;src:url(fonts-fm/italiana-latin-400-normal.woff2);unicode-range:U+0000-00FF,U+0152-0153,U+2000-206F}
+@font-face{font-family:'Italianno';font-weight:400;font-display:swap;src:url(fonts-fm/italianno-latin-400-normal.woff2);unicode-range:U+0000-00FF,U+0152-0153,U+2000-206F}
+@font-face{font-family:'Jomhuria';font-weight:400;font-display:swap;src:url(fonts-fm/jomhuria-arabic-400-normal.woff2);unicode-range:U+0600-06FF,U+0750-077F,U+08A0-08FF,U+FB50-FDFF,U+FE70-FEFF}
+@font-face{font-family:'Jomhuria';font-weight:400;font-display:swap;src:url(fonts-fm/jomhuria-latin-400-normal.woff2);unicode-range:U+0000-00FF,U+0152-0153,U+2000-206F}
+@font-face{font-family:'Josefin Sans';font-weight:400;font-display:swap;src:url(fonts-fm/josefin-sans-latin-400-normal.woff2);unicode-range:U+0000-00FF,U+0152-0153,U+2000-206F}
+@font-face{font-family:'Josefin Sans';font-weight:500;font-display:swap;src:url(fonts-fm/josefin-sans-latin-500-normal.woff2);unicode-range:U+0000-00FF,U+0152-0153,U+2000-206F}
+@font-face{font-family:'Josefin Sans';font-weight:600;font-display:swap;src:url(fonts-fm/josefin-sans-latin-600-normal.woff2);unicode-range:U+0000-00FF,U+0152-0153,U+2000-206F}
+@font-face{font-family:'Josefin Sans';font-weight:700;font-display:swap;src:url(fonts-fm/josefin-sans-latin-700-normal.woff2);unicode-range:U+0000-00FF,U+0152-0153,U+2000-206F}
+@font-face{font-family:'Julee';font-weight:400;font-display:swap;src:url(fonts-fm/julee-latin-400-normal.woff2);unicode-range:U+0000-00FF,U+0152-0153,U+2000-206F}
+@font-face{font-family:'Katibeh';font-weight:400;font-display:swap;src:url(fonts-fm/katibeh-arabic-400-normal.woff2);unicode-range:U+0600-06FF,U+0750-077F,U+08A0-08FF,U+FB50-FDFF,U+FE70-FEFF}
+@font-face{font-family:'Katibeh';font-weight:400;font-display:swap;src:url(fonts-fm/katibeh-latin-400-normal.woff2);unicode-range:U+0000-00FF,U+0152-0153,U+2000-206F}
+@font-face{font-family:'Kaushan Script';font-weight:400;font-display:swap;src:url(fonts-fm/kaushan-script-latin-400-normal.woff2);unicode-range:U+0000-00FF,U+0152-0153,U+2000-206F}
+@font-face{font-family:'Kings';font-weight:400;font-display:swap;src:url(fonts-fm/kings-latin-400-normal.woff2);unicode-range:U+0000-00FF,U+0152-0153,U+2000-206F}
+@font-face{font-family:'Kolker Brush';font-weight:400;font-display:swap;src:url(fonts-fm/kolker-brush-latin-400-normal.woff2);unicode-range:U+0000-00FF,U+0152-0153,U+2000-206F}
+@font-face{font-family:'Kristi';font-weight:400;font-display:swap;src:url(fonts-fm/kristi-latin-400-normal.woff2);unicode-range:U+0000-00FF,U+0152-0153,U+2000-206F}
+@font-face{font-family:'Kufam';font-weight:400;font-display:swap;src:url(fonts-fm/kufam-arabic-400-normal.woff2);unicode-range:U+0600-06FF,U+0750-077F,U+08A0-08FF,U+FB50-FDFF,U+FE70-FEFF}
+@font-face{font-family:'Kufam';font-weight:500;font-display:swap;src:url(fonts-fm/kufam-arabic-500-normal.woff2);unicode-range:U+0600-06FF,U+0750-077F,U+08A0-08FF,U+FB50-FDFF,U+FE70-FEFF}
+@font-face{font-family:'Kufam';font-weight:600;font-display:swap;src:url(fonts-fm/kufam-arabic-600-normal.woff2);unicode-range:U+0600-06FF,U+0750-077F,U+08A0-08FF,U+FB50-FDFF,U+FE70-FEFF}
+@font-face{font-family:'Kufam';font-weight:700;font-display:swap;src:url(fonts-fm/kufam-arabic-700-normal.woff2);unicode-range:U+0600-06FF,U+0750-077F,U+08A0-08FF,U+FB50-FDFF,U+FE70-FEFF}
+@font-face{font-family:'Kufam';font-weight:400;font-display:swap;src:url(fonts-fm/kufam-latin-400-normal.woff2);unicode-range:U+0000-00FF,U+0152-0153,U+2000-206F}
+@font-face{font-family:'Kufam';font-weight:500;font-display:swap;src:url(fonts-fm/kufam-latin-500-normal.woff2);unicode-range:U+0000-00FF,U+0152-0153,U+2000-206F}
+@font-face{font-family:'Kufam';font-weight:600;font-display:swap;src:url(fonts-fm/kufam-latin-600-normal.woff2);unicode-range:U+0000-00FF,U+0152-0153,U+2000-206F}
+@font-face{font-family:'Kufam';font-weight:700;font-display:swap;src:url(fonts-fm/kufam-latin-700-normal.woff2);unicode-range:U+0000-00FF,U+0152-0153,U+2000-206F}
+@font-face{font-family:'Lalezar';font-weight:400;font-display:swap;src:url(fonts-fm/lalezar-arabic-400-normal.woff2);unicode-range:U+0600-06FF,U+0750-077F,U+08A0-08FF,U+FB50-FDFF,U+FE70-FEFF}
+@font-face{font-family:'Lalezar';font-weight:400;font-display:swap;src:url(fonts-fm/lalezar-latin-400-normal.woff2);unicode-range:U+0000-00FF,U+0152-0153,U+2000-206F}
+@font-face{font-family:'Lateef';font-weight:400;font-display:swap;src:url(fonts-fm/lateef-arabic-400-normal.woff2);unicode-range:U+0600-06FF,U+0750-077F,U+08A0-08FF,U+FB50-FDFF,U+FE70-FEFF}
+@font-face{font-family:'Lateef';font-weight:500;font-display:swap;src:url(fonts-fm/lateef-arabic-500-normal.woff2);unicode-range:U+0600-06FF,U+0750-077F,U+08A0-08FF,U+FB50-FDFF,U+FE70-FEFF}
+@font-face{font-family:'Lateef';font-weight:600;font-display:swap;src:url(fonts-fm/lateef-arabic-600-normal.woff2);unicode-range:U+0600-06FF,U+0750-077F,U+08A0-08FF,U+FB50-FDFF,U+FE70-FEFF}
+@font-face{font-family:'Lateef';font-weight:700;font-display:swap;src:url(fonts-fm/lateef-arabic-700-normal.woff2);unicode-range:U+0600-06FF,U+0750-077F,U+08A0-08FF,U+FB50-FDFF,U+FE70-FEFF}
+@font-face{font-family:'Lateef';font-weight:400;font-display:swap;src:url(fonts-fm/lateef-latin-400-normal.woff2);unicode-range:U+0000-00FF,U+0152-0153,U+2000-206F}
+@font-face{font-family:'Lateef';font-weight:500;font-display:swap;src:url(fonts-fm/lateef-latin-500-normal.woff2);unicode-range:U+0000-00FF,U+0152-0153,U+2000-206F}
+@font-face{font-family:'Lateef';font-weight:600;font-display:swap;src:url(fonts-fm/lateef-latin-600-normal.woff2);unicode-range:U+0000-00FF,U+0152-0153,U+2000-206F}
+@font-face{font-family:'Lateef';font-weight:700;font-display:swap;src:url(fonts-fm/lateef-latin-700-normal.woff2);unicode-range:U+0000-00FF,U+0152-0153,U+2000-206F}
+@font-face{font-family:'Lavishly Yours';font-weight:400;font-display:swap;src:url(fonts-fm/lavishly-yours-latin-400-normal.woff2);unicode-range:U+0000-00FF,U+0152-0153,U+2000-206F}
+@font-face{font-family:'League Script';font-weight:400;font-display:swap;src:url(fonts-fm/league-script-latin-400-normal.woff2);unicode-range:U+0000-00FF,U+0152-0153,U+2000-206F}
+@font-face{font-family:'Lemonada';font-weight:400;font-display:swap;src:url(fonts-fm/lemonada-arabic-400-normal.woff2);unicode-range:U+0600-06FF,U+0750-077F,U+08A0-08FF,U+FB50-FDFF,U+FE70-FEFF}
+@font-face{font-family:'Lemonada';font-weight:500;font-display:swap;src:url(fonts-fm/lemonada-arabic-500-normal.woff2);unicode-range:U+0600-06FF,U+0750-077F,U+08A0-08FF,U+FB50-FDFF,U+FE70-FEFF}
+@font-face{font-family:'Lemonada';font-weight:600;font-display:swap;src:url(fonts-fm/lemonada-arabic-600-normal.woff2);unicode-range:U+0600-06FF,U+0750-077F,U+08A0-08FF,U+FB50-FDFF,U+FE70-FEFF}
+@font-face{font-family:'Lemonada';font-weight:700;font-display:swap;src:url(fonts-fm/lemonada-arabic-700-normal.woff2);unicode-range:U+0600-06FF,U+0750-077F,U+08A0-08FF,U+FB50-FDFF,U+FE70-FEFF}
+@font-face{font-family:'Lemonada';font-weight:400;font-display:swap;src:url(fonts-fm/lemonada-latin-400-normal.woff2);unicode-range:U+0000-00FF,U+0152-0153,U+2000-206F}
+@font-face{font-family:'Lemonada';font-weight:500;font-display:swap;src:url(fonts-fm/lemonada-latin-500-normal.woff2);unicode-range:U+0000-00FF,U+0152-0153,U+2000-206F}
+@font-face{font-family:'Lemonada';font-weight:600;font-display:swap;src:url(fonts-fm/lemonada-latin-600-normal.woff2);unicode-range:U+0000-00FF,U+0152-0153,U+2000-206F}
+@font-face{font-family:'Lemonada';font-weight:700;font-display:swap;src:url(fonts-fm/lemonada-latin-700-normal.woff2);unicode-range:U+0000-00FF,U+0152-0153,U+2000-206F}
+@font-face{font-family:'Libre Baskerville';font-weight:400;font-display:swap;src:url(fonts-fm/libre-baskerville-latin-400-normal.woff2);unicode-range:U+0000-00FF,U+0152-0153,U+2000-206F}
+@font-face{font-family:'Libre Baskerville';font-weight:500;font-display:swap;src:url(fonts-fm/libre-baskerville-latin-500-normal.woff2);unicode-range:U+0000-00FF,U+0152-0153,U+2000-206F}
+@font-face{font-family:'Libre Baskerville';font-weight:600;font-display:swap;src:url(fonts-fm/libre-baskerville-latin-600-normal.woff2);unicode-range:U+0000-00FF,U+0152-0153,U+2000-206F}
+@font-face{font-family:'Libre Baskerville';font-weight:700;font-display:swap;src:url(fonts-fm/libre-baskerville-latin-700-normal.woff2);unicode-range:U+0000-00FF,U+0152-0153,U+2000-206F}
+@font-face{font-family:'Licorice';font-weight:400;font-display:swap;src:url(fonts-fm/licorice-latin-400-normal.woff2);unicode-range:U+0000-00FF,U+0152-0153,U+2000-206F}
+@font-face{font-family:'Limelight';font-weight:400;font-display:swap;src:url(fonts-fm/limelight-latin-400-normal.woff2);unicode-range:U+0000-00FF,U+0152-0153,U+2000-206F}
+@font-face{font-family:'Lobster';font-weight:400;font-display:swap;src:url(fonts-fm/lobster-latin-400-normal.woff2);unicode-range:U+0000-00FF,U+0152-0153,U+2000-206F}
+@font-face{font-family:'Lobster Two';font-weight:400;font-display:swap;src:url(fonts-fm/lobster-two-latin-400-normal.woff2);unicode-range:U+0000-00FF,U+0152-0153,U+2000-206F}
+@font-face{font-family:'Lobster Two';font-weight:700;font-display:swap;src:url(fonts-fm/lobster-two-latin-700-normal.woff2);unicode-range:U+0000-00FF,U+0152-0153,U+2000-206F}
+@font-face{font-family:'Lora';font-weight:400;font-display:swap;src:url(fonts-fm/lora-latin-400-normal.woff2);unicode-range:U+0000-00FF,U+0152-0153,U+2000-206F}
+@font-face{font-family:'Lora';font-weight:500;font-display:swap;src:url(fonts-fm/lora-latin-500-normal.woff2);unicode-range:U+0000-00FF,U+0152-0153,U+2000-206F}
+@font-face{font-family:'Lora';font-weight:600;font-display:swap;src:url(fonts-fm/lora-latin-600-normal.woff2);unicode-range:U+0000-00FF,U+0152-0153,U+2000-206F}
+@font-face{font-family:'Lora';font-weight:700;font-display:swap;src:url(fonts-fm/lora-latin-700-normal.woff2);unicode-range:U+0000-00FF,U+0152-0153,U+2000-206F}
+@font-face{font-family:'Love Light';font-weight:400;font-display:swap;src:url(fonts-fm/love-light-latin-400-normal.woff2);unicode-range:U+0000-00FF,U+0152-0153,U+2000-206F}
+@font-face{font-family:'Lovers Quarrel';font-weight:400;font-display:swap;src:url(fonts-fm/lovers-quarrel-latin-400-normal.woff2);unicode-range:U+0000-00FF,U+0152-0153,U+2000-206F}
+@font-face{font-family:'Luxurious Script';font-weight:400;font-display:swap;src:url(fonts-fm/luxurious-script-latin-400-normal.woff2);unicode-range:U+0000-00FF,U+0152-0153,U+2000-206F}
+@font-face{font-family:'Mada';font-weight:400;font-display:swap;src:url(fonts-fm/mada-arabic-400-normal.woff2);unicode-range:U+0600-06FF,U+0750-077F,U+08A0-08FF,U+FB50-FDFF,U+FE70-FEFF}
+@font-face{font-family:'Mada';font-weight:500;font-display:swap;src:url(fonts-fm/mada-arabic-500-normal.woff2);unicode-range:U+0600-06FF,U+0750-077F,U+08A0-08FF,U+FB50-FDFF,U+FE70-FEFF}
+@font-face{font-family:'Mada';font-weight:600;font-display:swap;src:url(fonts-fm/mada-arabic-600-normal.woff2);unicode-range:U+0600-06FF,U+0750-077F,U+08A0-08FF,U+FB50-FDFF,U+FE70-FEFF}
+@font-face{font-family:'Mada';font-weight:700;font-display:swap;src:url(fonts-fm/mada-arabic-700-normal.woff2);unicode-range:U+0600-06FF,U+0750-077F,U+08A0-08FF,U+FB50-FDFF,U+FE70-FEFF}
+@font-face{font-family:'Mada';font-weight:400;font-display:swap;src:url(fonts-fm/mada-latin-400-normal.woff2);unicode-range:U+0000-00FF,U+0152-0153,U+2000-206F}
+@font-face{font-family:'Mada';font-weight:500;font-display:swap;src:url(fonts-fm/mada-latin-500-normal.woff2);unicode-range:U+0000-00FF,U+0152-0153,U+2000-206F}
+@font-face{font-family:'Mada';font-weight:600;font-display:swap;src:url(fonts-fm/mada-latin-600-normal.woff2);unicode-range:U+0000-00FF,U+0152-0153,U+2000-206F}
+@font-face{font-family:'Mada';font-weight:700;font-display:swap;src:url(fonts-fm/mada-latin-700-normal.woff2);unicode-range:U+0000-00FF,U+0152-0153,U+2000-206F}
+@font-face{font-family:'Mansalva';font-weight:400;font-display:swap;src:url(fonts-fm/mansalva-latin-400-normal.woff2);unicode-range:U+0000-00FF,U+0152-0153,U+2000-206F}
+@font-face{font-family:'Marcellus';font-weight:400;font-display:swap;src:url(fonts-fm/marcellus-latin-400-normal.woff2);unicode-range:U+0000-00FF,U+0152-0153,U+2000-206F}
+@font-face{font-family:'Marck Script';font-weight:400;font-display:swap;src:url(fonts-fm/marck-script-latin-400-normal.woff2);unicode-range:U+0000-00FF,U+0152-0153,U+2000-206F}
+@font-face{font-family:'Marhey';font-weight:400;font-display:swap;src:url(fonts-fm/marhey-arabic-400-normal.woff2);unicode-range:U+0600-06FF,U+0750-077F,U+08A0-08FF,U+FB50-FDFF,U+FE70-FEFF}
+@font-face{font-family:'Marhey';font-weight:500;font-display:swap;src:url(fonts-fm/marhey-arabic-500-normal.woff2);unicode-range:U+0600-06FF,U+0750-077F,U+08A0-08FF,U+FB50-FDFF,U+FE70-FEFF}
+@font-face{font-family:'Marhey';font-weight:600;font-display:swap;src:url(fonts-fm/marhey-arabic-600-normal.woff2);unicode-range:U+0600-06FF,U+0750-077F,U+08A0-08FF,U+FB50-FDFF,U+FE70-FEFF}
+@font-face{font-family:'Marhey';font-weight:700;font-display:swap;src:url(fonts-fm/marhey-arabic-700-normal.woff2);unicode-range:U+0600-06FF,U+0750-077F,U+08A0-08FF,U+FB50-FDFF,U+FE70-FEFF}
+@font-face{font-family:'Marhey';font-weight:400;font-display:swap;src:url(fonts-fm/marhey-latin-400-normal.woff2);unicode-range:U+0000-00FF,U+0152-0153,U+2000-206F}
+@font-face{font-family:'Marhey';font-weight:500;font-display:swap;src:url(fonts-fm/marhey-latin-500-normal.woff2);unicode-range:U+0000-00FF,U+0152-0153,U+2000-206F}
+@font-face{font-family:'Marhey';font-weight:600;font-display:swap;src:url(fonts-fm/marhey-latin-600-normal.woff2);unicode-range:U+0000-00FF,U+0152-0153,U+2000-206F}
+@font-face{font-family:'Marhey';font-weight:700;font-display:swap;src:url(fonts-fm/marhey-latin-700-normal.woff2);unicode-range:U+0000-00FF,U+0152-0153,U+2000-206F}
+@font-face{font-family:'Markazi Text';font-weight:400;font-display:swap;src:url(fonts-fm/markazi-text-arabic-400-normal.woff2);unicode-range:U+0600-06FF,U+0750-077F,U+08A0-08FF,U+FB50-FDFF,U+FE70-FEFF}
+@font-face{font-family:'Markazi Text';font-weight:500;font-display:swap;src:url(fonts-fm/markazi-text-arabic-500-normal.woff2);unicode-range:U+0600-06FF,U+0750-077F,U+08A0-08FF,U+FB50-FDFF,U+FE70-FEFF}
+@font-face{font-family:'Markazi Text';font-weight:600;font-display:swap;src:url(fonts-fm/markazi-text-arabic-600-normal.woff2);unicode-range:U+0600-06FF,U+0750-077F,U+08A0-08FF,U+FB50-FDFF,U+FE70-FEFF}
+@font-face{font-family:'Markazi Text';font-weight:700;font-display:swap;src:url(fonts-fm/markazi-text-arabic-700-normal.woff2);unicode-range:U+0600-06FF,U+0750-077F,U+08A0-08FF,U+FB50-FDFF,U+FE70-FEFF}
+@font-face{font-family:'Markazi Text';font-weight:400;font-display:swap;src:url(fonts-fm/markazi-text-latin-400-normal.woff2);unicode-range:U+0000-00FF,U+0152-0153,U+2000-206F}
+@font-face{font-family:'Markazi Text';font-weight:500;font-display:swap;src:url(fonts-fm/markazi-text-latin-500-normal.woff2);unicode-range:U+0000-00FF,U+0152-0153,U+2000-206F}
+@font-face{font-family:'Markazi Text';font-weight:600;font-display:swap;src:url(fonts-fm/markazi-text-latin-600-normal.woff2);unicode-range:U+0000-00FF,U+0152-0153,U+2000-206F}
+@font-face{font-family:'Markazi Text';font-weight:700;font-display:swap;src:url(fonts-fm/markazi-text-latin-700-normal.woff2);unicode-range:U+0000-00FF,U+0152-0153,U+2000-206F}
+@font-face{font-family:'Mea Culpa';font-weight:400;font-display:swap;src:url(fonts-fm/mea-culpa-latin-400-normal.woff2);unicode-range:U+0000-00FF,U+0152-0153,U+2000-206F}
+@font-face{font-family:'Meow Script';font-weight:400;font-display:swap;src:url(fonts-fm/meow-script-latin-400-normal.woff2);unicode-range:U+0000-00FF,U+0152-0153,U+2000-206F}
+@font-face{font-family:'Merienda';font-weight:400;font-display:swap;src:url(fonts-fm/merienda-latin-400-normal.woff2);unicode-range:U+0000-00FF,U+0152-0153,U+2000-206F}
+@font-face{font-family:'Merienda';font-weight:500;font-display:swap;src:url(fonts-fm/merienda-latin-500-normal.woff2);unicode-range:U+0000-00FF,U+0152-0153,U+2000-206F}
+@font-face{font-family:'Merienda';font-weight:600;font-display:swap;src:url(fonts-fm/merienda-latin-600-normal.woff2);unicode-range:U+0000-00FF,U+0152-0153,U+2000-206F}
+@font-face{font-family:'Merienda';font-weight:700;font-display:swap;src:url(fonts-fm/merienda-latin-700-normal.woff2);unicode-range:U+0000-00FF,U+0152-0153,U+2000-206F}
+@font-face{font-family:'Merriweather';font-weight:400;font-display:swap;src:url(fonts-fm/merriweather-latin-400-normal.woff2);unicode-range:U+0000-00FF,U+0152-0153,U+2000-206F}
+@font-face{font-family:'Merriweather';font-weight:500;font-display:swap;src:url(fonts-fm/merriweather-latin-500-normal.woff2);unicode-range:U+0000-00FF,U+0152-0153,U+2000-206F}
+@font-face{font-family:'Merriweather';font-weight:600;font-display:swap;src:url(fonts-fm/merriweather-latin-600-normal.woff2);unicode-range:U+0000-00FF,U+0152-0153,U+2000-206F}
+@font-face{font-family:'Merriweather';font-weight:700;font-display:swap;src:url(fonts-fm/merriweather-latin-700-normal.woff2);unicode-range:U+0000-00FF,U+0152-0153,U+2000-206F}
+@font-face{font-family:'Mirza';font-weight:400;font-display:swap;src:url(fonts-fm/mirza-arabic-400-normal.woff2);unicode-range:U+0600-06FF,U+0750-077F,U+08A0-08FF,U+FB50-FDFF,U+FE70-FEFF}
+@font-face{font-family:'Mirza';font-weight:500;font-display:swap;src:url(fonts-fm/mirza-arabic-500-normal.woff2);unicode-range:U+0600-06FF,U+0750-077F,U+08A0-08FF,U+FB50-FDFF,U+FE70-FEFF}
+@font-face{font-family:'Mirza';font-weight:600;font-display:swap;src:url(fonts-fm/mirza-arabic-600-normal.woff2);unicode-range:U+0600-06FF,U+0750-077F,U+08A0-08FF,U+FB50-FDFF,U+FE70-FEFF}
+@font-face{font-family:'Mirza';font-weight:700;font-display:swap;src:url(fonts-fm/mirza-arabic-700-normal.woff2);unicode-range:U+0600-06FF,U+0750-077F,U+08A0-08FF,U+FB50-FDFF,U+FE70-FEFF}
+@font-face{font-family:'Mirza';font-weight:400;font-display:swap;src:url(fonts-fm/mirza-latin-400-normal.woff2);unicode-range:U+0000-00FF,U+0152-0153,U+2000-206F}
+@font-face{font-family:'Mirza';font-weight:500;font-display:swap;src:url(fonts-fm/mirza-latin-500-normal.woff2);unicode-range:U+0000-00FF,U+0152-0153,U+2000-206F}
+@font-face{font-family:'Mirza';font-weight:600;font-display:swap;src:url(fonts-fm/mirza-latin-600-normal.woff2);unicode-range:U+0000-00FF,U+0152-0153,U+2000-206F}
+@font-face{font-family:'Mirza';font-weight:700;font-display:swap;src:url(fonts-fm/mirza-latin-700-normal.woff2);unicode-range:U+0000-00FF,U+0152-0153,U+2000-206F}
+@font-face{font-family:'Monsieur La Doulaise';font-weight:400;font-display:swap;src:url(fonts-fm/monsieur-la-doulaise-latin-400-normal.woff2);unicode-range:U+0000-00FF,U+0152-0153,U+2000-206F}
+@font-face{font-family:'Montez';font-weight:400;font-display:swap;src:url(fonts-fm/montez-latin-400-normal.woff2);unicode-range:U+0000-00FF,U+0152-0153,U+2000-206F}
+@font-face{font-family:'Montserrat';font-weight:400;font-display:swap;src:url(fonts-fm/montserrat-latin-400-normal.woff2);unicode-range:U+0000-00FF,U+0152-0153,U+2000-206F}
+@font-face{font-family:'Montserrat';font-weight:500;font-display:swap;src:url(fonts-fm/montserrat-latin-500-normal.woff2);unicode-range:U+0000-00FF,U+0152-0153,U+2000-206F}
+@font-face{font-family:'Montserrat';font-weight:600;font-display:swap;src:url(fonts-fm/montserrat-latin-600-normal.woff2);unicode-range:U+0000-00FF,U+0152-0153,U+2000-206F}
+@font-face{font-family:'Montserrat';font-weight:700;font-display:swap;src:url(fonts-fm/montserrat-latin-700-normal.woff2);unicode-range:U+0000-00FF,U+0152-0153,U+2000-206F}
+@font-face{font-family:'Moon Dance';font-weight:400;font-display:swap;src:url(fonts-fm/moon-dance-latin-400-normal.woff2);unicode-range:U+0000-00FF,U+0152-0153,U+2000-206F}
+@font-face{font-family:'Mr Dafoe';font-weight:400;font-display:swap;src:url(fonts-fm/mr-dafoe-latin-400-normal.woff2);unicode-range:U+0000-00FF,U+0152-0153,U+2000-206F}
+@font-face{font-family:'Mr De Haviland';font-weight:400;font-display:swap;src:url(fonts-fm/mr-de-haviland-latin-400-normal.woff2);unicode-range:U+0000-00FF,U+0152-0153,U+2000-206F}
+@font-face{font-family:'Mrs Saint Delafield';font-weight:400;font-display:swap;src:url(fonts-fm/mrs-saint-delafield-latin-400-normal.woff2);unicode-range:U+0000-00FF,U+0152-0153,U+2000-206F}
+@font-face{font-family:'Mrs Sheppards';font-weight:400;font-display:swap;src:url(fonts-fm/mrs-sheppards-latin-400-normal.woff2);unicode-range:U+0000-00FF,U+0152-0153,U+2000-206F}
+@font-face{font-family:'Ms Madi';font-weight:400;font-display:swap;src:url(fonts-fm/ms-madi-latin-400-normal.woff2);unicode-range:U+0000-00FF,U+0152-0153,U+2000-206F}
+@font-face{font-family:'Mystery Quest';font-weight:400;font-display:swap;src:url(fonts-fm/mystery-quest-latin-400-normal.woff2);unicode-range:U+0000-00FF,U+0152-0153,U+2000-206F}
+@font-face{font-family:'Neonderthaw';font-weight:400;font-display:swap;src:url(fonts-fm/neonderthaw-latin-400-normal.woff2);unicode-range:U+0000-00FF,U+0152-0153,U+2000-206F}
+@font-face{font-family:'Niconne';font-weight:400;font-display:swap;src:url(fonts-fm/niconne-latin-400-normal.woff2);unicode-range:U+0000-00FF,U+0152-0153,U+2000-206F}
+@font-face{font-family:'Norican';font-weight:400;font-display:swap;src:url(fonts-fm/norican-latin-400-normal.woff2);unicode-range:U+0000-00FF,U+0152-0153,U+2000-206F}
+@font-face{font-family:'Noto Kufi Arabic';font-weight:400;font-display:swap;src:url(fonts-fm/noto-kufi-arabic-arabic-400-normal.woff2);unicode-range:U+0600-06FF,U+0750-077F,U+08A0-08FF,U+FB50-FDFF,U+FE70-FEFF}
+@font-face{font-family:'Noto Kufi Arabic';font-weight:500;font-display:swap;src:url(fonts-fm/noto-kufi-arabic-arabic-500-normal.woff2);unicode-range:U+0600-06FF,U+0750-077F,U+08A0-08FF,U+FB50-FDFF,U+FE70-FEFF}
+@font-face{font-family:'Noto Kufi Arabic';font-weight:600;font-display:swap;src:url(fonts-fm/noto-kufi-arabic-arabic-600-normal.woff2);unicode-range:U+0600-06FF,U+0750-077F,U+08A0-08FF,U+FB50-FDFF,U+FE70-FEFF}
+@font-face{font-family:'Noto Kufi Arabic';font-weight:700;font-display:swap;src:url(fonts-fm/noto-kufi-arabic-arabic-700-normal.woff2);unicode-range:U+0600-06FF,U+0750-077F,U+08A0-08FF,U+FB50-FDFF,U+FE70-FEFF}
+@font-face{font-family:'Noto Kufi Arabic';font-weight:400;font-display:swap;src:url(fonts-fm/noto-kufi-arabic-latin-400-normal.woff2);unicode-range:U+0000-00FF,U+0152-0153,U+2000-206F}
+@font-face{font-family:'Noto Kufi Arabic';font-weight:500;font-display:swap;src:url(fonts-fm/noto-kufi-arabic-latin-500-normal.woff2);unicode-range:U+0000-00FF,U+0152-0153,U+2000-206F}
+@font-face{font-family:'Noto Kufi Arabic';font-weight:600;font-display:swap;src:url(fonts-fm/noto-kufi-arabic-latin-600-normal.woff2);unicode-range:U+0000-00FF,U+0152-0153,U+2000-206F}
+@font-face{font-family:'Noto Kufi Arabic';font-weight:700;font-display:swap;src:url(fonts-fm/noto-kufi-arabic-latin-700-normal.woff2);unicode-range:U+0000-00FF,U+0152-0153,U+2000-206F}
+@font-face{font-family:'Noto Naskh Arabic';font-weight:400;font-display:swap;src:url(fonts-fm/noto-naskh-arabic-arabic-400-normal.woff2);unicode-range:U+0600-06FF,U+0750-077F,U+08A0-08FF,U+FB50-FDFF,U+FE70-FEFF}
+@font-face{font-family:'Noto Naskh Arabic';font-weight:500;font-display:swap;src:url(fonts-fm/noto-naskh-arabic-arabic-500-normal.woff2);unicode-range:U+0600-06FF,U+0750-077F,U+08A0-08FF,U+FB50-FDFF,U+FE70-FEFF}
+@font-face{font-family:'Noto Naskh Arabic';font-weight:600;font-display:swap;src:url(fonts-fm/noto-naskh-arabic-arabic-600-normal.woff2);unicode-range:U+0600-06FF,U+0750-077F,U+08A0-08FF,U+FB50-FDFF,U+FE70-FEFF}
+@font-face{font-family:'Noto Naskh Arabic';font-weight:700;font-display:swap;src:url(fonts-fm/noto-naskh-arabic-arabic-700-normal.woff2);unicode-range:U+0600-06FF,U+0750-077F,U+08A0-08FF,U+FB50-FDFF,U+FE70-FEFF}
+@font-face{font-family:'Noto Naskh Arabic';font-weight:400;font-display:swap;src:url(fonts-fm/noto-naskh-arabic-latin-400-normal.woff2);unicode-range:U+0000-00FF,U+0152-0153,U+2000-206F}
+@font-face{font-family:'Noto Naskh Arabic';font-weight:500;font-display:swap;src:url(fonts-fm/noto-naskh-arabic-latin-500-normal.woff2);unicode-range:U+0000-00FF,U+0152-0153,U+2000-206F}
+@font-face{font-family:'Noto Naskh Arabic';font-weight:600;font-display:swap;src:url(fonts-fm/noto-naskh-arabic-latin-600-normal.woff2);unicode-range:U+0000-00FF,U+0152-0153,U+2000-206F}
+@font-face{font-family:'Noto Naskh Arabic';font-weight:700;font-display:swap;src:url(fonts-fm/noto-naskh-arabic-latin-700-normal.woff2);unicode-range:U+0000-00FF,U+0152-0153,U+2000-206F}
+@font-face{font-family:'Noto Nastaliq Urdu';font-weight:400;font-display:swap;src:url(fonts-fm/noto-nastaliq-urdu-arabic-400-normal.woff2);unicode-range:U+0600-06FF,U+0750-077F,U+08A0-08FF,U+FB50-FDFF,U+FE70-FEFF}
+@font-face{font-family:'Noto Nastaliq Urdu';font-weight:500;font-display:swap;src:url(fonts-fm/noto-nastaliq-urdu-arabic-500-normal.woff2);unicode-range:U+0600-06FF,U+0750-077F,U+08A0-08FF,U+FB50-FDFF,U+FE70-FEFF}
+@font-face{font-family:'Noto Nastaliq Urdu';font-weight:600;font-display:swap;src:url(fonts-fm/noto-nastaliq-urdu-arabic-600-normal.woff2);unicode-range:U+0600-06FF,U+0750-077F,U+08A0-08FF,U+FB50-FDFF,U+FE70-FEFF}
+@font-face{font-family:'Noto Nastaliq Urdu';font-weight:700;font-display:swap;src:url(fonts-fm/noto-nastaliq-urdu-arabic-700-normal.woff2);unicode-range:U+0600-06FF,U+0750-077F,U+08A0-08FF,U+FB50-FDFF,U+FE70-FEFF}
+@font-face{font-family:'Noto Nastaliq Urdu';font-weight:400;font-display:swap;src:url(fonts-fm/noto-nastaliq-urdu-latin-400-normal.woff2);unicode-range:U+0000-00FF,U+0152-0153,U+2000-206F}
+@font-face{font-family:'Noto Nastaliq Urdu';font-weight:500;font-display:swap;src:url(fonts-fm/noto-nastaliq-urdu-latin-500-normal.woff2);unicode-range:U+0000-00FF,U+0152-0153,U+2000-206F}
+@font-face{font-family:'Noto Nastaliq Urdu';font-weight:600;font-display:swap;src:url(fonts-fm/noto-nastaliq-urdu-latin-600-normal.woff2);unicode-range:U+0000-00FF,U+0152-0153,U+2000-206F}
+@font-face{font-family:'Noto Nastaliq Urdu';font-weight:700;font-display:swap;src:url(fonts-fm/noto-nastaliq-urdu-latin-700-normal.woff2);unicode-range:U+0000-00FF,U+0152-0153,U+2000-206F}
+@font-face{font-family:'Noto Sans Arabic';font-weight:400;font-display:swap;src:url(fonts-fm/noto-sans-arabic-arabic-400-normal.woff2);unicode-range:U+0600-06FF,U+0750-077F,U+08A0-08FF,U+FB50-FDFF,U+FE70-FEFF}
+@font-face{font-family:'Noto Sans Arabic';font-weight:500;font-display:swap;src:url(fonts-fm/noto-sans-arabic-arabic-500-normal.woff2);unicode-range:U+0600-06FF,U+0750-077F,U+08A0-08FF,U+FB50-FDFF,U+FE70-FEFF}
+@font-face{font-family:'Noto Sans Arabic';font-weight:600;font-display:swap;src:url(fonts-fm/noto-sans-arabic-arabic-600-normal.woff2);unicode-range:U+0600-06FF,U+0750-077F,U+08A0-08FF,U+FB50-FDFF,U+FE70-FEFF}
+@font-face{font-family:'Noto Sans Arabic';font-weight:700;font-display:swap;src:url(fonts-fm/noto-sans-arabic-arabic-700-normal.woff2);unicode-range:U+0600-06FF,U+0750-077F,U+08A0-08FF,U+FB50-FDFF,U+FE70-FEFF}
+@font-face{font-family:'Noto Sans Arabic';font-weight:400;font-display:swap;src:url(fonts-fm/noto-sans-arabic-latin-400-normal.woff2);unicode-range:U+0000-00FF,U+0152-0153,U+2000-206F}
+@font-face{font-family:'Noto Sans Arabic';font-weight:500;font-display:swap;src:url(fonts-fm/noto-sans-arabic-latin-500-normal.woff2);unicode-range:U+0000-00FF,U+0152-0153,U+2000-206F}
+@font-face{font-family:'Noto Sans Arabic';font-weight:600;font-display:swap;src:url(fonts-fm/noto-sans-arabic-latin-600-normal.woff2);unicode-range:U+0000-00FF,U+0152-0153,U+2000-206F}
+@font-face{font-family:'Noto Sans Arabic';font-weight:700;font-display:swap;src:url(fonts-fm/noto-sans-arabic-latin-700-normal.woff2);unicode-range:U+0000-00FF,U+0152-0153,U+2000-206F}
+@font-face{font-family:'Nunito';font-weight:400;font-display:swap;src:url(fonts-fm/nunito-latin-400-normal.woff2);unicode-range:U+0000-00FF,U+0152-0153,U+2000-206F}
+@font-face{font-family:'Nunito';font-weight:500;font-display:swap;src:url(fonts-fm/nunito-latin-500-normal.woff2);unicode-range:U+0000-00FF,U+0152-0153,U+2000-206F}
+@font-face{font-family:'Nunito';font-weight:600;font-display:swap;src:url(fonts-fm/nunito-latin-600-normal.woff2);unicode-range:U+0000-00FF,U+0152-0153,U+2000-206F}
+@font-face{font-family:'Nunito';font-weight:700;font-display:swap;src:url(fonts-fm/nunito-latin-700-normal.woff2);unicode-range:U+0000-00FF,U+0152-0153,U+2000-206F}
+@font-face{font-family:'Oi';font-weight:400;font-display:swap;src:url(fonts-fm/oi-arabic-400-normal.woff2);unicode-range:U+0600-06FF,U+0750-077F,U+08A0-08FF,U+FB50-FDFF,U+FE70-FEFF}
+@font-face{font-family:'Oi';font-weight:400;font-display:swap;src:url(fonts-fm/oi-latin-400-normal.woff2);unicode-range:U+0000-00FF,U+0152-0153,U+2000-206F}
+@font-face{font-family:'Old Standard Tt';font-weight:400;font-display:swap;src:url(fonts-fm/old-standard-tt-latin-400-normal.woff2);unicode-range:U+0000-00FF,U+0152-0153,U+2000-206F}
+@font-face{font-family:'Old Standard Tt';font-weight:700;font-display:swap;src:url(fonts-fm/old-standard-tt-latin-700-normal.woff2);unicode-range:U+0000-00FF,U+0152-0153,U+2000-206F}
+@font-face{font-family:'Ole';font-weight:400;font-display:swap;src:url(fonts-fm/ole-latin-400-normal.woff2);unicode-range:U+0000-00FF,U+0152-0153,U+2000-206F}
+@font-face{font-family:'Oleo Script';font-weight:400;font-display:swap;src:url(fonts-fm/oleo-script-latin-400-normal.woff2);unicode-range:U+0000-00FF,U+0152-0153,U+2000-206F}
+@font-face{font-family:'Oleo Script';font-weight:700;font-display:swap;src:url(fonts-fm/oleo-script-latin-700-normal.woff2);unicode-range:U+0000-00FF,U+0152-0153,U+2000-206F}
+@font-face{font-family:'Oswald';font-weight:400;font-display:swap;src:url(fonts-fm/oswald-latin-400-normal.woff2);unicode-range:U+0000-00FF,U+0152-0153,U+2000-206F}
+@font-face{font-family:'Oswald';font-weight:500;font-display:swap;src:url(fonts-fm/oswald-latin-500-normal.woff2);unicode-range:U+0000-00FF,U+0152-0153,U+2000-206F}
+@font-face{font-family:'Oswald';font-weight:600;font-display:swap;src:url(fonts-fm/oswald-latin-600-normal.woff2);unicode-range:U+0000-00FF,U+0152-0153,U+2000-206F}
+@font-face{font-family:'Oswald';font-weight:700;font-display:swap;src:url(fonts-fm/oswald-latin-700-normal.woff2);unicode-range:U+0000-00FF,U+0152-0153,U+2000-206F}
+@font-face{font-family:'Over The Rainbow';font-weight:400;font-display:swap;src:url(fonts-fm/over-the-rainbow-latin-400-normal.woff2);unicode-range:U+0000-00FF,U+0152-0153,U+2000-206F}
+@font-face{font-family:'Pacifico';font-weight:400;font-display:swap;src:url(fonts-fm/pacifico-latin-400-normal.woff2);unicode-range:U+0000-00FF,U+0152-0153,U+2000-206F}
+@font-face{font-family:'Parastoo';font-weight:400;font-display:swap;src:url(fonts-fm/parastoo-arabic-400-normal.woff2);unicode-range:U+0600-06FF,U+0750-077F,U+08A0-08FF,U+FB50-FDFF,U+FE70-FEFF}
+@font-face{font-family:'Parastoo';font-weight:500;font-display:swap;src:url(fonts-fm/parastoo-arabic-500-normal.woff2);unicode-range:U+0600-06FF,U+0750-077F,U+08A0-08FF,U+FB50-FDFF,U+FE70-FEFF}
+@font-face{font-family:'Parastoo';font-weight:600;font-display:swap;src:url(fonts-fm/parastoo-arabic-600-normal.woff2);unicode-range:U+0600-06FF,U+0750-077F,U+08A0-08FF,U+FB50-FDFF,U+FE70-FEFF}
+@font-face{font-family:'Parastoo';font-weight:700;font-display:swap;src:url(fonts-fm/parastoo-arabic-700-normal.woff2);unicode-range:U+0600-06FF,U+0750-077F,U+08A0-08FF,U+FB50-FDFF,U+FE70-FEFF}
+@font-face{font-family:'Parastoo';font-weight:400;font-display:swap;src:url(fonts-fm/parastoo-latin-400-normal.woff2);unicode-range:U+0000-00FF,U+0152-0153,U+2000-206F}
+@font-face{font-family:'Parastoo';font-weight:500;font-display:swap;src:url(fonts-fm/parastoo-latin-500-normal.woff2);unicode-range:U+0000-00FF,U+0152-0153,U+2000-206F}
+@font-face{font-family:'Parastoo';font-weight:600;font-display:swap;src:url(fonts-fm/parastoo-latin-600-normal.woff2);unicode-range:U+0000-00FF,U+0152-0153,U+2000-206F}
+@font-face{font-family:'Parastoo';font-weight:700;font-display:swap;src:url(fonts-fm/parastoo-latin-700-normal.woff2);unicode-range:U+0000-00FF,U+0152-0153,U+2000-206F}
+@font-face{font-family:'Parisienne';font-weight:400;font-display:swap;src:url(fonts-fm/parisienne-latin-400-normal.woff2);unicode-range:U+0000-00FF,U+0152-0153,U+2000-206F}
+@font-face{font-family:'Passions Conflict';font-weight:400;font-display:swap;src:url(fonts-fm/passions-conflict-latin-400-normal.woff2);unicode-range:U+0000-00FF,U+0152-0153,U+2000-206F}
+@font-face{font-family:'Petit Formal Script';font-weight:400;font-display:swap;src:url(fonts-fm/petit-formal-script-latin-400-normal.woff2);unicode-range:U+0000-00FF,U+0152-0153,U+2000-206F}
+@font-face{font-family:'Philosopher';font-weight:400;font-display:swap;src:url(fonts-fm/philosopher-latin-400-normal.woff2);unicode-range:U+0000-00FF,U+0152-0153,U+2000-206F}
+@font-face{font-family:'Philosopher';font-weight:700;font-display:swap;src:url(fonts-fm/philosopher-latin-700-normal.woff2);unicode-range:U+0000-00FF,U+0152-0153,U+2000-206F}
+@font-face{font-family:'Pinyon Script';font-weight:400;font-display:swap;src:url(fonts-fm/pinyon-script-latin-400-normal.woff2);unicode-range:U+0000-00FF,U+0152-0153,U+2000-206F}
+@font-face{font-family:'Playball';font-weight:400;font-display:swap;src:url(fonts-fm/playball-latin-400-normal.woff2);unicode-range:U+0000-00FF,U+0152-0153,U+2000-206F}
+@font-face{font-family:'Playfair Display';font-weight:400;font-display:swap;src:url(fonts-fm/playfair-display-latin-400-normal.woff2);unicode-range:U+0000-00FF,U+0152-0153,U+2000-206F}
+@font-face{font-family:'Playfair Display';font-weight:500;font-display:swap;src:url(fonts-fm/playfair-display-latin-500-normal.woff2);unicode-range:U+0000-00FF,U+0152-0153,U+2000-206F}
+@font-face{font-family:'Playfair Display';font-weight:600;font-display:swap;src:url(fonts-fm/playfair-display-latin-600-normal.woff2);unicode-range:U+0000-00FF,U+0152-0153,U+2000-206F}
+@font-face{font-family:'Playfair Display';font-weight:700;font-display:swap;src:url(fonts-fm/playfair-display-latin-700-normal.woff2);unicode-range:U+0000-00FF,U+0152-0153,U+2000-206F}
+@font-face{font-family:'Playfair Display Sc';font-weight:400;font-display:swap;src:url(fonts-fm/playfair-display-sc-latin-400-normal.woff2);unicode-range:U+0000-00FF,U+0152-0153,U+2000-206F}
+@font-face{font-family:'Playfair Display Sc';font-weight:700;font-display:swap;src:url(fonts-fm/playfair-display-sc-latin-700-normal.woff2);unicode-range:U+0000-00FF,U+0152-0153,U+2000-206F}
+@font-face{font-family:'Playpen Sans Arabic';font-weight:400;font-display:swap;src:url(fonts-fm/playpen-sans-arabic-arabic-400-normal.woff2);unicode-range:U+0600-06FF,U+0750-077F,U+08A0-08FF,U+FB50-FDFF,U+FE70-FEFF}
+@font-face{font-family:'Playpen Sans Arabic';font-weight:500;font-display:swap;src:url(fonts-fm/playpen-sans-arabic-arabic-500-normal.woff2);unicode-range:U+0600-06FF,U+0750-077F,U+08A0-08FF,U+FB50-FDFF,U+FE70-FEFF}
+@font-face{font-family:'Playpen Sans Arabic';font-weight:600;font-display:swap;src:url(fonts-fm/playpen-sans-arabic-arabic-600-normal.woff2);unicode-range:U+0600-06FF,U+0750-077F,U+08A0-08FF,U+FB50-FDFF,U+FE70-FEFF}
+@font-face{font-family:'Playpen Sans Arabic';font-weight:700;font-display:swap;src:url(fonts-fm/playpen-sans-arabic-arabic-700-normal.woff2);unicode-range:U+0600-06FF,U+0750-077F,U+08A0-08FF,U+FB50-FDFF,U+FE70-FEFF}
+@font-face{font-family:'Playpen Sans Arabic';font-weight:400;font-display:swap;src:url(fonts-fm/playpen-sans-arabic-latin-400-normal.woff2);unicode-range:U+0000-00FF,U+0152-0153,U+2000-206F}
+@font-face{font-family:'Playpen Sans Arabic';font-weight:500;font-display:swap;src:url(fonts-fm/playpen-sans-arabic-latin-500-normal.woff2);unicode-range:U+0000-00FF,U+0152-0153,U+2000-206F}
+@font-face{font-family:'Playpen Sans Arabic';font-weight:600;font-display:swap;src:url(fonts-fm/playpen-sans-arabic-latin-600-normal.woff2);unicode-range:U+0000-00FF,U+0152-0153,U+2000-206F}
+@font-face{font-family:'Playpen Sans Arabic';font-weight:700;font-display:swap;src:url(fonts-fm/playpen-sans-arabic-latin-700-normal.woff2);unicode-range:U+0000-00FF,U+0152-0153,U+2000-206F}
+@font-face{font-family:'Poiret One';font-weight:400;font-display:swap;src:url(fonts-fm/poiret-one-latin-400-normal.woff2);unicode-range:U+0000-00FF,U+0152-0153,U+2000-206F}
+@font-face{font-family:'Poppins';font-weight:400;font-display:swap;src:url(fonts-fm/poppins-latin-400-normal.woff2);unicode-range:U+0000-00FF,U+0152-0153,U+2000-206F}
+@font-face{font-family:'Poppins';font-weight:500;font-display:swap;src:url(fonts-fm/poppins-latin-500-normal.woff2);unicode-range:U+0000-00FF,U+0152-0153,U+2000-206F}
+@font-face{font-family:'Poppins';font-weight:600;font-display:swap;src:url(fonts-fm/poppins-latin-600-normal.woff2);unicode-range:U+0000-00FF,U+0152-0153,U+2000-206F}
+@font-face{font-family:'Poppins';font-weight:700;font-display:swap;src:url(fonts-fm/poppins-latin-700-normal.woff2);unicode-range:U+0000-00FF,U+0152-0153,U+2000-206F}
+@font-face{font-family:'Prata';font-weight:400;font-display:swap;src:url(fonts-fm/prata-latin-400-normal.woff2);unicode-range:U+0000-00FF,U+0152-0153,U+2000-206F}
+@font-face{font-family:'Princess Sofia';font-weight:400;font-display:swap;src:url(fonts-fm/princess-sofia-latin-400-normal.woff2);unicode-range:U+0000-00FF,U+0152-0153,U+2000-206F}
+@font-face{font-family:'Puppies Play';font-weight:400;font-display:swap;src:url(fonts-fm/puppies-play-latin-400-normal.woff2);unicode-range:U+0000-00FF,U+0152-0153,U+2000-206F}
+@font-face{font-family:'Qahiri';font-weight:400;font-display:swap;src:url(fonts-fm/qahiri-arabic-400-normal.woff2);unicode-range:U+0600-06FF,U+0750-077F,U+08A0-08FF,U+FB50-FDFF,U+FE70-FEFF}
+@font-face{font-family:'Qahiri';font-weight:400;font-display:swap;src:url(fonts-fm/qahiri-latin-400-normal.woff2);unicode-range:U+0000-00FF,U+0152-0153,U+2000-206F}
+@font-face{font-family:'Quicksand';font-weight:400;font-display:swap;src:url(fonts-fm/quicksand-latin-400-normal.woff2);unicode-range:U+0000-00FF,U+0152-0153,U+2000-206F}
+@font-face{font-family:'Quicksand';font-weight:500;font-display:swap;src:url(fonts-fm/quicksand-latin-500-normal.woff2);unicode-range:U+0000-00FF,U+0152-0153,U+2000-206F}
+@font-face{font-family:'Quicksand';font-weight:600;font-display:swap;src:url(fonts-fm/quicksand-latin-600-normal.woff2);unicode-range:U+0000-00FF,U+0152-0153,U+2000-206F}
+@font-face{font-family:'Quicksand';font-weight:700;font-display:swap;src:url(fonts-fm/quicksand-latin-700-normal.woff2);unicode-range:U+0000-00FF,U+0152-0153,U+2000-206F}
+@font-face{font-family:'Qwigley';font-weight:400;font-display:swap;src:url(fonts-fm/qwigley-latin-400-normal.woff2);unicode-range:U+0000-00FF,U+0152-0153,U+2000-206F}
+@font-face{font-family:'Qwitcher Grypen';font-weight:400;font-display:swap;src:url(fonts-fm/qwitcher-grypen-latin-400-normal.woff2);unicode-range:U+0000-00FF,U+0152-0153,U+2000-206F}
+@font-face{font-family:'Qwitcher Grypen';font-weight:700;font-display:swap;src:url(fonts-fm/qwitcher-grypen-latin-700-normal.woff2);unicode-range:U+0000-00FF,U+0152-0153,U+2000-206F}
+@font-face{font-family:'Rakkas';font-weight:400;font-display:swap;src:url(fonts-fm/rakkas-arabic-400-normal.woff2);unicode-range:U+0600-06FF,U+0750-077F,U+08A0-08FF,U+FB50-FDFF,U+FE70-FEFF}
+@font-face{font-family:'Rakkas';font-weight:400;font-display:swap;src:url(fonts-fm/rakkas-latin-400-normal.woff2);unicode-range:U+0000-00FF,U+0152-0153,U+2000-206F}
+@font-face{font-family:'Raleway';font-weight:400;font-display:swap;src:url(fonts-fm/raleway-latin-400-normal.woff2);unicode-range:U+0000-00FF,U+0152-0153,U+2000-206F}
+@font-face{font-family:'Raleway';font-weight:500;font-display:swap;src:url(fonts-fm/raleway-latin-500-normal.woff2);unicode-range:U+0000-00FF,U+0152-0153,U+2000-206F}
+@font-face{font-family:'Raleway';font-weight:600;font-display:swap;src:url(fonts-fm/raleway-latin-600-normal.woff2);unicode-range:U+0000-00FF,U+0152-0153,U+2000-206F}
+@font-face{font-family:'Raleway';font-weight:700;font-display:swap;src:url(fonts-fm/raleway-latin-700-normal.woff2);unicode-range:U+0000-00FF,U+0152-0153,U+2000-206F}
+@font-face{font-family:'Readex Pro';font-weight:400;font-display:swap;src:url(fonts-fm/readex-pro-arabic-400-normal.woff2);unicode-range:U+0600-06FF,U+0750-077F,U+08A0-08FF,U+FB50-FDFF,U+FE70-FEFF}
+@font-face{font-family:'Readex Pro';font-weight:500;font-display:swap;src:url(fonts-fm/readex-pro-arabic-500-normal.woff2);unicode-range:U+0600-06FF,U+0750-077F,U+08A0-08FF,U+FB50-FDFF,U+FE70-FEFF}
+@font-face{font-family:'Readex Pro';font-weight:600;font-display:swap;src:url(fonts-fm/readex-pro-arabic-600-normal.woff2);unicode-range:U+0600-06FF,U+0750-077F,U+08A0-08FF,U+FB50-FDFF,U+FE70-FEFF}
+@font-face{font-family:'Readex Pro';font-weight:700;font-display:swap;src:url(fonts-fm/readex-pro-arabic-700-normal.woff2);unicode-range:U+0600-06FF,U+0750-077F,U+08A0-08FF,U+FB50-FDFF,U+FE70-FEFF}
+@font-face{font-family:'Readex Pro';font-weight:400;font-display:swap;src:url(fonts-fm/readex-pro-latin-400-normal.woff2);unicode-range:U+0000-00FF,U+0152-0153,U+2000-206F}
+@font-face{font-family:'Readex Pro';font-weight:500;font-display:swap;src:url(fonts-fm/readex-pro-latin-500-normal.woff2);unicode-range:U+0000-00FF,U+0152-0153,U+2000-206F}
+@font-face{font-family:'Readex Pro';font-weight:600;font-display:swap;src:url(fonts-fm/readex-pro-latin-600-normal.woff2);unicode-range:U+0000-00FF,U+0152-0153,U+2000-206F}
+@font-face{font-family:'Readex Pro';font-weight:700;font-display:swap;src:url(fonts-fm/readex-pro-latin-700-normal.woff2);unicode-range:U+0000-00FF,U+0152-0153,U+2000-206F}
+@font-face{font-family:'Redacted Script';font-weight:400;font-display:swap;src:url(fonts-fm/redacted-script-latin-400-normal.woff2);unicode-range:U+0000-00FF,U+0152-0153,U+2000-206F}
+@font-face{font-family:'Redacted Script';font-weight:700;font-display:swap;src:url(fonts-fm/redacted-script-latin-700-normal.woff2);unicode-range:U+0000-00FF,U+0152-0153,U+2000-206F}
+@font-face{font-family:'Redressed';font-weight:400;font-display:swap;src:url(fonts-fm/redressed-latin-400-normal.woff2);unicode-range:U+0000-00FF,U+0152-0153,U+2000-206F}
+@font-face{font-family:'Reem Kufi';font-weight:400;font-display:swap;src:url(fonts-fm/reem-kufi-arabic-400-normal.woff2);unicode-range:U+0600-06FF,U+0750-077F,U+08A0-08FF,U+FB50-FDFF,U+FE70-FEFF}
+@font-face{font-family:'Reem Kufi';font-weight:500;font-display:swap;src:url(fonts-fm/reem-kufi-arabic-500-normal.woff2);unicode-range:U+0600-06FF,U+0750-077F,U+08A0-08FF,U+FB50-FDFF,U+FE70-FEFF}
+@font-face{font-family:'Reem Kufi';font-weight:600;font-display:swap;src:url(fonts-fm/reem-kufi-arabic-600-normal.woff2);unicode-range:U+0600-06FF,U+0750-077F,U+08A0-08FF,U+FB50-FDFF,U+FE70-FEFF}
+@font-face{font-family:'Reem Kufi';font-weight:700;font-display:swap;src:url(fonts-fm/reem-kufi-arabic-700-normal.woff2);unicode-range:U+0600-06FF,U+0750-077F,U+08A0-08FF,U+FB50-FDFF,U+FE70-FEFF}
+@font-face{font-family:'Reem Kufi Fun';font-weight:400;font-display:swap;src:url(fonts-fm/reem-kufi-fun-arabic-400-normal.woff2);unicode-range:U+0600-06FF,U+0750-077F,U+08A0-08FF,U+FB50-FDFF,U+FE70-FEFF}
+@font-face{font-family:'Reem Kufi Fun';font-weight:500;font-display:swap;src:url(fonts-fm/reem-kufi-fun-arabic-500-normal.woff2);unicode-range:U+0600-06FF,U+0750-077F,U+08A0-08FF,U+FB50-FDFF,U+FE70-FEFF}
+@font-face{font-family:'Reem Kufi Fun';font-weight:600;font-display:swap;src:url(fonts-fm/reem-kufi-fun-arabic-600-normal.woff2);unicode-range:U+0600-06FF,U+0750-077F,U+08A0-08FF,U+FB50-FDFF,U+FE70-FEFF}
+@font-face{font-family:'Reem Kufi Fun';font-weight:700;font-display:swap;src:url(fonts-fm/reem-kufi-fun-arabic-700-normal.woff2);unicode-range:U+0600-06FF,U+0750-077F,U+08A0-08FF,U+FB50-FDFF,U+FE70-FEFF}
+@font-face{font-family:'Reem Kufi Fun';font-weight:400;font-display:swap;src:url(fonts-fm/reem-kufi-fun-latin-400-normal.woff2);unicode-range:U+0000-00FF,U+0152-0153,U+2000-206F}
+@font-face{font-family:'Reem Kufi Fun';font-weight:500;font-display:swap;src:url(fonts-fm/reem-kufi-fun-latin-500-normal.woff2);unicode-range:U+0000-00FF,U+0152-0153,U+2000-206F}
+@font-face{font-family:'Reem Kufi Fun';font-weight:600;font-display:swap;src:url(fonts-fm/reem-kufi-fun-latin-600-normal.woff2);unicode-range:U+0000-00FF,U+0152-0153,U+2000-206F}
+@font-face{font-family:'Reem Kufi Fun';font-weight:700;font-display:swap;src:url(fonts-fm/reem-kufi-fun-latin-700-normal.woff2);unicode-range:U+0000-00FF,U+0152-0153,U+2000-206F}
+@font-face{font-family:'Reem Kufi Ink';font-weight:400;font-display:swap;src:url(fonts-fm/reem-kufi-ink-arabic-400-normal.woff2);unicode-range:U+0600-06FF,U+0750-077F,U+08A0-08FF,U+FB50-FDFF,U+FE70-FEFF}
+@font-face{font-family:'Reem Kufi Ink';font-weight:400;font-display:swap;src:url(fonts-fm/reem-kufi-ink-latin-400-normal.woff2);unicode-range:U+0000-00FF,U+0152-0153,U+2000-206F}
+@font-face{font-family:'Reem Kufi';font-weight:400;font-display:swap;src:url(fonts-fm/reem-kufi-latin-400-normal.woff2);unicode-range:U+0000-00FF,U+0152-0153,U+2000-206F}
+@font-face{font-family:'Reem Kufi';font-weight:500;font-display:swap;src:url(fonts-fm/reem-kufi-latin-500-normal.woff2);unicode-range:U+0000-00FF,U+0152-0153,U+2000-206F}
+@font-face{font-family:'Reem Kufi';font-weight:600;font-display:swap;src:url(fonts-fm/reem-kufi-latin-600-normal.woff2);unicode-range:U+0000-00FF,U+0152-0153,U+2000-206F}
+@font-face{font-family:'Reem Kufi';font-weight:700;font-display:swap;src:url(fonts-fm/reem-kufi-latin-700-normal.woff2);unicode-range:U+0000-00FF,U+0152-0153,U+2000-206F}
+@font-face{font-family:'Rochester';font-weight:400;font-display:swap;src:url(fonts-fm/rochester-latin-400-normal.woff2);unicode-range:U+0000-00FF,U+0152-0153,U+2000-206F}
+@font-face{font-family:'Rouge Script';font-weight:400;font-display:swap;src:url(fonts-fm/rouge-script-latin-400-normal.woff2);unicode-range:U+0000-00FF,U+0152-0153,U+2000-206F}
+@font-face{font-family:'Rubik';font-weight:400;font-display:swap;src:url(fonts-fm/rubik-arabic-400-normal.woff2);unicode-range:U+0600-06FF,U+0750-077F,U+08A0-08FF,U+FB50-FDFF,U+FE70-FEFF}
+@font-face{font-family:'Rubik';font-weight:500;font-display:swap;src:url(fonts-fm/rubik-arabic-500-normal.woff2);unicode-range:U+0600-06FF,U+0750-077F,U+08A0-08FF,U+FB50-FDFF,U+FE70-FEFF}
+@font-face{font-family:'Rubik';font-weight:600;font-display:swap;src:url(fonts-fm/rubik-arabic-600-normal.woff2);unicode-range:U+0600-06FF,U+0750-077F,U+08A0-08FF,U+FB50-FDFF,U+FE70-FEFF}
+@font-face{font-family:'Rubik';font-weight:700;font-display:swap;src:url(fonts-fm/rubik-arabic-700-normal.woff2);unicode-range:U+0600-06FF,U+0750-077F,U+08A0-08FF,U+FB50-FDFF,U+FE70-FEFF}
+@font-face{font-family:'Rubik';font-weight:400;font-display:swap;src:url(fonts-fm/rubik-latin-400-normal.woff2);unicode-range:U+0000-00FF,U+0152-0153,U+2000-206F}
+@font-face{font-family:'Rubik';font-weight:500;font-display:swap;src:url(fonts-fm/rubik-latin-500-normal.woff2);unicode-range:U+0000-00FF,U+0152-0153,U+2000-206F}
+@font-face{font-family:'Rubik';font-weight:600;font-display:swap;src:url(fonts-fm/rubik-latin-600-normal.woff2);unicode-range:U+0000-00FF,U+0152-0153,U+2000-206F}
+@font-face{font-family:'Rubik';font-weight:700;font-display:swap;src:url(fonts-fm/rubik-latin-700-normal.woff2);unicode-range:U+0000-00FF,U+0152-0153,U+2000-206F}
+@font-face{font-family:'Rufina';font-weight:400;font-display:swap;src:url(fonts-fm/rufina-latin-400-normal.woff2);unicode-range:U+0000-00FF,U+0152-0153,U+2000-206F}
+@font-face{font-family:'Rufina';font-weight:700;font-display:swap;src:url(fonts-fm/rufina-latin-700-normal.woff2);unicode-range:U+0000-00FF,U+0152-0153,U+2000-206F}
+@font-face{font-family:'Ruthie';font-weight:400;font-display:swap;src:url(fonts-fm/ruthie-latin-400-normal.woff2);unicode-range:U+0000-00FF,U+0152-0153,U+2000-206F}
+@font-face{font-family:'Ruwudu';font-weight:400;font-display:swap;src:url(fonts-fm/ruwudu-arabic-400-normal.woff2);unicode-range:U+0600-06FF,U+0750-077F,U+08A0-08FF,U+FB50-FDFF,U+FE70-FEFF}
+@font-face{font-family:'Ruwudu';font-weight:500;font-display:swap;src:url(fonts-fm/ruwudu-arabic-500-normal.woff2);unicode-range:U+0600-06FF,U+0750-077F,U+08A0-08FF,U+FB50-FDFF,U+FE70-FEFF}
+@font-face{font-family:'Ruwudu';font-weight:600;font-display:swap;src:url(fonts-fm/ruwudu-arabic-600-normal.woff2);unicode-range:U+0600-06FF,U+0750-077F,U+08A0-08FF,U+FB50-FDFF,U+FE70-FEFF}
+@font-face{font-family:'Ruwudu';font-weight:700;font-display:swap;src:url(fonts-fm/ruwudu-arabic-700-normal.woff2);unicode-range:U+0600-06FF,U+0750-077F,U+08A0-08FF,U+FB50-FDFF,U+FE70-FEFF}
+@font-face{font-family:'Ruwudu';font-weight:400;font-display:swap;src:url(fonts-fm/ruwudu-latin-400-normal.woff2);unicode-range:U+0000-00FF,U+0152-0153,U+2000-206F}
+@font-face{font-family:'Ruwudu';font-weight:500;font-display:swap;src:url(fonts-fm/ruwudu-latin-500-normal.woff2);unicode-range:U+0000-00FF,U+0152-0153,U+2000-206F}
+@font-face{font-family:'Ruwudu';font-weight:600;font-display:swap;src:url(fonts-fm/ruwudu-latin-600-normal.woff2);unicode-range:U+0000-00FF,U+0152-0153,U+2000-206F}
+@font-face{font-family:'Ruwudu';font-weight:700;font-display:swap;src:url(fonts-fm/ruwudu-latin-700-normal.woff2);unicode-range:U+0000-00FF,U+0152-0153,U+2000-206F}
+@font-face{font-family:'Sacramento';font-weight:400;font-display:swap;src:url(fonts-fm/sacramento-latin-400-normal.woff2);unicode-range:U+0000-00FF,U+0152-0153,U+2000-206F}
+@font-face{font-family:'Sail';font-weight:400;font-display:swap;src:url(fonts-fm/sail-latin-400-normal.woff2);unicode-range:U+0000-00FF,U+0152-0153,U+2000-206F}
+@font-face{font-family:'Satisfy';font-weight:400;font-display:swap;src:url(fonts-fm/satisfy-latin-400-normal.woff2);unicode-range:U+0000-00FF,U+0152-0153,U+2000-206F}
+@font-face{font-family:'Scheherazade New';font-weight:400;font-display:swap;src:url(fonts-fm/scheherazade-new-arabic-400-normal.woff2);unicode-range:U+0600-06FF,U+0750-077F,U+08A0-08FF,U+FB50-FDFF,U+FE70-FEFF}
+@font-face{font-family:'Scheherazade New';font-weight:500;font-display:swap;src:url(fonts-fm/scheherazade-new-arabic-500-normal.woff2);unicode-range:U+0600-06FF,U+0750-077F,U+08A0-08FF,U+FB50-FDFF,U+FE70-FEFF}
+@font-face{font-family:'Scheherazade New';font-weight:600;font-display:swap;src:url(fonts-fm/scheherazade-new-arabic-600-normal.woff2);unicode-range:U+0600-06FF,U+0750-077F,U+08A0-08FF,U+FB50-FDFF,U+FE70-FEFF}
+@font-face{font-family:'Scheherazade New';font-weight:700;font-display:swap;src:url(fonts-fm/scheherazade-new-arabic-700-normal.woff2);unicode-range:U+0600-06FF,U+0750-077F,U+08A0-08FF,U+FB50-FDFF,U+FE70-FEFF}
+@font-face{font-family:'Scheherazade New';font-weight:400;font-display:swap;src:url(fonts-fm/scheherazade-new-latin-400-normal.woff2);unicode-range:U+0000-00FF,U+0152-0153,U+2000-206F}
+@font-face{font-family:'Scheherazade New';font-weight:500;font-display:swap;src:url(fonts-fm/scheherazade-new-latin-500-normal.woff2);unicode-range:U+0000-00FF,U+0152-0153,U+2000-206F}
+@font-face{font-family:'Scheherazade New';font-weight:600;font-display:swap;src:url(fonts-fm/scheherazade-new-latin-600-normal.woff2);unicode-range:U+0000-00FF,U+0152-0153,U+2000-206F}
+@font-face{font-family:'Scheherazade New';font-weight:700;font-display:swap;src:url(fonts-fm/scheherazade-new-latin-700-normal.woff2);unicode-range:U+0000-00FF,U+0152-0153,U+2000-206F}
+@font-face{font-family:'Seaweed Script';font-weight:400;font-display:swap;src:url(fonts-fm/seaweed-script-latin-400-normal.woff2);unicode-range:U+0000-00FF,U+0152-0153,U+2000-206F}
+@font-face{font-family:'Send Flowers';font-weight:400;font-display:swap;src:url(fonts-fm/send-flowers-latin-400-normal.woff2);unicode-range:U+0000-00FF,U+0152-0153,U+2000-206F}
+@font-face{font-family:'Sevillana';font-weight:400;font-display:swap;src:url(fonts-fm/sevillana-latin-400-normal.woff2);unicode-range:U+0000-00FF,U+0152-0153,U+2000-206F}
+@font-face{font-family:'Shadows Into Light';font-weight:400;font-display:swap;src:url(fonts-fm/shadows-into-light-latin-400-normal.woff2);unicode-range:U+0000-00FF,U+0152-0153,U+2000-206F}
+@font-face{font-family:'Shalimar';font-weight:400;font-display:swap;src:url(fonts-fm/shalimar-latin-400-normal.woff2);unicode-range:U+0000-00FF,U+0152-0153,U+2000-206F}
+@font-face{font-family:'Sofia';font-weight:400;font-display:swap;src:url(fonts-fm/sofia-latin-400-normal.woff2);unicode-range:U+0000-00FF,U+0152-0153,U+2000-206F}
+@font-face{font-family:'Splash';font-weight:400;font-display:swap;src:url(fonts-fm/splash-latin-400-normal.woff2);unicode-range:U+0000-00FF,U+0152-0153,U+2000-206F}
+@font-face{font-family:'Square Peg';font-weight:400;font-display:swap;src:url(fonts-fm/square-peg-latin-400-normal.woff2);unicode-range:U+0000-00FF,U+0152-0153,U+2000-206F}
+@font-face{font-family:'Stalemate';font-weight:400;font-display:swap;src:url(fonts-fm/stalemate-latin-400-normal.woff2);unicode-range:U+0000-00FF,U+0152-0153,U+2000-206F}
+@font-face{font-family:'Style Script';font-weight:400;font-display:swap;src:url(fonts-fm/style-script-latin-400-normal.woff2);unicode-range:U+0000-00FF,U+0152-0153,U+2000-206F}
+@font-face{font-family:'Tajawal';font-weight:400;font-display:swap;src:url(fonts-fm/tajawal-arabic-400-normal.woff2);unicode-range:U+0600-06FF,U+0750-077F,U+08A0-08FF,U+FB50-FDFF,U+FE70-FEFF}
+@font-face{font-family:'Tajawal';font-weight:500;font-display:swap;src:url(fonts-fm/tajawal-arabic-500-normal.woff2);unicode-range:U+0600-06FF,U+0750-077F,U+08A0-08FF,U+FB50-FDFF,U+FE70-FEFF}
+@font-face{font-family:'Tajawal';font-weight:700;font-display:swap;src:url(fonts-fm/tajawal-arabic-700-normal.woff2);unicode-range:U+0600-06FF,U+0750-077F,U+08A0-08FF,U+FB50-FDFF,U+FE70-FEFF}
+@font-face{font-family:'Tajawal';font-weight:400;font-display:swap;src:url(fonts-fm/tajawal-latin-400-normal.woff2);unicode-range:U+0000-00FF,U+0152-0153,U+2000-206F}
+@font-face{font-family:'Tajawal';font-weight:500;font-display:swap;src:url(fonts-fm/tajawal-latin-500-normal.woff2);unicode-range:U+0000-00FF,U+0152-0153,U+2000-206F}
+@font-face{font-family:'Tajawal';font-weight:700;font-display:swap;src:url(fonts-fm/tajawal-latin-700-normal.woff2);unicode-range:U+0000-00FF,U+0152-0153,U+2000-206F}
+@font-face{font-family:'Tangerine';font-weight:400;font-display:swap;src:url(fonts-fm/tangerine-latin-400-normal.woff2);unicode-range:U+0000-00FF,U+0152-0153,U+2000-206F}
+@font-face{font-family:'Tangerine';font-weight:700;font-display:swap;src:url(fonts-fm/tangerine-latin-700-normal.woff2);unicode-range:U+0000-00FF,U+0152-0153,U+2000-206F}
+@font-face{font-family:'Tapestry';font-weight:400;font-display:swap;src:url(fonts-fm/tapestry-latin-400-normal.woff2);unicode-range:U+0000-00FF,U+0152-0153,U+2000-206F}
+@font-face{font-family:'The Nautigal';font-weight:400;font-display:swap;src:url(fonts-fm/the-nautigal-latin-400-normal.woff2);unicode-range:U+0000-00FF,U+0152-0153,U+2000-206F}
+@font-face{font-family:'The Nautigal';font-weight:700;font-display:swap;src:url(fonts-fm/the-nautigal-latin-700-normal.woff2);unicode-range:U+0000-00FF,U+0152-0153,U+2000-206F}
+@font-face{font-family:'Tinos';font-weight:400;font-display:swap;src:url(fonts-fm/tinos-latin-400-normal.woff2);unicode-range:U+0000-00FF,U+0152-0153,U+2000-206F}
+@font-face{font-family:'Tinos';font-weight:400;font-display:swap;src:url(fonts-fm/tinos-latin-ext-400-normal.woff2);unicode-range:U+0100-024F}
+@font-face{font-family:'Updock';font-weight:400;font-display:swap;src:url(fonts-fm/updock-latin-400-normal.woff2);unicode-range:U+0000-00FF,U+0152-0153,U+2000-206F}
+@font-face{font-family:'Vazirmatn';font-weight:400;font-display:swap;src:url(fonts-fm/vazirmatn-arabic-400-normal.woff2);unicode-range:U+0600-06FF,U+0750-077F,U+08A0-08FF,U+FB50-FDFF,U+FE70-FEFF}
+@font-face{font-family:'Vazirmatn';font-weight:500;font-display:swap;src:url(fonts-fm/vazirmatn-arabic-500-normal.woff2);unicode-range:U+0600-06FF,U+0750-077F,U+08A0-08FF,U+FB50-FDFF,U+FE70-FEFF}
+@font-face{font-family:'Vazirmatn';font-weight:600;font-display:swap;src:url(fonts-fm/vazirmatn-arabic-600-normal.woff2);unicode-range:U+0600-06FF,U+0750-077F,U+08A0-08FF,U+FB50-FDFF,U+FE70-FEFF}
+@font-face{font-family:'Vazirmatn';font-weight:700;font-display:swap;src:url(fonts-fm/vazirmatn-arabic-700-normal.woff2);unicode-range:U+0600-06FF,U+0750-077F,U+08A0-08FF,U+FB50-FDFF,U+FE70-FEFF}
+@font-face{font-family:'Vazirmatn';font-weight:400;font-display:swap;src:url(fonts-fm/vazirmatn-latin-400-normal.woff2);unicode-range:U+0000-00FF,U+0152-0153,U+2000-206F}
+@font-face{font-family:'Vazirmatn';font-weight:500;font-display:swap;src:url(fonts-fm/vazirmatn-latin-500-normal.woff2);unicode-range:U+0000-00FF,U+0152-0153,U+2000-206F}
+@font-face{font-family:'Vazirmatn';font-weight:600;font-display:swap;src:url(fonts-fm/vazirmatn-latin-600-normal.woff2);unicode-range:U+0000-00FF,U+0152-0153,U+2000-206F}
+@font-face{font-family:'Vazirmatn';font-weight:700;font-display:swap;src:url(fonts-fm/vazirmatn-latin-700-normal.woff2);unicode-range:U+0000-00FF,U+0152-0153,U+2000-206F}
+@font-face{font-family:'Vibes';font-weight:400;font-display:swap;src:url(fonts-fm/vibes-arabic-400-normal.woff2);unicode-range:U+0600-06FF,U+0750-077F,U+08A0-08FF,U+FB50-FDFF,U+FE70-FEFF}
+@font-face{font-family:'Vibes';font-weight:400;font-display:swap;src:url(fonts-fm/vibes-latin-400-normal.woff2);unicode-range:U+0000-00FF,U+0152-0153,U+2000-206F}
+@font-face{font-family:'Vibur';font-weight:400;font-display:swap;src:url(fonts-fm/vibur-latin-400-normal.woff2);unicode-range:U+0000-00FF,U+0152-0153,U+2000-206F}
+@font-face{font-family:'Vidaloka';font-weight:400;font-display:swap;src:url(fonts-fm/vidaloka-latin-400-normal.woff2);unicode-range:U+0000-00FF,U+0152-0153,U+2000-206F}
+@font-face{font-family:'Vujahday Script';font-weight:400;font-display:swap;src:url(fonts-fm/vujahday-script-latin-400-normal.woff2);unicode-range:U+0000-00FF,U+0152-0153,U+2000-206F}
+@font-face{font-family:'Water Brush';font-weight:400;font-display:swap;src:url(fonts-fm/water-brush-latin-400-normal.woff2);unicode-range:U+0000-00FF,U+0152-0153,U+2000-206F}
+@font-face{font-family:'Waterfall';font-weight:400;font-display:swap;src:url(fonts-fm/waterfall-latin-400-normal.woff2);unicode-range:U+0000-00FF,U+0152-0153,U+2000-206F}
+@font-face{font-family:'Whisper';font-weight:400;font-display:swap;src:url(fonts-fm/whisper-latin-400-normal.woff2);unicode-range:U+0000-00FF,U+0152-0153,U+2000-206F}
+@font-face{font-family:'Windsong';font-weight:400;font-display:swap;src:url(fonts-fm/windsong-latin-400-normal.woff2);unicode-range:U+0000-00FF,U+0152-0153,U+2000-206F}
+@font-face{font-family:'Windsong';font-weight:500;font-display:swap;src:url(fonts-fm/windsong-latin-500-normal.woff2);unicode-range:U+0000-00FF,U+0152-0153,U+2000-206F}
+@font-face{font-family:'Yellowtail';font-weight:400;font-display:swap;src:url(fonts-fm/yellowtail-latin-400-normal.woff2);unicode-range:U+0000-00FF,U+0152-0153,U+2000-206F}
+@font-face{font-family:'Yeseva One';font-weight:400;font-display:swap;src:url(fonts-fm/yeseva-one-latin-400-normal.woff2);unicode-range:U+0000-00FF,U+0152-0153,U+2000-206F}
+@font-face{font-family:'Yesteryear';font-weight:400;font-display:swap;src:url(fonts-fm/yesteryear-latin-400-normal.woff2);unicode-range:U+0000-00FF,U+0152-0153,U+2000-206F}
+@font-face{font-family:'Zain';font-weight:400;font-display:swap;src:url(fonts-fm/zain-arabic-400-normal.woff2);unicode-range:U+0600-06FF,U+0750-077F,U+08A0-08FF,U+FB50-FDFF,U+FE70-FEFF}
+@font-face{font-family:'Zain';font-weight:700;font-display:swap;src:url(fonts-fm/zain-arabic-700-normal.woff2);unicode-range:U+0600-06FF,U+0750-077F,U+08A0-08FF,U+FB50-FDFF,U+FE70-FEFF}
+@font-face{font-family:'Zain';font-weight:400;font-display:swap;src:url(fonts-fm/zain-latin-400-normal.woff2);unicode-range:U+0000-00FF,U+0152-0153,U+2000-206F}
+@font-face{font-family:'Zain';font-weight:700;font-display:swap;src:url(fonts-fm/zain-latin-700-normal.woff2);unicode-range:U+0000-00FF,U+0152-0153,U+2000-206F}
+@font-face{font-family:'Zeyada';font-weight:400;font-display:swap;src:url(fonts-fm/zeyada-latin-400-normal.woff2);unicode-range:U+0000-00FF,U+0152-0153,U+2000-206F}
+@font-face{font-family:'AlArabiya';font-display:swap;src:url(fonts-fm/x-ae_AlArabiya.woff2)}
+@font-face{font-family:'AlBattar';font-display:swap;src:url(fonts-fm/x-ae_AlBattar.woff2)}
+@font-face{font-family:'AlHor';font-display:swap;src:url(fonts-fm/x-ae_AlHor.woff2)}
+@font-face{font-family:'AlManzomah';font-display:swap;src:url(fonts-fm/x-ae_AlManzomah.woff2)}
+@font-face{font-family:'AlYarmook';font-display:swap;src:url(fonts-fm/x-ae_AlYarmook.woff2)}
+@font-face{font-family:'Arab';font-display:swap;src:url(fonts-fm/x-ae_Arab.woff2)}
+@font-face{font-family:'Cortoba';font-display:swap;src:url(fonts-fm/x-ae_Cortoba.woff2)}
+@font-face{font-family:'Dimnah';font-display:swap;src:url(fonts-fm/x-ae_Dimnah.woff2)}
+@font-face{font-family:'Furat';font-display:swap;src:url(fonts-fm/x-ae_Furat.woff2)}
+@font-face{font-family:'Granada';font-display:swap;src:url(fonts-fm/x-ae_Granada.woff2)}
+@font-face{font-family:'Graph';font-display:swap;src:url(fonts-fm/x-ae_Graph.woff2)}
+@font-face{font-family:'Hani';font-display:swap;src:url(fonts-fm/x-ae_Hani.woff2)}
+@font-face{font-family:'Hor';font-display:swap;src:url(fonts-fm/x-ae_Hor.woff2)}
+@font-face{font-family:'Japan';font-display:swap;src:url(fonts-fm/x-ae_Japan.woff2)}
+@font-face{font-family:'Jet';font-display:swap;src:url(fonts-fm/x-ae_Jet.woff2)}
+@font-face{font-family:'Kayrawan';font-display:swap;src:url(fonts-fm/x-ae_Kayrawan.woff2)}
+@font-face{font-family:'Khalid';font-display:swap;src:url(fonts-fm/x-ae_Khalid.woff2)}
+@font-face{font-family:'Mashq';font-display:swap;src:url(fonts-fm/x-ae_Mashq.woff2)}
+@font-face{font-family:'Metal';font-display:swap;src:url(fonts-fm/x-ae_Metal.woff2)}
+@font-face{font-family:'Nada';font-display:swap;src:url(fonts-fm/x-ae_Nada.woff2)}
+@font-face{font-family:'Nagham';font-display:swap;src:url(fonts-fm/x-ae_Nagham.woff2)}
+@font-face{font-family:'Nice';font-display:swap;src:url(fonts-fm/x-ae_Nice.woff2)}
+@font-face{font-family:'Ostorah';font-display:swap;src:url(fonts-fm/x-ae_Ostorah.woff2)}
+@font-face{font-family:'Petra';font-display:swap;src:url(fonts-fm/x-ae_Petra.woff2)}
+@font-face{font-family:'Rehan';font-display:swap;src:url(fonts-fm/x-ae_Rehan.woff2)}
+@font-face{font-family:'Salem';font-display:swap;src:url(fonts-fm/x-ae_Salem.woff2)}
+@font-face{font-family:'Shado';font-display:swap;src:url(fonts-fm/x-ae_Shado.woff2)}
+@font-face{font-family:'Sharjah';font-display:swap;src:url(fonts-fm/x-ae_Sharjah.woff2)}
+@font-face{font-family:'Sindbad';font-display:swap;src:url(fonts-fm/x-ae_Sindbad.woff2)}
+@font-face{font-family:'Tarablus';font-display:swap;src:url(fonts-fm/x-ae_Tarablus.woff2)}
+@font-face{font-family:'Tholoth';font-display:swap;src:url(fonts-fm/x-ae_Tholoth.woff2)}
+@font-face{font-family:'Kacst One';font-display:swap;src:url(fonts-fm/x-KacstOne.woff2)}
+@font-face{font-family:'Kacst Art';font-display:swap;src:url(fonts-fm/x-KacstArt.woff2)}
+@font-face{font-family:'Kacst Book';font-display:swap;src:url(fonts-fm/x-KacstBook.woff2)}
+@font-face{font-family:'Kacst Decorative';font-display:swap;src:url(fonts-fm/x-KacstDecorative.woff2)}
+@font-face{font-family:'Kacst Farsi';font-display:swap;src:url(fonts-fm/x-KacstFarsi.woff2)}
+@font-face{font-family:'Kacst Letter';font-display:swap;src:url(fonts-fm/x-KacstLetter.woff2)}
+@font-face{font-family:'Kacst Naskh';font-display:swap;src:url(fonts-fm/x-KacstNaskh.woff2)}
+@font-face{font-family:'Kacst Pen';font-display:swap;src:url(fonts-fm/x-KacstPen.woff2)}
+@font-face{font-family:'Kacst Poster';font-display:swap;src:url(fonts-fm/x-KacstPoster.woff2)}
+@font-face{font-family:'Kacst Qurn';font-display:swap;src:url(fonts-fm/x-KacstQurn.woff2)}
+@font-face{font-family:'Kacst Title';font-display:swap;src:url(fonts-fm/x-KacstTitle.woff2)}
+@font-face{font-family:'Kacst TitleL';font-display:swap;src:url(fonts-fm/x-KacstTitleL.woff2)}

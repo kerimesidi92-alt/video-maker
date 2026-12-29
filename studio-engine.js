@@ -77,6 +77,7 @@ function animState(L,t){
 }
 
 function drawText(L,box){
+  lc.save();if(L.rot){lc.translate(L.x,L.y);lc.rotate(L.rot*Math.PI/180);lc.translate(-L.x,-L.y)}
   const lines=String(L.text==null?'':L.text).split('\n');
   const size=L.size||40,lh=(L.lh||1.35)*size;
   lc.textBaseline='middle';
@@ -102,7 +103,7 @@ function drawText(L,box){
     const l=L.align==='left'?ax:L.align==='right'?ax-w:ax-w/2;
     x0=Math.min(x0,l);x1=Math.max(x1,l+w);
   });
-  lc.shadowBlur=0;
+  lc.shadowBlur=0;lc.restore();
   box[0]=x0-8;box[2]=x1+8;box[1]=L.y-(total/2)*lh-6;box[3]=L.y+(total/2)*lh+6;
 }
 
@@ -130,7 +131,7 @@ function drawLayerContent(L,t,box){
     else f=f%n;
     f=Math.floor(f);
     const col=f%meta.cols,row=Math.floor(f/meta.cols);
-    const w=L.w||meta.w,h=w*meta.h/meta.w;
+    const w=L.w||meta.w,h=L.h||w*meta.h/meta.w;
     lc.save();lc.translate(L.x,L.y);if(L.rot)lc.rotate(L.rot*Math.PI/180);
     if(L.shadow){const sg=lc.createRadialGradient(0,h*.34,2,0,h*.34,w*.5);sg.addColorStop(0,'rgba(0,0,0,'+(.55*L.shadow)+')');sg.addColorStop(1,'rgba(0,0,0,0)');lc.save();lc.scale(1,.28);lc.fillStyle=sg;lc.beginPath();lc.arc(0,h*.34/.28,w*.5,0,6.283);lc.fill();lc.restore()}
     lc.drawImage(im,col*meta.w,row*meta.h,meta.w,meta.h,-w/2,-h/2,w,h);lc.restore();
