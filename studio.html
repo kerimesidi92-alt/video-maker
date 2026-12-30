@@ -186,7 +186,7 @@ styles:{dots:'نقاط',plain:'بسيط',double:'مزدوج',gap:'مع معين'
 shapes:{circle:'دائرة',arch:'قوس',rect:'مستطيل'},
 effv:{dust:'غبار ذهبي',stars:'نجوم'},
 alignv:{center:'وسط',left:'يسار',right:'يمين'},
-bgOld:'خلفيات أخرى',bgNew:'خلفيات من الفيديوهات',ovl:'أغطية وأشرطة',calNew:'من الفيديوهات',calOld:'خط وزخارف جاهزة',ringAnim:'خواتم تدور',ringStill:'خواتم ثابتة',tplNote:'اختيار قالب يستبدل المشروع الحالي',
+bgOld:'خلفيات أخرى',bgNew:'خلفيات من الفيديوهات',ovl:'أغطية وأشرطة',calNew:'من الفيديوهات',calOld:'خط وزخارف جاهزة',ringAnim:'خواتم تدور',ringStill:'خواتم ثابتة',tplNote:'القالب يغيّر الكتابة فقط، وتبقى الخلفية التي اخترتِها',
 done:'تم حفظ الفيديو',rec:'جاري التسجيل... لا تغلقي الصفحة',nosup:'المتصفح لا يدعم التسجيل',sure:'تبدأ مشروعاً جديداً؟ سيُحذف الحالي',txtDef:'نص جديد',
 lyr:{bgl:'خلفية',txt:'نص'}},
 en:{title:'Kerima Studio',new:'New project',saveproj:'Save project',loadproj:'Open project',export:'Save video',speed:'Speed',dur:'Length (s)',zoom:'Timeline zoom',up:'Up',down:'Down',dup:'Copy',del:'Delete',hide:'Hide/Show',
@@ -204,7 +204,7 @@ styles:{dots:'Dots',plain:'Plain',double:'Double',gap:'With diamond',diamond:'Di
 shapes:{circle:'Circle',arch:'Arch',rect:'Rectangle'},
 effv:{dust:'Gold dust',stars:'Stars'},
 alignv:{center:'Centre',left:'Left',right:'Right'},
-bgOld:'More backgrounds',bgNew:'From the videos',ovl:'Overlays and ribbons',calNew:'From the videos',calOld:'Ready writing and ornaments',ringAnim:'Spinning rings',ringStill:'Still rings',tplNote:'Choosing a template replaces the current project',
+bgOld:'More backgrounds',bgNew:'From the videos',ovl:'Overlays and ribbons',calNew:'From the videos',calOld:'Ready writing and ornaments',ringAnim:'Spinning rings',ringStill:'Still rings',tplNote:'A template changes the writing only; your background stays',
 done:'Video saved',rec:'Recording... keep this page open',nosup:'This browser cannot record',sure:'Start a new project? The current one will be removed',txtDef:'New text',
 lyr:{bgl:'Background',txt:'Text'}},
 fr:{title:'Studio Kerima',new:'Nouveau projet',saveproj:'Enregistrer le projet',loadproj:'Ouvrir un projet',export:'Enregistrer la vidéo',speed:'Vitesse',dur:'Durée (s)',zoom:'Zoom chronologie',up:'Monter',down:'Descendre',dup:'Copier',del:'Supprimer',hide:'Masquer/Afficher',
@@ -222,7 +222,7 @@ styles:{dots:'Points',plain:'Simple',double:'Double',gap:'Avec losange',diamond:
 shapes:{circle:'Cercle',arch:'Arche',rect:'Rectangle'},
 effv:{dust:'Poussière dorée',stars:'Étoiles'},
 alignv:{center:'Centre',left:'Gauche',right:'Droite'},
-bgOld:'Autres fonds',bgNew:'Depuis les vidéos',ovl:'Calques et rubans',calNew:'Depuis les vidéos',calOld:'Écriture et ornements prêts',ringAnim:'Bagues tournantes',ringStill:'Bagues fixes',tplNote:'Choisir un modèle remplace le projet actuel',
+bgOld:'Autres fonds',bgNew:'Depuis les vidéos',ovl:'Calques et rubans',calNew:'Depuis les vidéos',calOld:'Écriture et ornements prêts',ringAnim:'Bagues tournantes',ringStill:'Bagues fixes',tplNote:'Un modèle change seulement l\'écriture ; votre fond reste',
 done:'Vidéo enregistrée',rec:'Enregistrement... gardez la page ouverte',nosup:'Ce navigateur ne peut pas enregistrer',sure:'Nouveau projet ? L\'actuel sera supprimé',txtDef:'Nouveau texte',
 lyr:{bgl:'Fond',txt:'Texte'}}
 };
@@ -788,7 +788,9 @@ function renderLib(){
   if(tab==='tpl'){
     body.append(lab(L().tplNote));
     const g=document.createElement('div');g.className='grid g2';
-    D.templates.forEach(t=>{g.append(imgCard(t.thumb,t.thumb,'',()=>{setProject(t.make());},t.title[lang]||t.title.en))});
+    D.templates.forEach(t=>{g.append(imgCard(t.thumb,t.thumb,'',()=>{const np=t.make(),old=(P&&P.layers||[]).filter(l=>l.kind==='bg');
+      if(old.length){const nb=np.layers.filter(l=>l.kind==='bg');nb.forEach((l,i)=>{const o=old[Math.min(i,old.length-1)];['src','colors','hue','sat','bri'].forEach(k=>{if(o[k]!==undefined)l[k]=JSON.parse(JSON.stringify(o[k]));else delete l[k]})});np.bgColor=P.bgColor||np.bgColor}
+      setProject(np);},t.title[lang]||t.title.en))});
     body.append(g);
   }
   if(tab==='bg'){
