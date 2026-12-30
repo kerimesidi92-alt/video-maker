@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Kerima Studio</title>
-<link rel="stylesheet" href="fonts2.css"><link rel="stylesheet" href="fonts-fm.css"><script src="studio-fonts.js"></script>
+<link rel="stylesheet" href="fonts2.css"><link rel="stylesheet" href="fonts-fm.css"><script src="studio-fonts.js"></script><script src="studio-lib.js"></script>
 <style>
 :root{--bg:#f6f3ee;--pn:#fff;--ln:#e3ddd2;--tx:#2b2620;--mu:#8a8174;--ac:#8c6a3f;--ac2:#f0e6d6}
 *{box-sizing:border-box}
@@ -104,6 +104,12 @@ body{-webkit-user-select:none;user-select:none}input,textarea,select{-webkit-use
 .ftabs{display:flex;gap:5px;flex-wrap:wrap;margin-bottom:6px}.ftabs button.on{background:#8a6d3b;color:#fff}
 .fg2{display:grid;grid-template-columns:1fr 1fr;gap:5px}
 .fi{display:flex;flex-direction:column;align-items:center;gap:2px;padding:7px 4px;min-height:56px;overflow:hidden}.fi span{font-size:21px;line-height:1.3;white-space:nowrap;max-width:100%;overflow:hidden;text-overflow:ellipsis}.fi small{font-size:10px;color:#8f8577}.fi.on{outline:2px solid #8a6d3b}
+.fmsel{width:100%;margin:2px 0 8px;padding:8px}
+.fmg{display:grid;grid-template-columns:repeat(auto-fill,minmax(88px,1fr));gap:7px}
+.fmt{aspect-ratio:1;display:flex;align-items:center;justify-content:center;padding:4px;background:#8d7a78;border-radius:10px;overflow:hidden;border:1px solid var(--ln)}.fmt img{max-width:100%;max-height:100%}
+.fmo{display:grid;grid-template-columns:repeat(auto-fill,minmax(100px,1fr));gap:8px}
+.fmf{display:flex;flex-direction:column;align-items:center;gap:4px;padding:5px;border-radius:12px;background:#fff;border:1px solid var(--ln)}.fmf .im{width:100%;height:72px;border-radius:9px;background:#8d7a78;display:flex;align-items:center;justify-content:center;overflow:hidden}.fmf .im img{max-width:100%;max-height:100%}.fmf b{font-size:13px;line-height:1.3}.fmf small{color:#8f8577}
+.fmh{display:flex;align-items:center;gap:8px;margin:2px 0 8px}
 </style>
 </head>
 <body>
@@ -166,7 +172,7 @@ const S=window.Studio,D=window.STUDIO_DATA;
 const T={
 ar:{title:'استوديو كريمة',new:'مشروع جديد',saveproj:'حفظ المشروع',loadproj:'فتح مشروع',export:'حفظ الفيديو',speed:'السرعة',dur:'المدة (ثانية)',zoom:'تكبير الخط الزمني',up:'للأعلى',down:'للأسفل',dup:'نسخ',del:'حذف',hide:'إخفاء/إظهار',
 anyc:'اضغطي لاختيار أي لون',hue:'غيّري لون الخلفية',satl:'قوة اللون',bril:'الإضاءة',proph:'إخفاء / إظهار الخصائص',shiny:'ألوان لامعة',silkv:'حرير متحرك (غيّري لونه من الخصائص)',pgn:'صفحة',pgadd:'إضافة صفحة',pgdel:'حذف الصفحة',pgdur:'مدة الصفحة (ثانية)',ttxt:'نصوص القالب',advl:'خيارات متقدمة',tlt:'الخط الزمني (متقدم)',ttxh:'اضغطي على أي نص في الفيديو أو على خاتم لتعديله.',tlhint:'اسحب الشريط لتحريكه، واسحب طرفيه لتغيير البداية والنهاية',play:'تشغيل',pause:'إيقاف',
-tabs:{tpl:'قوالب',bg:'خلفيات',cal:'خط وزخارف',ring:'خواتم',add:'إضافة'},
+tabs:{tpl:'قوالب',bg:'خلفيات',cal:'خط وزخارف',fm:'مكتبة الفلاتر',ring:'خواتم',add:'إضافة'},
 add:{text:'نص',image:'صورة من جهازك',line:'خط فاصل',shape:'شكل',effect:'غبار / نجوم',ring:'خاتم متحرك',bg:'خلفية لون'},
 pasteHint:'يمكنك لصق صورة الخط من التطبيق مباشرة (Ctrl+V) أو سحبها إلى الشاشة.',
 empty:'اختاري عنصراً من الخط الزمني لتعديله',
@@ -184,7 +190,7 @@ done:'تم حفظ الفيديو',rec:'جاري التسجيل... لا تغلق�
 lyr:{bgl:'خلفية',txt:'نص'}},
 en:{title:'Kerima Studio',new:'New project',saveproj:'Save project',loadproj:'Open project',export:'Save video',speed:'Speed',dur:'Length (s)',zoom:'Timeline zoom',up:'Up',down:'Down',dup:'Copy',del:'Delete',hide:'Hide/Show',
 anyc:'Pick any colour',hue:'Background colour shift',satl:'Colour strength',bril:'Brightness',proph:'Hide / show properties',shiny:'Shiny colours',silkv:'Moving silk (change its colour in properties)',pgn:'Page',pgadd:'Add page',pgdel:'Delete page',pgdur:'Page length (s)',ttxt:'Template texts',advl:'Advanced options',tlt:'Timeline (advanced)',ttxh:'Tap any text or ring in the video to edit it.',tlhint:'Drag a bar to move it, drag its ends to set start and end',play:'Play',pause:'Pause',
-tabs:{tpl:'Templates',bg:'Backgrounds',cal:'Writing',ring:'Rings',add:'Add'},
+tabs:{tpl:'Templates',bg:'Backgrounds',cal:'Writing',fm:'Filter library',ring:'Rings',add:'Add'},
 add:{text:'Text',image:'Image from device',line:'Divider line',shape:'Shape',effect:'Dust / stars',ring:'Rotating ring',bg:'Colour background'},
 pasteHint:'You can paste the writing image straight from the app (Ctrl+V) or drag it onto the screen.',
 empty:'Pick an item in the timeline to edit it',
@@ -202,7 +208,7 @@ done:'Video saved',rec:'Recording... keep this page open',nosup:'This browser ca
 lyr:{bgl:'Background',txt:'Text'}},
 fr:{title:'Studio Kerima',new:'Nouveau projet',saveproj:'Enregistrer le projet',loadproj:'Ouvrir un projet',export:'Enregistrer la vidéo',speed:'Vitesse',dur:'Durée (s)',zoom:'Zoom chronologie',up:'Monter',down:'Descendre',dup:'Copier',del:'Supprimer',hide:'Masquer/Afficher',
 anyc:'Choisir toute couleur',hue:'Teinte du fond',satl:'Saturation',bril:'Luminosité',proph:'Masquer / afficher les propriétés',shiny:'Couleurs brillantes',silkv:'Soie animée (changez sa couleur dans les propriétés)',pgn:'Page',pgadd:'Ajouter une page',pgdel:'Supprimer la page',pgdur:'Durée de la page (s)',ttxt:'Textes du modèle',advl:'Options avancées',tlt:'Chronologie (avancé)',ttxh:'Touchez un texte ou une bague dans la vidéo pour la modifier.',tlhint:'Glissez une barre pour la déplacer, ses extrémités pour le début et la fin',play:'Lecture',pause:'Pause',
-tabs:{tpl:'Modèles',bg:'Fonds',cal:'Écriture',ring:'Bagues',add:'Ajouter'},
+tabs:{tpl:'Modèles',bg:'Fonds',cal:'Écriture',fm:'Bibliothèque filtres',ring:'Bagues',add:'Ajouter'},
 add:{text:'Texte',image:'Image de l\'appareil',line:'Ligne de séparation',shape:'Forme',effect:'Poussière / étoiles',ring:'Bague qui tourne',bg:'Fond uni'},
 pasteHint:'Vous pouvez coller l\'image de l\'écriture depuis l\'application (Ctrl+V) ou la glisser sur l\'écran.',
 empty:'Choisissez un élément dans la chronologie pour le modifier',
@@ -243,6 +249,8 @@ const FX={ar:{myfont:'+ خط من ملفك',myfont2:'خطي',fAr:'خطوط عر�
 ['ar','en','fr'].forEach(k=>Object.assign(T[k],FX[k]));
 const QX={ar:{ctrH:'توسيط أفقي',ctrV:'توسيط عمودي',flipb:'قلب'},en:{ctrH:'Centre across',ctrV:'Centre down',flipb:'Flip'},fr:{ctrH:'Centrer horizontalement',ctrV:'Centrer verticalement',flipb:'Retourner'}};
 ['ar','en','fr'].forEach(k=>Object.assign(T[k],QX[k]));
+const FMX={ar:{fmOrg:'المنظّم (مجلدات حسب النوع)',fmMine:'زخارفي',fmNoMine:'لا توجد زخارف محفوظة في زخارفي بعد. احفظيها من تطبيق الفلاتر وتظهر هنا (على نفس الجهاز والمتصفح).',fmBack:'رجوع إلى المنظّم'},en:{fmOrg:'Organizer (folders by type)',fmMine:'My ornaments',fmNoMine:'No saved ornaments yet. Save them in the filter app and they show here (same device and browser).',fmBack:'Back to organizer'},fr:{fmOrg:'Organisateur (dossiers par type)',fmMine:'Mes ornements',fmNoMine:"Aucun ornement enregistré. Enregistrez-en dans l'app des filtres, ils apparaîtront ici (même appareil et navigateur).",fmBack:"Retour à l'organisateur"}};
+['ar','en','fr'].forEach(k=>Object.assign(T[k],FMX[k]));
 const STRUCT=['text','image','ring','line','shape'];
 
 /* ---------- project state ---------- */
@@ -663,7 +671,7 @@ $('fLoad').onchange=e=>{const f=e.target.files[0];if(!f)return;const r=new FileR
 let tab='tpl';
 function renderTabs(){
   const tb=$('tabs');tb.textContent='';
-  ['tpl','bg','cal','ring','add'].forEach(k=>{const b=document.createElement('button');b.className='sm'+(tab===k?' on':'');b.textContent=L().tabs[k];b.onclick=()=>{tab=k;renderTabs();renderLib()};tb.append(b)});
+  ['tpl','bg','cal','fm','ring','add'].forEach(k=>{const b=document.createElement('button');b.className='sm'+(tab===k?' on':'');b.textContent=L().tabs[k];b.onclick=()=>{tab=k;renderTabs();renderLib()};tb.append(b)});
 }
 function lab(t){const d=document.createElement('div');d.className='lab';d.textContent=t;return d}
 function imgCard(src,th,cls,onclick,label){
@@ -671,8 +679,51 @@ function imgCard(src,th,cls,onclick,label){
   if(label){const n=document.createElement('div');n.className='nm';n.textContent=label;c.append(n)}
   c.onclick=onclick;return c;
 }
+let fmSel='org',fmFolder=null,MINEL=null;
+async function loadMine(){
+  if(MINEL)return MINEL;MINEL=[];
+  try{if(!indexedDB.databases)return MINEL;const dbs=await indexedDB.databases();if(!dbs.some(d=>d.name==='filter-maker'))return MINEL;
+    const db=await new Promise(ok=>{const r=indexedDB.open('filter-maker');r.onsuccess=()=>ok(r.result);r.onerror=()=>ok(null)});
+    if(!db)return MINEL;if(!db.objectStoreNames.contains('kv')){db.close();return MINEL}
+    const v=await new Promise(ok=>{const q=db.transaction('kv').objectStore('kv').get('mine');q.onsuccess=()=>ok(q.result);q.onerror=()=>ok(null)});db.close();
+    MINEL=Array.isArray(v)?v.filter(m=>m&&m.src):[];
+  }catch(e){}
+  return MINEL;
+}
+const fmU=p=>/^(data:|https?:)/.test(p)?p:FMLIB.base+p;
+function fmThumbs(body,items){
+  const g=document.createElement('div');g.className='fmg';
+  items.forEach(x=>{const b=document.createElement('button');b.className='fmt';const im=document.createElement('img');im.loading='lazy';im.alt='';im.src=fmU(x.th||x.full);b.append(im);
+    b.onclick=()=>{const w=x.ar?Math.min(300,300/x.ar):380;addImg(fmU(x.full),Math.round(w))};g.append(b)});
+  body.append(g);
+}
+async function renderFm(body){
+  const FL=window.FMLIB;if(!FL){body.append(lab('...'));return}
+  const mine=await loadMine();
+  const sel2=document.createElement('select');sel2.className='fmsel';
+  const opt=(v,t)=>{const o=document.createElement('option');o.value=v;o.textContent=t;sel2.append(o)};
+  opt('org',L().fmOrg+' ('+FL.org.length+')');opt('mine',L().fmMine+' ('+mine.length+')');
+  FL.sections.forEach((x,i)=>opt('s'+i,x[0]+' ('+x[1].length+')'));
+  sel2.value=fmSel;sel2.onchange=()=>{fmSel=sel2.value;fmFolder=null;renderLib()};body.append(sel2);
+  if(fmSel==='mine'){if(!mine.length)body.append(lab(L().fmNoMine));else fmThumbs(body,mine.map(m=>({full:m.src,th:m.src,ar:m.ar})));return}
+  if(fmSel==='org'){
+    if(fmFolder==null){
+      const g=document.createElement('div');g.className='fmo';
+      FL.org.forEach(([n,its,ms],i)=>{const items=its.length||(ms&&ms.length);if(!items)return;
+        const b=document.createElement('button');b.className='fmf';const im=document.createElement('div');im.className='im';
+        const f=its[0];if(f){const i2=document.createElement('img');i2.loading='lazy';i2.src=fmU(f[1]||f[0]);im.append(i2)}
+        const t=document.createElement('b');t.textContent=n;const c=document.createElement('small');c.textContent=its.length+(ms?ms.length:0);
+        b.append(im,t,c);b.onclick=()=>{fmFolder=i;renderLib()};g.append(b)});
+      body.append(g);return}
+    const[n,its,ms]=FL.org[fmFolder];
+    const h=document.createElement('div');h.className='fmh';const bk=document.createElement('button');bk.className='sm';bk.textContent=L().fmBack;bk.onclick=()=>{fmFolder=null;renderLib()};const tt=document.createElement('b');tt.textContent=n;h.append(bk,tt);body.append(h);
+    const items=its.map(x=>({full:x[0],th:x[1]}));(ms||[]).forEach(id=>{const m=mine.find(k=>k.id===id);if(m)items.push({full:m.src,th:m.src,ar:m.ar})});
+    fmThumbs(body,items);return}
+  const sc=FL.sections[+fmSel.slice(1)];if(sc)fmThumbs(body,sc[1].map(x=>({full:x[0],th:x[1]})));
+}
 function renderLib(){
   const body=$('libBody');body.textContent='';
+  if(tab==='fm'){renderFm(body);return}
   if(tab==='tpl'){
     body.append(lab(L().tplNote));
     const g=document.createElement('div');g.className='grid g2';
