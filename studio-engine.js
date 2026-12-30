@@ -259,6 +259,40 @@ function drawEffect(ctx,L,t){
 }
 
 /* ---------- main render ---------- */
+/* ---------- envelope: closed paper opens, then lets the card show ---------- */
+function drawEnvelope(ctx,L,t){
+  const t0=L.t0||0;if(t<t0)return;const tt=t-t0,hold=L.hold==null?1.2:L.hold,od=L.od||3.2;
+  if(tt>=hold+od)return;
+  const pap=img(L.src),has=ok(pap),sx=(L.sx==null?.5:L.sx)*W,sy=(L.sy==null?.5:L.sy)*H;
+  const dr=()=>{if(has)ctx.drawImage(pap,0,0,W,H);else{ctx.fillStyle='#e9dcc6';ctx.fillRect(0,0,W,H)}};
+  const u=Math.max(0,tt-hold)/od;                 // 0..1 over the opening
+  const seg=(a,b)=>Math.max(0,Math.min(1,(u-a)/(b-a)));
+  const e3=x=>x*x*(3-2*x);
+  const shine=()=>{const ph=((tt*.45)%2.4)-.7,gx=ph*W*1.4,lg=ctx.createLinearGradient(gx-160,0,gx+160,H*.6);lg.addColorStop(0,'rgba(255,255,255,0)');lg.addColorStop(.5,'rgba(255,255,255,.2)');lg.addColorStop(1,'rgba(255,255,255,0)');ctx.fillStyle=lg;ctx.fillRect(0,0,W,H)};
+  const spark=(a)=>{if(a<=0)return;ctx.save();for(let i=0;i<6;i++){const k=Math.max(0,Math.sin(tt*2.4+i*1.3));ctx.globalAlpha=a*k;const an=i*1.05+tt*.5,r=34+15*i,x=sx+Math.cos(an)*r,y=sy+Math.sin(an)*r*.8,s=8+12*k;ctx.fillStyle='#fff6d8';ctx.beginPath();ctx.moveTo(x,y-s);ctx.quadraticCurveTo(x,y,x+s,y);ctx.quadraticCurveTo(x,y,x,y+s);ctx.quadraticCurveTo(x,y,x-s,y);ctx.quadraticCurveTo(x,y,x,y-s);ctx.fill()}ctx.restore()};
+  ctx.save();
+  if((L.mode||'top')==='doors'){
+    const dx=e3(u)*(W/2+30);
+    for(const left of[true,false]){ctx.save();ctx.translate(left?-dx:dx,0);ctx.beginPath();ctx.rect(left?0:W/2,0,W/2,H);ctx.clip();dr();shine();ctx.restore()}
+    spark(1-seg(0,.3));
+  }else{
+    const hy=(L.hinge==null?.42:L.hinge)*H;
+    const pSeal=seg(0,.18),pFlap=e3(seg(.12,.52)),pSlide=e3(seg(.5,1));
+    const dy=pSlide*pSlide*(H-hy+60);
+    // body (below the hinge) slides down and away
+    ctx.save();ctx.beginPath();ctx.rect(0,hy,W,H-hy);ctx.clip();
+    ctx.shadowColor='rgba(30,15,5,.45)';ctx.shadowBlur=28;ctx.shadowOffsetY=-8;
+    ctx.translate(0,dy);dr();shine();ctx.restore();
+    // flap (above the hinge) folds down onto the body, then goes with it
+    const fs=1-pFlap;
+    if(fs>.01||dy>0){ctx.save();ctx.beginPath();ctx.rect(0,0,W,hy);ctx.clip();ctx.translate(0,hy+dy);ctx.scale(1,Math.max(.001,fs));ctx.translate(0,-hy);dr();shine();
+      ctx.restore()}
+    // seal glow while it breaks
+    if(pSeal<1&&u===0)spark(1);else spark(1-seg(.05,.3));
+    if(pSeal>0&&pSeal<1){ctx.save();ctx.globalAlpha=.5*Math.sin(pSeal*Math.PI);const hz=ctx.createRadialGradient(sx,sy,10,sx,sy,260);hz.addColorStop(0,'rgba(255,250,238,1)');hz.addColorStop(1,'rgba(255,250,238,0)');ctx.fillStyle=hz;ctx.fillRect(0,0,W,H);ctx.restore()}
+  }
+  ctx.restore();
+}
 function render(ctx,P,t){
   ctx.clearRect(0,0,W,H);
   ctx.fillStyle=P.bgColor||'#000';ctx.fillRect(0,0,W,H);
@@ -268,6 +302,7 @@ function render(ctx,P,t){
   for(const L of P.layers){
     if(L.hidden||L.kind==='bg')continue;
     if(L.kind==='effect'){drawEffect(ctx,L,t);continue}
+    if(L.kind==='envelope'){drawEnvelope(ctx,L,t);continue}
     if(t<L.t0)continue;
     const {pin,pout}=animState(L,t);
     if(pout>=1)continue;
@@ -342,6 +377,7 @@ function newLayer(kind,extra){
     ring:{src:'',w:260,loop:'pingpong',speed:1},
     line:{w:420,lw:2,color:'#ffffff',style:'dots',origin:'center',anim:'ltr'},
     shape:{shape:'circle',w:200,h:200,color:'#ffffff',fill:'',lw:2},
+    envelope:{src:'',sx:.5,sy:.5,hold:1.2,od:3.2,mode:'top',hinge:.42},
     effect:{effect:'dust',color:'#f3d287',count:46,alpha:.9},
     bg:{src:'',zoom:.03,fadeIn:.5,fadeOut:.5}
   };

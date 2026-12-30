@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Kerima Studio</title>
-<link rel="stylesheet" href="fonts2.css"><link rel="stylesheet" href="fonts-fm.css"><script src="studio-fonts.js"></script><script src="studio-lib.js"></script>
+<link rel="stylesheet" href="fonts2.css"><link rel="stylesheet" href="fonts-fm.css"><script src="studio-fonts.js"></script><script src="studio-lib.js"></script><script src="studio-env.js"></script>
 <style>
 :root{--bg:#f6f3ee;--pn:#fff;--ln:#e3ddd2;--tx:#2b2620;--mu:#8a8174;--ac:#8c6a3f;--ac2:#f0e6d6}
 *{box-sizing:border-box}
@@ -257,6 +257,9 @@ en:{ornCol:'Ornament colour',origCol:'Original colour',ornNote:'Colouring suits 
 fr:{ornCol:"Couleur de l'ornement",origCol:'Couleur originale',ornNote:"La couleur convient aux ornements sans fond. Si l'image a un fond, utilisez d'abord Supprimer le fond.",rmBg:'Supprimer le fond',rmAuto:'Automatique',rmBlack:'Supprimer le noir',rmWhite:'Supprimer le blanc',rmUndo:"Restaurer l'original",rmNo:"Le fond de cette image contient des dessins. Essayez Supprimer le noir ou le blanc.",frame:'Cadre',frNone:'Sans cadre',frCircle:'Cercle',frSquare:'Carré',frRect:'Rectangle',shadow2:'Ombre',flipV:'Retourner verticalement',fitPg:'Toute la page',fitAll:"L'image entière",fitFill:'Remplir et rogner',fitStretch:'Étirer',resetImg:'Réinitialiser',imgFail:"Impossible de modifier cette image.",soft:'Bords doux',bw:'Épaisseur du cadre',bcol:'Couleur du cadre'}};
 ['ar','en','fr'].forEach(k=>{const e=IMX[k];Object.assign(T[k],e);T[k].p.soft=e.soft;T[k].p.bw=e.bw;T[k].p.bcol=e.bcol});
 Object.assign(HINTS.ar,{soft:'يجعل أطراف الصورة تذوب ببطء حتى لا تظهر حدودها. 0 = بلا تلاشي.',bw:'سماكة خط الإطار حول الصورة.'});Object.assign(HINTS.en,{soft:'Fades the edges of the picture so its border does not show. 0 = none.',bw:'Thickness of the frame line.'});Object.assign(HINTS.fr,{soft:"Estompe les bords de l'image. 0 = aucun.",bw:'Épaisseur du cadre.'});
+Object.assign(T.ar,{envMode:'طريقة الفتح',envModes:{top:'من الأعلى إلى الأسفل',doors:'بابان'},envHold:'مدة الانتظار قبل الفتح',envOd:'مدة الفتح',envHinge:'مكان الطيّة',envNote:'اختاري ظرفًا: يُضاف قبل البطاقة وينفتح ثم تظهر الخلفية والكتابة.',envPair:'خلفية الظرف المناسبة',envG:{white:'أبيض وعاجي',beige:'بيج وذهبي',pink:'وردي',red:'أحمر وعنابي',cool:'أزرق وأخضر ورمادي',dark:'داكن'}});T.ar.tabs.env='أظرف';T.ar.kind.envelope='ظرف';
+Object.assign(T.en,{envMode:'Opening style',envModes:{top:'Top to bottom',doors:'Two doors'},envHold:'Wait before opening',envOd:'Opening time',envHinge:'Flap position',envNote:'Pick an envelope: it is added before your card, opens, then the background and writing appear.',envPair:'Matching background',envG:{white:'White and ivory',beige:'Beige and gold',pink:'Pink',red:'Red and burgundy',cool:'Blue, green and grey',dark:'Dark'}});T.en.tabs.env='Envelopes';T.en.kind.envelope='Envelope';
+Object.assign(T.fr,{envMode:"Style d'ouverture",envModes:{top:'De haut en bas',doors:'Deux portes'},envHold:"Attente avant l'ouverture",envOd:"Durée d'ouverture",envHinge:'Position du rabat',envNote:"Choisissez une enveloppe : elle s'ajoute avant la carte, s'ouvre, puis le fond et le texte apparaissent.",envPair:'Fond assorti',envG:{white:'Blanc et ivoire',beige:'Beige et doré',pink:'Rose',red:'Rouge et bordeaux',cool:'Bleu, vert et gris',dark:'Sombre'}});T.fr.tabs.env='Enveloppes';T.fr.kind.envelope='Enveloppe';
 const STRUCT=['text','image','ring','line','shape'];
 
 /* ---------- project state ---------- */
@@ -430,7 +433,7 @@ function drawFrame(){
   ctx.restore();
 }
 function hitLayer(x,y){
-  for(let i=P.layers.length-1;i>=0;i--){const l=P.layers[i];if(l.hidden||l.kind==='bg'||l.kind==='effect')continue;if(!playing&&l.pg!==curPg())continue;if(tShow<l.t0)continue;const g=geom(l);const[lx,ly]=toLocal(l,x,y,g);const t=6/kpx();if(Math.abs(lx)<=g.w/2+t&&Math.abs(ly)<=g.h/2+t)return l}
+  for(let i=P.layers.length-1;i>=0;i--){const l=P.layers[i];if(l.hidden||l.kind==='bg'||l.kind==='effect'||l.kind==='envelope')continue;if(!playing&&l.pg!==curPg())continue;if(tShow<l.t0)continue;const g=geom(l);const[lx,ly]=toLocal(l,x,y,g);const t=6/kpx();if(Math.abs(lx)<=g.w/2+t&&Math.abs(ly)<=g.h/2+t)return l}
   return null;
 }
 const ptrs=new Map();
@@ -699,6 +702,7 @@ function renderProps(){
   if(k==='image')box.append(imgTools(l,p))
   if(k==='ring'){box.append(numRange('speed',p.speed,.2,3,.05,{def:1,after:l=>previewLayer(l,'run')}));A.append(selectEl('loop',p.loop,L().loopv,l=>previewLayer(l,'run')),numRange('offset',p.offset,0,200,1,{after:l=>previewLayer(l,'run')}))}
   if(k==='line'){box.append(numRange('w',p.w,40,700,1),colorEl('color',p.color));A.append(numRange('lw',p.lw,1,8,.5),selectEl('style',p.style,L().styles),selectEl('origin',p.origin,{center:'center',left:'left',right:'right'}))}
+  if(k==='envelope'){box.append(selectEl('mode',L().envMode,L().envModes),numRange('hold',L().envHold,0,6,.1,{after:envEnd}),numRange('od',L().envOd,1.5,8,.1,{after:envEnd}),numRange('hinge',L().envHinge,.2,.7,.01,{def:.42}))}
   if(k==='shape'){A.append(selectEl('shape',p.style,L().shapes),numRange('w',p.w,20,720,1),numRange('h',p.w+' (h)',20,1280,1),colorEl('color',p.color),colorEl('fill',p.fill,true),numRange('lw',p.lw,0,10,.5),numRange('rot',p.rot,-180,180,1))}
   if(k==='effect'){box.append(selectEl('effect',p.effect,L().effv),colorEl('color',p.color),numRange('count',p.count,5,70,1))}
   if(k==='bg'){box.append(hueEl(l),numRange('hue',L().hue,0,360,1),numRange('sat',L().satl,0,2,.05,{def:1}),numRange('bri',L().bril,.3,1.7,.05,{def:1}),numRange('zoom',p.zoom,0,.4,.005))}
@@ -732,7 +736,7 @@ $('fLoad').onchange=e=>{const f=e.target.files[0];if(!f)return;const r=new FileR
 let tab='tpl';
 function renderTabs(){
   const tb=$('tabs');tb.textContent='';
-  ['tpl','bg','cal','fm','ring','add'].forEach(k=>{const b=document.createElement('button');b.className='sm'+(tab===k?' on':'');b.textContent=L().tabs[k];b.onclick=()=>{tab=k;renderTabs();renderLib()};tb.append(b)});
+  ['tpl','env','bg','cal','fm','ring','add'].forEach(k=>{const b=document.createElement('button');b.className='sm'+(tab===k?' on':'');b.textContent=L().tabs[k];b.onclick=()=>{tab=k;renderTabs();renderLib()};tb.append(b)});
 }
 function lab(t){const d=document.createElement('div');d.className='lab';d.textContent=t;return d}
 function imgCard(src,th,cls,onclick,label){
@@ -757,6 +761,38 @@ function fmThumbs(body,items){
   items.forEach(x=>{const b=document.createElement('button');b.className='fmt';const im=document.createElement('img');im.loading='lazy';im.alt='';im.src=fmU(x.th||x.full);b.append(im);
     b.onclick=()=>{const w=x.ar?Math.min(300,300/x.ar):380;addImg(fmU(x.full),Math.round(w))};g.append(b)});
   body.append(g);
+}
+/* ---------- envelopes tab ---------- */
+let envMode='top',envPair=true;
+function envEnd(l){l.end=+(l.t0+l.hold+l.od).toFixed(2)}
+const ENVG=['white','beige','pink','red','cool','dark'];
+function envGroup(g){return g==='gold'?'beige':(g==='blue'||g==='green'||g==='grey'||g==='purple')?'cool':g}
+function useEnvelope(it){
+  const [n,bg,sx,sy]=it;const src='assets/env/e'+n+'.jpg';
+  let ev=P.layers.find(l=>l.kind==='envelope');
+  if(ev){ev.src=src;ev.sx=sx;ev.sy=sy;ev.mode=envMode;sel=ev.id}
+  else{
+    ev=S.newLayer('envelope',{src,sx,sy,mode:envMode,t0:0});envEnd(ev);const shift=+(ev.hold+ev.od).toFixed(2)-.4;
+    P.layers.forEach(l=>{if(l.kind==='bg'&&!(l.t0>0))return;l.t0=+(l.t0+shift).toFixed(2);if(l.end>0)l.end=+(l.end+shift).toFixed(2)});
+    P.dur=+(P.dur+shift).toFixed(1);delete P.pages;P.layers.forEach(l=>delete l.pg);
+    P.layers.push(ev);sel=ev.id;pgIdx=0;
+  }
+  if(envPair)useBg('assets/bg/bg'+bg+'.jpg');
+  refreshAll();persist();
+}
+function renderEnv(body){
+  body.append(lab(L().envNote));
+  const r=document.createElement('div');r.className='chips';
+  Object.entries(L().envModes).forEach(([k,v])=>{const b=document.createElement('button');b.className='sm'+(envMode===k?' on':'');b.textContent=v;b.onclick=()=>{envMode=k;const e=P.layers.find(l=>l.kind==='envelope');if(e){e.mode=k;persist()}renderLib()};r.append(b)});
+  const pb=document.createElement('button');pb.className='sm'+(envPair?' on':'');pb.textContent=L().envPair;pb.onclick=()=>{envPair=!envPair;renderLib()};r.append(pb);
+  body.append(r);
+  ENVG.forEach(g=>{
+    const its=(window.STUDIO_ENV||[]).filter(it=>envGroup(it[4])===g);if(!its.length)return;
+    body.append(lab(L().envG[g]+' ('+its.length+')'));
+    const grid=document.createElement('div');grid.className='grid';
+    its.forEach(it=>grid.append(imgCard('','assets/th/e'+it[0]+'.jpg','',()=>useEnvelope(it),String(it[0]))));
+    body.append(grid);
+  });
 }
 async function renderFm(body){
   const FL=window.FMLIB;if(!FL){body.append(lab('...'));return}
@@ -785,6 +821,7 @@ async function renderFm(body){
 function renderLib(){
   const body=$('libBody');body.textContent='';
   if(tab==='fm'){renderFm(body);return}
+  if(tab==='env'){renderEnv(body);return}
   if(tab==='tpl'){
     body.append(lab(L().tplNote));
     const g=document.createElement('div');g.className='grid g2';
