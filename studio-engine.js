@@ -15,12 +15,26 @@ function img(src){
   return i;
 }
 const ok=i=>i&&i.complete&&i.naturalWidth>0;
+const FOILS=Object.fromEntries([["ذهبي", ["#d9ad45", "#b98a22", "#e8c866", "#a8761a"]], ["ذهبي فاتح", ["#f0d98c", "#d9b855", "#f7e8ae", "#c9a243"]], ["ذهبي قديم", ["#b99a52", "#8f7230", "#cfb56e", "#7d6226"]], ["شمبانيا", ["#f3e3c3", "#dcc79b", "#faf0d8", "#cdb585"]], ["ذهبي وردي", ["#e2a98a", "#c98563", "#efc2a6", "#bd7650"]], ["روز غولد غامق", ["#c98a82", "#a96a63", "#dba59d", "#9a5c56"]], ["نحاسي", ["#cf9570", "#b06a45", "#dfae90", "#9c5835"]], ["برونزي", ["#a8794a", "#7d5530", "#c19467", "#6b4627"]], ["فضي", ["#c4c9ce", "#98a0a8", "#d6dadf", "#818890"]], ["فضي أزرق", ["#b9c6d8", "#8ea1bb", "#cfd9e7", "#7a8ea9"]], ["أخضر مذهّب", ["#9aa66b", "#6f7e45", "#b7c184", "#5f6d3a"]], ["بنفسجي لامع", ["#9a7bb5", "#71538f", "#b79bcf", "#5f437d"]]].map(f=>['foil:'+f[0],f[1]]));
+function paintFill(g,col,w){const st=FOILS[col];if(!st)return col;const gr=g.createLinearGradient(-w/2,-w/6,w/2,w/6),a=[st[3],st[0],st[2],st[1],st[0],st[2],st[3]];a.forEach((v,i)=>gr.addColorStop(i/(a.length-1),v));return gr}
+const FADE={};
+function faded(pic,w,h,shape,f){
+  const key=(pic.src||'')+'|'+Math.round(w)+'|'+Math.round(h)+'|'+shape+'|'+f;if(FADE[key])return FADE[key];
+  const pw=pic.naturalWidth||pic.width,ph=pic.naturalHeight||pic.height;
+  const k=Math.min(1,1000/Math.max(w,h)),W=Math.max(1,Math.round(w*k)),H=Math.max(1,Math.round(h*k));
+  const t=document.createElement('canvas');t.width=W;t.height=H;const g=t.getContext('2d');
+  const s=Math.max(W/pw,H/ph);if(shape)g.drawImage(pic,(W-pw*s)/2,(H-ph*s)/2,pw*s,ph*s);else g.drawImage(pic,0,0,W,H);
+  g.globalCompositeOperation='destination-in';const stop=Math.min(.5,f/2);
+  if(shape==='circle'){g.translate(W/2,H/2);g.scale(W/2,H/2);const r=g.createRadialGradient(0,0,Math.max(0,1-f),0,0,1);r.addColorStop(0,'#000');r.addColorStop(1,'#0000');g.fillStyle=r;g.fillRect(-1,-1,2,2)}
+  else for(const[x1,y1]of[[W,0],[0,H]]){const l=g.createLinearGradient(0,0,x1,y1);l.addColorStop(0,'#0000');l.addColorStop(stop,'#000');l.addColorStop(1-stop,'#000');l.addColorStop(1,'#0000');g.fillStyle=l;g.fillRect(0,0,W,H)}
+  return FADE[key]=t;
+}
 const TINT={};
 function tinted(src,color){
   const i=img(src);if(!ok(i))return null;
   const k=src+'|'+color;if(TINT[k])return TINT[k];
   const c=document.createElement('canvas');c.width=i.naturalWidth;c.height=i.naturalHeight;
-  const x=c.getContext('2d');x.drawImage(i,0,0);x.globalCompositeOperation='source-in';x.fillStyle=color;x.fillRect(0,0,c.width,c.height);
+  const x=c.getContext('2d');x.drawImage(i,0,0);x.globalCompositeOperation='source-in';x.translate(c.width/2,c.height/2);x.fillStyle=paintFill(x,color,c.width);x.fillRect(-c.width/2,-c.height/2,c.width,c.height);
   return TINT[k]=c;
 }
 const ATLAS={}; // ring atlas metadata json cache
@@ -117,7 +131,13 @@ function drawLayerContent(L,t,box){
     const iw=im.naturalWidth||im.width,ih=im.naturalHeight||im.height;
     const w=L.w||iw,h=L.h||(w*ih/iw);
     const x=L.x-w/2,y=L.y-h/2;
-    lc.save();lc.translate(L.x,L.y);if(L.rot)lc.rotate(L.rot*Math.PI/180);if(L.flip)lc.scale(-1,1);lc.drawImage(im,-w/2,-h/2,w,h);lc.restore();
+    lc.save();lc.translate(L.x,L.y);if(L.rot)lc.rotate(L.rot*Math.PI/180);if(L.flip||L.flipV)lc.scale(L.flip?-1:1,L.flipV?-1:1);
+    if(L.sh){lc.shadowColor='rgba(0,0,0,.45)';lc.shadowBlur=18;lc.shadowOffsetY=4}
+    if(L.soft){lc.drawImage(faded(im,w,h,L.shape||'',L.soft/100),-w/2,-h/2,w,h)}
+    else if(L.shape){lc.save();lc.beginPath();if(L.shape==='circle')lc.ellipse(0,0,w/2,h/2,0,0,7);else lc.rect(-w/2,-h/2,w,h);lc.clip();const kk=Math.max(w/iw,h/ih);lc.drawImage(im,-iw*kk/2,-ih*kk/2,iw*kk,ih*kk);lc.restore();
+      const bw=L.bw==null?12:L.bw;if(bw>0){lc.shadowColor='transparent';lc.strokeStyle=paintFill(lc,L.bcol||'#ffffff',w);lc.lineWidth=bw;lc.beginPath();if(L.shape==='circle')lc.ellipse(0,0,w/2,h/2,0,0,7);else lc.rect(-w/2,-h/2,w,h);lc.stroke()}}
+    else lc.drawImage(im,-w/2,-h/2,w,h);
+    lc.restore();
     box[0]=x;box[1]=y;box[2]=x+w;box[3]=y+h;return true;
   }
   if(k==='ring'){
@@ -331,5 +351,5 @@ function projectEnd(P){
   let m=0;for(const L of P.layers){if(L.kind==='bg'){m=Math.max(m,L.end||0);continue}m=Math.max(m,(L.end>0?L.end+(L.outDur||.6):L.t0+(L.inDur||.8)))}
   return m;
 }
-g.Studio={VID,W,H,render,bbox,newLayer,uid,img,ok,atlasMeta,projectEnd,isAr,stretch,clamp,ease};
+g.Studio={FOILS,VID,W,H,render,bbox,newLayer,uid,img,ok,atlasMeta,projectEnd,isAr,stretch,clamp,ease};
 })(window);

@@ -110,6 +110,7 @@ body{-webkit-user-select:none;user-select:none}input,textarea,select{-webkit-use
 .fmo{display:grid;grid-template-columns:repeat(auto-fill,minmax(100px,1fr));gap:8px}
 .fmf{display:flex;flex-direction:column;align-items:center;gap:4px;padding:5px;border-radius:12px;background:#fff;border:1px solid var(--ln)}.fmf .im{width:100%;height:72px;border-radius:9px;background:#8d7a78;display:flex;align-items:center;justify-content:center;overflow:hidden}.fmf .im img{max-width:100%;max-height:100%}.fmf b{font-size:13px;line-height:1.3}.fmf small{color:#8f8577}
 .fmh{display:flex;align-items:center;gap:8px;margin:2px 0 8px}
+.sech{font-weight:700;margin:12px 0 4px;font-size:13px;color:#5b5246}
 </style>
 </head>
 <body>
@@ -251,6 +252,11 @@ const QX={ar:{ctrH:'توسيط أفقي',ctrV:'توسيط عمودي',flipb:'ق�
 ['ar','en','fr'].forEach(k=>Object.assign(T[k],QX[k]));
 const FMX={ar:{fmOrg:'المنظّم (مجلدات حسب النوع)',fmMine:'زخارفي',fmNoMine:'لا توجد زخارف محفوظة في زخارفي بعد. احفظيها من تطبيق الفلاتر وتظهر هنا (على نفس الجهاز والمتصفح).',fmBack:'رجوع إلى المنظّم'},en:{fmOrg:'Organizer (folders by type)',fmMine:'My ornaments',fmNoMine:'No saved ornaments yet. Save them in the filter app and they show here (same device and browser).',fmBack:'Back to organizer'},fr:{fmOrg:'Organisateur (dossiers par type)',fmMine:'Mes ornements',fmNoMine:"Aucun ornement enregistré. Enregistrez-en dans l'app des filtres, ils apparaîtront ici (même appareil et navigateur).",fmBack:"Retour à l'organisateur"}};
 ['ar','en','fr'].forEach(k=>Object.assign(T[k],FMX[k]));
+const IMX={ar:{ornCol:'لون الزخرفة',origCol:'اللون الأصلي',ornNote:'التلوين يناسب الزخارف بلا خلفية. إن كان للصورة خلفية فاضغطي «إزالة الخلفية» أولًا.',rmBg:'إزالة الخلفية',rmAuto:'إزالة تلقائية',rmBlack:'إزالة السوداء',rmWhite:'إزالة البيضاء',rmUndo:'استرجاع الأصلية',rmNo:'خلفية هذه الصورة فيها رسوم، فلا أستطيع فصل الزخرفة. جرّبي «إزالة السوداء» أو «إزالة البيضاء».',frame:'الإطار',frNone:'بدون إطار',frCircle:'دائرة',frSquare:'مربع',frRect:'مستطيل',shadow2:'الظل',flipV:'قلب عمودي',fitPg:'على كامل الصفحة',fitAll:'الصورة كاملة',fitFill:'ملء مع قصّ',fitStretch:'تمديد',resetImg:'إعادة الضبط',imgFail:'تعذّر تعديل هذه الصورة.',soft:'تلاشي الحواف',bw:'سُمك الإطار',bcol:'لون الإطار'},
+en:{ornCol:'Ornament colour',origCol:'Original colour',ornNote:'Colouring suits ornaments with no background. If the picture has a background, tap Remove background first.',rmBg:'Remove background',rmAuto:'Auto remove',rmBlack:'Remove black',rmWhite:'Remove white',rmUndo:'Restore original',rmNo:'This picture has drawings in its background, so I cannot separate the ornament. Try Remove black or Remove white.',frame:'Frame',frNone:'No frame',frCircle:'Circle',frSquare:'Square',frRect:'Rectangle',shadow2:'Shadow',flipV:'Flip vertically',fitPg:'Whole page',fitAll:'Whole picture',fitFill:'Fill and crop',fitStretch:'Stretch',resetImg:'Reset',imgFail:'Could not edit this picture.',soft:'Soft edges',bw:'Frame thickness',bcol:'Frame colour'},
+fr:{ornCol:"Couleur de l'ornement",origCol:'Couleur originale',ornNote:"La couleur convient aux ornements sans fond. Si l'image a un fond, utilisez d'abord Supprimer le fond.",rmBg:'Supprimer le fond',rmAuto:'Automatique',rmBlack:'Supprimer le noir',rmWhite:'Supprimer le blanc',rmUndo:"Restaurer l'original",rmNo:"Le fond de cette image contient des dessins. Essayez Supprimer le noir ou le blanc.",frame:'Cadre',frNone:'Sans cadre',frCircle:'Cercle',frSquare:'Carré',frRect:'Rectangle',shadow2:'Ombre',flipV:'Retourner verticalement',fitPg:'Toute la page',fitAll:"L'image entière",fitFill:'Remplir et rogner',fitStretch:'Étirer',resetImg:'Réinitialiser',imgFail:"Impossible de modifier cette image.",soft:'Bords doux',bw:'Épaisseur du cadre',bcol:'Couleur du cadre'}};
+['ar','en','fr'].forEach(k=>{const e=IMX[k];Object.assign(T[k],e);T[k].p.soft=e.soft;T[k].p.bw=e.bw;T[k].p.bcol=e.bcol});
+Object.assign(HINTS.ar,{soft:'يجعل أطراف الصورة تذوب ببطء حتى لا تظهر حدودها. 0 = بلا تلاشي.',bw:'سماكة خط الإطار حول الصورة.'});Object.assign(HINTS.en,{soft:'Fades the edges of the picture so its border does not show. 0 = none.',bw:'Thickness of the frame line.'});Object.assign(HINTS.fr,{soft:"Estompe les bords de l'image. 0 = aucun.",bw:'Épaisseur du cadre.'});
 const STRUCT=['text','image','ring','line','shape'];
 
 /* ---------- project state ---------- */
@@ -590,6 +596,60 @@ function fontSelect(){
   return rowEl(L().p.font,wrap);
 }
 function sepEl(){const d=document.createElement('div');d.className='sep';return d}
+/* ----- image tools (ported from the filter app) ----- */
+function loadI(src){return new Promise((ok,no)=>{const i=new Image();if(/^https?:/.test(src))i.crossOrigin='anonymous';i.onload=()=>ok(i);i.onerror=no;i.src=src})}
+async function cleanOrnament(url){
+  const i=await loadI(url),k=Math.min(1,1200/Math.max(i.width,i.height)),t=document.createElement('canvas');t.width=Math.round(i.width*k);t.height=Math.round(i.height*k);
+  const g=t.getContext('2d');g.drawImage(i,0,0,t.width,t.height);const im=g.getImageData(0,0,t.width,t.height),d=im.data,W=t.width,H=t.height;
+  if(d[3]>20){const n=Math.max(2,Math.round(Math.min(W,H)*.03)),corner=(x0,y0)=>[0,1,2].map(c=>{const v=[];for(let y=y0;y<y0+n;y++)for(let x=x0;x<x0+n;x++)v.push(d[(y*W+x)*4+c]);return v.sort((p,q)=>p-q)[v.length>>1]}),C=[corner(0,0),corner(W-n,0),corner(0,H-n),corner(W-n,H-n)];
+    for(let y=0;y<H;y++)for(let x=0;x<W;x++){const p=(y*W+x)*4,u=x/(W-1),v=y/(H-1),at=c=>(C[0][c]*(1-u)+C[1][c]*u)*(1-v)+(C[2][c]*(1-u)+C[3][c]*u)*v,dist=Math.hypot(d[p]-at(0),d[p+1]-at(1),d[p+2]-at(2));d[p+3]=Math.max(0,Math.min(255,(dist-45)*3.2))}g.putImageData(im,0,0)}
+  let a=W,b=H,e=0,f=0,solid=0;for(let y=0;y<H;y++)for(let x=0;x<W;x++)if(d[(y*W+x)*4+3]>60){solid++;if(x<a)a=x;if(x>e)e=x;if(y<b)b=y;if(y>f)f=y}
+  if(e<=a||f<=b||solid>W*H*.7)return null;
+  const out=document.createElement('canvas');out.width=e-a+1;out.height=f-b+1;out.getContext('2d').drawImage(t,-a,-b);return{src:out.toDataURL('image/png'),ar:out.height/out.width};
+}
+async function cutBgKind(src,kind){
+  const i=await loadI(src),t=document.createElement('canvas');t.width=i.width;t.height=i.height;const g=t.getContext('2d');g.drawImage(i,0,0);
+  const d=g.getImageData(0,0,t.width,t.height),p=d.data;
+  for(let n=0;n<p.length;n+=4){const v=kind==='black'?Math.max(p[n],p[n+1],p[n+2]):255-Math.min(p[n],p[n+1],p[n+2]);p[n+3]=Math.min(p[n+3],Math.max(0,(v-18)*6))}
+  g.putImageData(d,0,0);return t.toDataURL('image/png');
+}
+function imgTools(l,p){
+  const w=document.createElement('div');
+  const hd=t=>{const d=document.createElement('div');d.className='sech';d.textContent=t;return d};
+  const bt=(t,f,on)=>{const b=document.createElement('button');b.className='sm'+(on?' on':'');b.textContent=t;b.onclick=async()=>{try{await f()}catch(e){alert(L().imgFail)}persist();renderProps();renderTL()};return b};
+  const row=(...b)=>{const r=document.createElement('div');r.className='chips';r.append(...b);return r};
+  const nat=()=>{const i=Studio.img(l.src);return{w:i.naturalWidth||l.w||300,h:i.naturalHeight||l.w||300}};
+  /* colour (gold etc.) */
+  w.append(hd(L().ornCol));
+  const sw=document.createElement('div');sw.className='sw gr';
+  const mk=(bg,val,tt)=>{const i=document.createElement('i');i.style.background=bg;i.title=tt||'';if((l.tint||'')===val)i.style.outline='3px solid #8a6d3b';i.onclick=()=>{l.tint=val;persist();renderProps()};sw.append(i)};
+  mk('repeating-conic-gradient(#ddd 0 25%,#fff 0 50%) 50%/12px 12px','',L().origCol);mk('#ffffff','#ffffff');
+  Object.entries(Studio.FOILS).forEach(([k,st])=>mk('linear-gradient(135deg,'+[st[3],st[0],st[2],st[1]].join(',')+')',k,k.slice(5)));
+  w.append(sw);
+  const h1=document.createElement('div');h1.className='hint2';h1.style.cssText='background:none;padding:0;font-size:12px';h1.textContent=L().ornNote;w.append(h1);
+  /* background removal */
+  w.append(hd(L().rmBg));
+  const rb=[bt(L().rmAuto,async()=>{const q=await cleanOrnament(l.src);if(!q){alert(L().rmNo);return}if(!l.orig)l.orig=l.src;l.src=q.src;await loadI(l.src)}),
+    bt(L().rmBlack,async()=>{const u=await cutBgKind(l.src,'black');if(!l.orig)l.orig=l.src;l.src=u}),
+    bt(L().rmWhite,async()=>{const u=await cutBgKind(l.src,'white');if(!l.orig)l.orig=l.src;l.src=u})];
+  if(l.orig)rb.push(bt(L().rmUndo,async()=>{l.src=l.orig;delete l.orig}));
+  w.append(row(...rb));
+  /* soft edges, frame, shadow */
+  w.append(numRange('soft',p.soft,0,100,1,{def:0}));
+  w.append(hd(L().frame));
+  const shp=(t,v)=>bt(t,async()=>{if(v)l.shape=v;else delete l.shape;if(v==='circle'||v==='square')l.h=l.w;else delete l.h},(l.shape||'')===v);
+  w.append(row(shp(L().frNone,''),shp(L().frCircle,'circle'),shp(L().frSquare,'square'),shp(L().frRect,'rect')));
+  if(l.shape){w.append(numRange('bw',p.bw,0,60,1,{def:12}));w.append(colorEl('bcol',p.bcol||'#ffffff',true))}
+  w.append(row(bt(L().shadow2,async()=>{l.sh=l.sh?0:1},!!l.sh),bt(L().flipV,async()=>{l.flipV=!l.flipV},!!l.flipV)));
+  /* fit to page */
+  w.append(hd(L().fitPg));
+  const fit=mode=>async()=>{const n=nat(),r=n.h/n.w;l.x=W/2;l.y=H/2;l.rot=0;delete l.shape;
+    if(mode==='contain'){l.w=Math.round(Math.min(W,H/r));delete l.h}
+    else if(mode==='cover'){l.w=Math.round(Math.max(W,H/r));delete l.h}
+    else{l.w=W;l.h=H}};
+  w.append(row(bt(L().fitAll,fit('contain')),bt(L().fitFill,fit('cover')),bt(L().fitStretch,fit('stretch')),bt(L().resetImg,async()=>{Object.assign(l,{rot:0,opacity:1,tint:'',soft:0,sh:0,flip:false,flipV:false});delete l.shape;delete l.h;if(l.orig){l.src=l.orig;delete l.orig}})));
+  return w;
+}
 function hueEl(l){
   const w=document.createElement('div');const h=document.createElement('div');h.className='hint2';h.style.cssText='background:none;padding:0;font-size:13px';h.textContent=L().hueh;w.append(h);
   const g=document.createElement('div');g.className='hue';
@@ -635,7 +695,8 @@ function renderProps(){
     A.append(numRange('weight',p.weight,300,900,100),numRange('ls',p.ls,-5,40,.5),numRange('stretch',p.stretch,0,30,1),numRange('lh',p.lh,.8,2.5,.05,{def:1.35}),numRange('shadow',p.shadow,0,30,1),numRange('glow',p.glow,0,40,1));
     A.append(selectEl('align',p.align,L().alignv));
   }
-  if(k==='image'||k==='ring'){box.append(numRange('w',p.w,20,900,1));if(k==='image')box.append(colorEl('tint',p.tint,true));A.append(numRange('rot',p.rot,-180,180,1))}
+  if(k==='image'||k==='ring'){box.append(numRange('w',p.w,20,900,1));A.append(numRange('rot',p.rot,-180,180,1))}
+  if(k==='image')box.append(imgTools(l,p))
   if(k==='ring'){box.append(numRange('speed',p.speed,.2,3,.05,{def:1,after:l=>previewLayer(l,'run')}));A.append(selectEl('loop',p.loop,L().loopv,l=>previewLayer(l,'run')),numRange('offset',p.offset,0,200,1,{after:l=>previewLayer(l,'run')}))}
   if(k==='line'){box.append(numRange('w',p.w,40,700,1),colorEl('color',p.color));A.append(numRange('lw',p.lw,1,8,.5),selectEl('style',p.style,L().styles),selectEl('origin',p.origin,{center:'center',left:'left',right:'right'}))}
   if(k==='shape'){A.append(selectEl('shape',p.style,L().shapes),numRange('w',p.w,20,720,1),numRange('h',p.w+' (h)',20,1280,1),colorEl('color',p.color),colorEl('fill',p.fill,true),numRange('lw',p.lw,0,10,.5),numRange('rot',p.rot,-180,180,1))}
@@ -685,7 +746,7 @@ async function loadMine(){
   try{if(!indexedDB.databases)return MINEL;const dbs=await indexedDB.databases();if(!dbs.some(d=>d.name==='filter-maker'))return MINEL;
     const db=await new Promise(ok=>{const r=indexedDB.open('filter-maker');r.onsuccess=()=>ok(r.result);r.onerror=()=>ok(null)});
     if(!db)return MINEL;if(!db.objectStoreNames.contains('kv')){db.close();return MINEL}
-    const v=await new Promise(ok=>{const q=db.transaction('kv').objectStore('kv').get('mine');q.onsuccess=()=>ok(q.result);q.onerror=()=>ok(null)});db.close();
+    const v=await new Promise(ok=>{const q=db.transaction('kv').objectStore('kv').get('myorn');q.onsuccess=()=>ok(q.result);q.onerror=()=>ok(null)});db.close();
     MINEL=Array.isArray(v)?v.filter(m=>m&&m.src):[];
   }catch(e){}
   return MINEL;
